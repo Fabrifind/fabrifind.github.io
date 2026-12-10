@@ -9,7 +9,7 @@
   font-family: var(--font-note);
   font-size: 14.5px;
   line-height: 1;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 .tags {
@@ -28,7 +28,7 @@
   gap: 4px;
   padding: 4px 6px 4px 18px;
   background: var(--paper);
-  border: 1px dashed rgba(var(--ink-rgb), 0.28);
+  border: 1px dashed var(--line-color);
   border-radius: 2px;
   box-shadow: 0 1px 2px rgba(var(--ink-rgb), 0.07);
   font-size: 12.5px;
@@ -45,14 +45,14 @@
   height: 6px;
   margin-top: -3px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, var(--paper), #d9c7c1);
+  background: radial-gradient(circle at 35% 35%, var(--paper), var(--pearl-dot));
   box-shadow: 0 0 0 0.5px rgba(var(--ink-rgb), 0.25);
 }
 
 .none .text {
   text-decoration: line-through;
-  text-decoration-color: rgba(var(--ink-rgb), 0.45);
-  color: rgba(var(--ink-rgb), 0.55);
+  text-decoration-color: var(--line-color);
+  color: var(--small-text);
 }
 
 .x {
@@ -64,7 +64,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
   cursor: pointer;
   transition:
     color 0.2s,
@@ -73,5 +73,5 @@
 
 .x:hover {
   color: var(--wine);
-  background: rgba(233, 169, 183, 0.18);
+  background: rgba(var(--rose-rgb), 0.18);
 }

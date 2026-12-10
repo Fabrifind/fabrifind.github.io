@@ -1,13 +1,13 @@
-import { useIntro } from './IntroProvider'
-
-/** Motion props for the staggered arrival of page content after the blind rises. */
+/**
+ * Motion props for page content. The content is drawn from the very first frame: on the
+ * landing it sits behind the closed blind and is simply uncovered as the blind rises, so
+ * there's never an empty screen waiting for it to fade in. The arguments are kept so
+ * callers can stay as they are.
+ */
 export function useReveal() {
-  const { contentVisible, instant } = useIntro()
-  return (delay = 0, { y = 10, duration = 0.45 } = {}) => ({
+  return (_delay = 0, _opts: { y?: number; duration?: number } = {}) => ({
     initial: false as const,
-    animate: contentVisible ? { opacity: 1, y: 0 } : { opacity: 0, y },
-    transition: instant
-      ? { duration: 0 }
-      : { duration, delay: contentVisible ? delay : 0, ease: [0.22, 1, 0.36, 1] as const },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0 },
   })
 }

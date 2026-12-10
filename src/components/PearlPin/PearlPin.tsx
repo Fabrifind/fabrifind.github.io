@@ -17,10 +17,10 @@ export function PearlPin({ size = 14, needle = 8, className }: Props) {
     >
       <defs>
         <radialGradient id={id} cx="0.36" cy="0.32" r="0.75">
-          <stop offset="0" stopColor="#FFFDF9" />
-          <stop offset="0.45" stopColor="#F6EEE6" />
-          <stop offset="0.85" stopColor="#E2D2CB" />
-          <stop offset="1" stopColor="#CDB8B3" />
+          <stop offset="0" stopColor="var(--paper)" />
+          <stop offset="0.45" stopColor="var(--pearl-glow)" />
+          <stop offset="0.85" stopColor="var(--pearl-shade)" />
+          <stop offset="1" stopColor="var(--pearl-edge)" />
         </radialGradient>
       </defs>
       <line
@@ -28,7 +28,7 @@ export function PearlPin({ size = 14, needle = 8, className }: Props) {
         y1={size * 0.7}
         x2={size / 2}
         y2={h - 0.5}
-        stroke="rgba(74,42,51,0.45)"
+        stroke="rgba(var(--ink-rgb), 0.45)"
         strokeWidth="0.9"
         strokeLinecap="round"
       />
@@ -38,7 +38,7 @@ export function PearlPin({ size = 14, needle = 8, className }: Props) {
         cy={size / 2}
         r={size / 2 - 0.6}
         fill="none"
-        stroke="rgba(74,42,51,0.18)"
+        stroke="rgba(var(--ink-rgb), 0.18)"
         strokeWidth="0.6"
       />
       <ellipse
@@ -46,7 +46,7 @@ export function PearlPin({ size = 14, needle = 8, className }: Props) {
         cy={size * 0.32}
         rx={size * 0.13}
         ry={size * 0.09}
-        fill="#FFFDF9"
+        fill="var(--paper)"
         opacity="0.95"
       />
     </svg>

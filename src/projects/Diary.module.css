@@ -14,7 +14,7 @@
 }
 
 .editable:hover {
-  background: rgba(255, 253, 249, 0.18);
+  background: rgba(var(--paper-rgb), 0.18);
 }
 
 .editable:focus-visible {
@@ -22,7 +22,7 @@
 }
 
 .placeholder {
-  opacity: 0.6;
+  color: var(--small-text);
   font-style: italic;
 }
 
@@ -33,7 +33,7 @@
   padding: 2px 0;
   border: 0;
   border-bottom: 1px dashed currentColor;
-  background: rgba(255, 253, 249, 0.35);
+  background: rgba(var(--paper-rgb), 0.35);
   font: inherit;
   color: inherit;
   resize: none;
@@ -107,7 +107,7 @@
   background: var(--tab-rose-soft);
   font-family: var(--font-ui);
   font-size: 13px;
-  color: rgba(var(--ink-rgb), 0.62);
+  color: var(--small-text);
 }
 
 .newTab:hover {
@@ -138,7 +138,7 @@
 }
 
 .more:hover {
-  background: rgba(255, 253, 249, 0.18);
+  background: rgba(var(--paper-rgb), 0.18);
 }
 
 .menu {
@@ -146,7 +146,7 @@
   z-index: 40;
   padding: 6px;
   background: var(--paper);
-  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  border: 1px solid var(--line-color);
   box-shadow: 0 14px 30px -16px rgba(var(--ink-rgb), 0.45);
 }
 
@@ -175,21 +175,21 @@
   --cover-bg: var(--cover-sage);
   --cover-ink: var(--rose-deep);
   --cover-small: var(--tab-rose);
-  --cover-mono: rgba(var(--ink-rgb), 0.72);
+  --cover-mono: var(--ink);
   position: relative;
   border-top: 14px solid var(--tab-rose);
   background-color: var(--cover-bg);
   /* a faint linen weave over the board */
   background-image:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(74, 42, 51, 0.04) 0 1px, transparent 1px 3px);
+    repeating-linear-gradient(0deg, rgba(var(--white-rgb), 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(var(--ink-rgb), 0.04) 0 1px, transparent 1px 3px);
   color: var(--cover-ink);
 }
 
 [data-cover='rose'] {
   --cover-bg: var(--cover-rose);
   --cover-ink: var(--tab-rose);
-  --cover-small: #8a3a50;
+  --cover-small: var(--cover-rose-small);
 }
 
 [data-cover='cream'] {
@@ -199,8 +199,8 @@
 [data-cover='plum'] {
   --cover-bg: var(--cover-plum);
   --cover-ink: var(--rose);
-  --cover-small: #f2d2da;
-  --cover-mono: rgba(255, 253, 249, 0.78);
+  --cover-small: var(--cover-plum-small);
+  --cover-mono: var(--paper);
 }
 
 .cover {
@@ -329,7 +329,7 @@
   top: -48px;
   translate: -50% 0;
   overflow: visible;
-  filter: drop-shadow(0 2px 1.5px rgba(74, 42, 51, 0.22));
+  filter: drop-shadow(0 2px 1.5px rgba(var(--ink-rgb), 0.22));
 }
 
 /* ── empty ── */
@@ -395,7 +395,7 @@
   font-size: 15px;
   line-height: 1.5;
   text-align: center;
-  color: rgba(var(--ink-rgb), 0.72);
+  color: var(--ink);
 }
 
 @media (max-width: 720px) {

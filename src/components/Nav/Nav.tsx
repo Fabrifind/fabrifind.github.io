@@ -6,7 +6,7 @@ import { MODES, type Mode } from '../../config/modes'
 import { useMode } from '../../mode/ModeContext'
 import { useSaved } from '../../saved/SavedContext'
 import { BookmarkIcon, EnvelopeIcon, InfoIcon, ProfileIcon, ToteIcon } from '../icons/icons'
-import wordmark from '../../assets/brand/fabrifind-wordmark.png'
+import { Wordmark } from '../Wordmark/Wordmark'
 import styles from './Nav.module.css'
 
 const MODE_ORDER: Mode[] = ['student', 'brand']
@@ -88,7 +88,7 @@ export function Nav() {
             className={styles.wordmark}
             style={{ opacity: logoInNav ? 1 : 0 }}
           >
-            <img src={wordmark} alt="" draggable={false} />
+            <Wordmark />
           </span>
         </Link>
 

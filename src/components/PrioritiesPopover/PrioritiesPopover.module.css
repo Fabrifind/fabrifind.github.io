@@ -7,7 +7,7 @@
   place-items: center;
   padding: 16px;
   overflow-y: auto;
-  background: rgba(251, 247, 240, 0.78);
+  background: rgba(var(--cream-rgb), 0.78);
 }
 
 .card {
@@ -27,7 +27,7 @@
   content: '';
   position: absolute;
   inset: 8px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border: 1px dashed var(--line-color);
   pointer-events: none;
 }
 
@@ -43,7 +43,7 @@
   border: 0;
   background: none;
   border-radius: 50%;
-  color: rgba(var(--ink-rgb), 0.7);
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -52,7 +52,7 @@
   font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--sage-deep);
+  color: var(--small-text);
 }
 
 .title {
@@ -101,5 +101,5 @@
   margin: 10px 0 0;
   font-size: 11px;
   text-align: right;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }

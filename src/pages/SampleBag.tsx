@@ -296,8 +296,8 @@ function Envelope({ lines, sealed, index, reduced }: EnvelopeProps) {
           <svg viewBox="0 0 400 165" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id={g('flap')} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#82283D" />
-                <stop offset="1" stopColor="#6E1E33" />
+                <stop offset="0" stopColor="var(--envelope-flap-top)" />
+                <stop offset="1" stopColor="var(--envelope-flap-bottom)" />
               </linearGradient>
             </defs>
             <path d="M0 0 H400 L216 152 Q200 166 184 152 Z" fill={`url(#${g('flap')})`} />
@@ -329,16 +329,16 @@ function Envelope({ lines, sealed, index, reduced }: EnvelopeProps) {
         <svg className={styles.pockets} viewBox="0 0 400 270" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id={g('left')} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#6C1D31" />
-              <stop offset="1" stopColor="#7A2438" />
+              <stop offset="0" stopColor="var(--envelope-left)" />
+              <stop offset="1" stopColor="var(--wine)" />
             </linearGradient>
             <linearGradient id={g('right')} x1="1" y1="0" x2="0" y2="0">
-              <stop offset="0" stopColor="#661B2F" />
-              <stop offset="1" stopColor="#762236" />
+              <stop offset="0" stopColor="var(--envelope-right)" />
+              <stop offset="1" stopColor="var(--envelope-right-edge)" />
             </linearGradient>
             <linearGradient id={g('bottom')} x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stopColor="#6A1C30" />
-              <stop offset="1" stopColor="#7E263B" />
+              <stop offset="0" stopColor="var(--envelope-bottom)" />
+              <stop offset="1" stopColor="var(--envelope-bottom-edge)" />
             </linearGradient>
           </defs>
           <path d="M0 0 L186 138 Q196 147 186 156 L0 270 Z" fill={`url(#${g('left')})`} />
@@ -401,9 +401,9 @@ function WaxSeal() {
     <svg viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <radialGradient id={gid} cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="#B65A72" />
-          <stop offset="0.55" stopColor="#93374F" />
-          <stop offset="1" stopColor="#6A2036" />
+          <stop offset="0" stopColor="var(--seal-light)" />
+          <stop offset="0.55" stopColor="var(--seal-mid)" />
+          <stop offset="1" stopColor="var(--seal-dark)" />
         </radialGradient>
       </defs>
       {/* a slightly uneven wax edge */}
@@ -411,13 +411,13 @@ function WaxSeal() {
         d="M32 2.5 C40 2 46 5 51 9.5 C57 14 61 21 61 29 C62 38 59 45 53 51.5 C47 58 40 61.5 31.5 61.5 C23 61 16 58.5 10.5 52.5 C5 47 2.5 39.5 2.8 31.5 C3 23 6 16 11.5 10.5 C17 5.5 24 3 32 2.5 Z"
         fill={`url(#${gid})`}
       />
-      <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(60,12,26,0.45)" strokeWidth="1.3" />
-      <circle cx="32.6" cy="32.6" r="22" fill="none" stroke="rgba(255,214,224,0.3)" strokeWidth="0.8" />
+      <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(var(--seal-shadow-rgb), 0.45)" strokeWidth="1.3" />
+      <circle cx="32.6" cy="32.6" r="22" fill="none" stroke="rgba(var(--seal-light-rgb), 0.3)" strokeWidth="0.8" />
       {/* emboss: a light edge below-right, a shadow edge above-left, then the rose itself */}
-      <g fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" transform="translate(0.7 0.7)" stroke="rgba(255,214,224,0.42)">
+      <g fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" transform="translate(0.7 0.7)" stroke="rgba(var(--seal-light-rgb), 0.42)">
         {rose}
       </g>
-      <g fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="rgba(60,12,26,0.6)">
+      <g fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="rgba(var(--seal-shadow-rgb), 0.6)">
         {rose}
       </g>
     </svg>

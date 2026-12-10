@@ -9,7 +9,7 @@
   max-width: calc(100% - 24px);
   padding: 4px 10px;
   background: var(--paper);
-  border: 1px solid rgba(var(--ink-rgb), 0.55);
+  border: 1px solid var(--line-color);
   border-radius: 999px;
   box-shadow:
     0 1px 2px rgba(var(--ink-rgb), 0.08),
@@ -21,7 +21,7 @@
   content: '';
   position: absolute;
   inset: 3px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.28);
+  border: 1px dashed var(--line-color);
   border-radius: 999px;
   pointer-events: none;
 }
@@ -57,7 +57,7 @@
 }
 
 .item:hover {
-  background: rgba(201, 214, 180, 0.45);
+  background: rgba(var(--sage-rgb), 0.45);
 }
 
 .item[aria-current='page'] {
@@ -112,7 +112,7 @@
   translate: -50% 0;
   padding: 4px 9px;
   background: var(--cream);
-  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  border: 1px dashed var(--line-color);
   border-radius: 2px;
   box-shadow: 0 6px 14px -8px rgba(var(--ink-rgb), 0.35);
   font-size: 11px;

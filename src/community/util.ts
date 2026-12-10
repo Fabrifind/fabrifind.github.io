@@ -1,4 +1,5 @@
 import type { Post, Reply } from './seed'
+import { token } from '../styles/token'
 
 export type Sort = 'popular' | 'new' | 'unanswered'
 export const SORTS: { id: Sort; label: string }[] = [
@@ -59,7 +60,7 @@ export function downscale(file: File, max = 1200): Promise<string> {
       canvas.height = Math.round(img.height * k)
       const ctx = canvas.getContext('2d')
       if (!ctx) return reject(new Error('no canvas'))
-      ctx.fillStyle = '#FFFDF8'
+      ctx.fillStyle = token('--paper-card', '#FFFDF8')
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
       URL.revokeObjectURL(url)

@@ -10,7 +10,7 @@
   margin: clamp(12px, 3vh, 24px) auto 0;
   padding: 4px;
   gap: 4px;
-  border: 1px solid rgba(var(--ink-rgb), 0.5);
+  border: 1px solid var(--line-color);
   border-radius: 999px;
   background: var(--paper);
 }
@@ -18,7 +18,7 @@
   content: '';
   position: absolute;
   inset: 2px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.18);
+  border: 1px dashed var(--line-color);
   border-radius: 999px;
   pointer-events: none;
 }
@@ -39,7 +39,7 @@
   transition: background-color 0.25s, color 0.25s;
 }
 .tab:hover {
-  background: rgba(201, 214, 180, 0.4);
+  background: rgba(var(--sage-rgb), 0.4);
 }
 .tab[aria-selected='true'] {
   background: var(--ink);

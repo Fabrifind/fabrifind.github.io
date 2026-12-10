@@ -3,10 +3,12 @@ import { byId } from '../data/materials'
 import { TOILE, tileImage } from './fabricTile'
 import { useSaveToProjects } from '../projects/ProjectsContext'
 import { canvasToSketch } from '../projects/image'
+import { token } from '../styles/token'
 import styles from './SketchPad.module.css'
 
 const SIZE = 640
-const INK = '#4A2A33'
+const ink = () => token('--ink', '#4A2A33')
+const white = () => token('--white', '#FFFFFF')
 const EXAMPLE_KEY = 'mf-sketch-example-seen'
 /** how much of the cloth tile shows per canvas pixel: enough weave to read at this size */
 const TEXTURE_SCALE = 0.55
@@ -16,7 +18,7 @@ type Tool = 'pen' | 'fill' | 'eraser'
 /** The example the pad opens with the first time: a simple sleeveless dress, closed shapes ready to fill. */
 function drawExample(g: CanvasRenderingContext2D) {
   g.save()
-  g.strokeStyle = INK
+  g.strokeStyle = ink()
   g.lineWidth = 3
   g.lineJoin = 'round'
   g.lineCap = 'round'
@@ -125,7 +127,7 @@ export function SketchPad({ fabric }: { fabric: string | null }) {
   const blank = () => {
     const g = ctx()
     if (!g) return
-    g.fillStyle = '#ffffff'
+    g.fillStyle = white()
     g.fillRect(0, 0, SIZE, SIZE)
   }
 
@@ -163,7 +165,7 @@ export function SketchPad({ fabric }: { fabric: string | null }) {
   const style = (g: CanvasRenderingContext2D) => {
     g.lineCap = 'round'
     g.lineJoin = 'round'
-    g.strokeStyle = tool === 'eraser' ? '#ffffff' : INK
+    g.strokeStyle = tool === 'eraser' ? white() : ink()
     g.lineWidth = tool === 'eraser' ? 24 : 3
   }
 

@@ -68,7 +68,7 @@ button:focus-visible,
 }
 
 ::selection {
-  background: rgba(233, 169, 183, 0.45);
+  background: rgba(var(--rose-rgb), 0.45);
   color: var(--ink);
 }
 

@@ -74,11 +74,8 @@
   display: block;
 }
 
-.wordmark img {
-  display: block;
+.wordmark > * {
   height: 44px;
-  width: auto;
-  user-select: none;
 }
 
 .right {
@@ -105,7 +102,7 @@
 
 .modeDot {
   padding: 0 10px;
-  color: rgba(var(--ink-rgb), 0.35);
+  color: var(--small-text);
 }
 
 .mode {
@@ -118,7 +115,7 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
   cursor: pointer;
   transition: color 0.25s;
 }
@@ -228,7 +225,7 @@
   translate: -50% 0;
   padding: 4px 9px;
   background: var(--cream);
-  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  border: 1px dashed var(--line-color);
   border-radius: 2px;
   box-shadow: 0 6px 14px -8px rgba(var(--ink-rgb), 0.35);
   font-family: var(--font-ui);
@@ -272,7 +269,7 @@
   :global(html[data-curtain='away']) .row {
     padding-right: var(--gutter);
   }
-  .wordmark img {
+  .wordmark > * {
     height: 38px;
   }
   .modesWrap,
@@ -311,7 +308,7 @@
 }
 
 @media (max-width: 400px) {
-  .wordmark img {
+  .wordmark > * {
     height: 34px;
   }
   .icon {

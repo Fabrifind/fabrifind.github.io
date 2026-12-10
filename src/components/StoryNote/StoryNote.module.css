@@ -17,7 +17,7 @@
   right: 0;
   width: 26px;
   height: 26px;
-  background: linear-gradient(225deg, var(--cream) 50%, #efe6da 50%);
+  background: linear-gradient(225deg, var(--cream) 50%, var(--curl-cream) 50%);
   box-shadow: -1px 1px 2px rgba(var(--ink-rgb), 0.12);
   border-bottom-left-radius: 2px;
   transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out);
@@ -46,7 +46,7 @@
 
 .open .fold {
   background: none;
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.15);
+  border-bottom: 1px dashed var(--line-color);
   border-radius: 3px 3px 0 0;
 }
 
@@ -61,7 +61,7 @@
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 .body {
@@ -93,7 +93,7 @@
   font-family: var(--font-note);
   font-size: 13.5px;
   line-height: 1.55;
-  color: rgba(var(--ink-rgb), 0.82);
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

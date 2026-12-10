@@ -1,3 +1,5 @@
+import { token } from '../styles/token'
+
 /** Longest side of a stored sketch, in px. Keeps each one well under localStorage's limits. */
 export const SKETCH_MAX = 900
 const QUALITY = 0.85
@@ -9,7 +11,7 @@ function fromImage(img: HTMLImageElement | HTMLCanvasElement, w: number, h: numb
   c.height = Math.max(1, Math.round(h * s))
   const g = c.getContext('2d')!
   // JPEG has no transparency: drawings on a clear canvas go onto paper white
-  g.fillStyle = '#FFFDF9'
+  g.fillStyle = token('--paper', '#FFFDF9')
   g.fillRect(0, 0, c.width, c.height)
   g.drawImage(img, 0, 0, c.width, c.height)
   return c.toDataURL('image/jpeg', QUALITY)

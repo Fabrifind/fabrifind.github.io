@@ -6,6 +6,7 @@
 // place colours outside the site palette appear.
 
 import { assetUrl } from '../assetUrl'
+import { token } from '../styles/token'
 
 type Weave = {
   /** base colour of the cloth */
@@ -143,8 +144,9 @@ const FALLBACK: Weave = {
 }
 
 // Highlights and shadows use the palette's paper and ink, so the cloth sits warm on the page.
-const PAPER = '#FFFDF9'
-const INK = '#4A2A33'
+// (read from tokens.css each time a cloth is drawn)
+const paper = () => token('--paper', '#FFFDF9')
+const ink = () => token('--ink', '#4A2A33')
 
 // 5:4 like the card's sample window; small enough that threads stay visible when shown ~300px wide
 const BASE_W = 320
@@ -174,6 +176,8 @@ export const weaveOf = (id: string): Readonly<Weave> => WEAVES[id] ?? FALLBACK
  */
 export function fabricSvg(id: string, { flat = false, scale = 1 } = {}) {
   const w = WEAVES[id] ?? FALLBACK
+  const PAPER = paper()
+  const INK = ink()
   // a larger piece of the same cloth (threads stay the same size)
   const W = BASE_W * scale
   const H = BASE_H * scale
@@ -251,7 +255,7 @@ export function fabricSvg(id: string, { flat = false, scale = 1 } = {}) {
     </filter>
     <filter id="crumple" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="3" seed="${w.seed + 4}" result="t"/>
-      <feDiffuseLighting in="t" surfaceScale="${f(7 + 5 * (1 - w.sheen))}" lighting-color="#fff" result="l">
+      <feDiffuseLighting in="t" surfaceScale="${f(7 + 5 * (1 - w.sheen))}" lighting-color="${token('--white', '#FFFFFF')}" result="l">
         <feDistantLight azimuth="225" elevation="52"/>
       </feDiffuseLighting>
       <feColorMatrix in="l" result="shadow" values="0 0 0 0 ${sr}  0 0 0 0 ${sg}  0 0 0 0 ${sb}  -0.8 0 0 0 0.6"/>

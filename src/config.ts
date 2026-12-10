@@ -18,9 +18,9 @@ export const config = {
    */
   blindStyle: 'straight' as BlindStyle,
   /** ms the closed blind rests on first load before the cord is tugged (a click or key still skips) */
-  introHold: 2000,
+  introHold: 800,
   /** seconds the blind takes to rise into its gathered strip (the brief's original was 1.5) */
-  riseDuration: 2,
+  riseDuration: 1.2,
   /** Number of fabric sections (= pleats in the gathered strip). */
   folds: 4,
   /** Height of the gathered strip, hem included (px). */
@@ -28,9 +28,10 @@ export const config = {
   gatheredHeightMobile: 32,
   /** Height of the hem band at the bottom of the blind (px). */
   hem: 12,
-  /** How far below the gathered strip the acorn rests (px). */
-  cordRest: 180,
-  cordRestMobile: 140,
+  /** How far below the gathered strip the acorn rests once the blind is up (px): small, so it tucks into the strip. */
+  cordRest: 4,
+  /** Mobile: the cord fades away after the rise, so this is only where it heads while fading. */
+  cordRestMobile: 4,
   /** Cord inset from the right edge, as a fraction of viewport width. */
   cordInset: 0.07,
   /** The six materials on the landing's "From the swatch library" board (one per family). */

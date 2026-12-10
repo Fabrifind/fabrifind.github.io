@@ -130,38 +130,38 @@ function BulldogClip() {
       <defs>
         {/* brass sheen: darker at the ends, light across the middle */}
         <linearGradient id="brass-bar" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="154" y2="0">
-          <stop offset="0" stopColor="#A8956C" />
-          <stop offset="0.28" stopColor="#CBBA90" />
-          <stop offset="0.52" stopColor="#ECE1C3" />
-          <stop offset="0.78" stopColor="#CBBA90" />
-          <stop offset="1" stopColor="#A8956C" />
+          <stop offset="0" stopColor="var(--brass-dark)" />
+          <stop offset="0.28" stopColor="var(--brass-warm)" />
+          <stop offset="0.52" stopColor="var(--brass-shine)" />
+          <stop offset="0.78" stopColor="var(--brass-warm)" />
+          <stop offset="1" stopColor="var(--brass-dark)" />
         </linearGradient>
         <linearGradient id="brass-tab" gradientUnits="userSpaceOnUse" x1="66" y1="0" x2="102" y2="0">
-          <stop offset="0" stopColor="#B4A178" />
-          <stop offset="0.5" stopColor="#D2C39C" />
-          <stop offset="1" stopColor="#B4A178" />
+          <stop offset="0" stopColor="var(--brass-rim)" />
+          <stop offset="0.5" stopColor="var(--brass-rim-light)" />
+          <stop offset="1" stopColor="var(--brass-rim)" />
         </linearGradient>
         <linearGradient id="brass-tab-shade" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="50">
-          <stop offset="0" stopColor="#E4D6B4" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#8F7D58" stopOpacity="0.3" />
+          <stop offset="0" stopColor="var(--brass-light)" stopOpacity="0.35" />
+          <stop offset="1" stopColor="var(--brass-shadow)" stopOpacity="0.3" />
         </linearGradient>
         <linearGradient id="brass-bar-shade" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="82">
-          <stop offset="0" stopColor="#F4ECD6" stopOpacity="0.35" />
-          <stop offset="0.72" stopColor="#F4ECD6" stopOpacity="0" />
-          <stop offset="0.76" stopColor="#8F7D58" stopOpacity="0.22" />
-          <stop offset="1" stopColor="#8F7D58" stopOpacity="0.3" />
+          <stop offset="0" stopColor="var(--brass-glint)" stopOpacity="0.35" />
+          <stop offset="0.72" stopColor="var(--brass-glint)" stopOpacity="0" />
+          <stop offset="0.76" stopColor="var(--brass-shadow)" stopOpacity="0.22" />
+          <stop offset="1" stopColor="var(--brass-shadow)" stopOpacity="0.3" />
         </linearGradient>
       </defs>
       {/* the hanger tab with its hole */}
       <path d="M66 52 V24 Q66 14 76 14 H92 Q102 14 102 24 V52 Z" fill="url(#brass-tab)" />
       <path d="M66 52 V24 Q66 14 76 14 H92 Q102 14 102 24 V52 Z" fill="url(#brass-tab-shade)" />
-      <circle cx="84" cy="26" r="6.4" fill="rgba(110,92,58,0.55)" />
-      <circle cx="84" cy="26.4" r="5.2" fill="#FFFDF9" />
+      <circle cx="84" cy="26" r="6.4" fill="rgba(var(--brass-hole-rgb), 0.55)" />
+      <circle cx="84" cy="26.4" r="5.2" fill="var(--paper)" />
       {/* the wide bar */}
       <rect x="14" y="50" width="140" height="32" rx="5" fill="url(#brass-bar)" />
       <rect x="14" y="50" width="140" height="32" rx="5" fill="url(#brass-bar-shade)" />
       {/* highlight line near the top */}
-      <path d="M21 55.5 H147" stroke="rgba(255,252,240,0.85)" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M21 55.5 H147" stroke="rgba(var(--brass-line-rgb), 0.85)" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   )
 }

@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: rgba(251, 247, 240, 0.86);
+  background: rgba(var(--cream-rgb), 0.86);
 }
 
 .overlay::before {

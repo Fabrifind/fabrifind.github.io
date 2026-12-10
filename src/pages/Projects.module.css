@@ -78,7 +78,7 @@
 .outline {
   min-height: 32px;
   padding: 0 13px;
-  border: 1px solid rgba(var(--ink-rgb), 0.45);
+  border: 1px solid var(--line-color);
   border-radius: 999px;
   background: transparent;
   font-family: var(--font-ui);
@@ -107,7 +107,7 @@
   margin: 14px 0 0;
   font-family: var(--font-display);
   font-size: 20px;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }
 
 .confirmTitle {
@@ -123,7 +123,7 @@
   margin: 0;
   font-family: var(--font-ui);
   font-size: 13.5px;
-  color: rgba(var(--ink-rgb), 0.7);
+  color: var(--ink);
 }
 
 .confirmButtons {

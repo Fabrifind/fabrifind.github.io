@@ -22,7 +22,7 @@
   height: 8px;
   background-color: var(--cream);
   background-size: 110px auto;
-  border-bottom: 1px solid rgba(var(--ink-rgb), 0.08);
+  border-bottom: 1px solid var(--line-color);
 }
 
 .body {
@@ -56,14 +56,14 @@
   flex: 1 1 0;
   min-width: 0;
   height: 52px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.25);
+  border: 1px dashed var(--line-color);
   border-radius: 3px;
   background: rgba(var(--paper-rgb), 0.6);
 }
 
 .filled {
   border-style: solid;
-  border-color: rgba(var(--ink-rgb), 0.1);
+  border-color: var(--line-color);
   background: var(--paper);
 }
 
@@ -114,7 +114,7 @@
   border: 0;
   border-radius: 50%;
   background: none;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
   cursor: pointer;
 }
 
@@ -150,7 +150,7 @@
     width: auto;
     max-width: calc(100vw - 24px);
     border-radius: 999px;
-    border: 1px solid rgba(var(--ink-rgb), 0.2);
+    border: 1px solid var(--line-color);
   }
   .open {
     width: calc(100vw - 24px);
@@ -217,11 +217,11 @@
     margin-left: -8px;
   }
   .pillMore {
-    color: rgba(var(--ink-rgb), 0.6);
+    color: var(--small-text);
   }
   .chev {
     font-size: 10px;
-    color: rgba(var(--ink-rgb), 0.55);
+    color: var(--small-text);
   }
   .pillGo {
     padding: 8px 14px;

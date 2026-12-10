@@ -20,13 +20,13 @@ export type Circle = { id: CircleId; name: string; note: string; colour: string 
 
 /** Member counts are example numbers. `colour` is the card's left edge and the post's top edge. */
 export const CIRCLES: Circle[] = [
-  { id: 'all', name: 'All circles', note: 'everything', colour: '#E8D9D3' },
-  { id: 'materials', name: 'Materials', note: '2.1k members', colour: '#BFCB9E' },
-  { id: 'sourcing', name: 'Sourcing in India', note: '1.4k members', colour: '#EBB8C3' },
-  { id: 'student', name: 'Student corner', note: '3.2k members', colour: '#EADCB0' },
-  { id: 'brand', name: 'Brand & production', note: '980 members', colour: '#B9C6D6' },
-  { id: 'careers', name: 'Careers', note: '1.1k members', colour: '#D3C3DD' },
-  { id: 'news', name: 'Industry news', note: 'verified or sourced', colour: '#6B3447' },
+  { id: 'all', name: 'All circles', note: 'everything', colour: 'var(--edge-blush)' },
+  { id: 'materials', name: 'Materials', note: '2.1k members', colour: 'var(--cover-sage)' },
+  { id: 'sourcing', name: 'Sourcing in India', note: '1.4k members', colour: 'var(--cover-rose)' },
+  { id: 'student', name: 'Student corner', note: '3.2k members', colour: 'var(--circle-gold)' },
+  { id: 'brand', name: 'Brand & production', note: '980 members', colour: 'var(--circle-blue)' },
+  { id: 'careers', name: 'Careers', note: '1.1k members', colour: 'var(--circle-lilac)' },
+  { id: 'news', name: 'Industry news', note: 'verified or sourced', colour: 'var(--cover-plum)' },
 ]
 
 export const circleById = (id: string) => CIRCLES.find((c) => c.id === id)

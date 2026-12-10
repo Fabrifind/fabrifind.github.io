@@ -1,32 +1,188 @@
 :root {
-  --cream: #FBF7F0;
-  --paper: #FFFDF9;
-  --sage: #C9D6B4;
-  --sage-deep: #8FA27A;
-  --rose: #E9A9B7;
-  --rose-deep: #B9677C;
-  --wine: #7A2438; /* burgundy of the sample-bag envelope; used for accent text */
-  --ink: #4A2A33;
-  --cord: #F7F3EC;
+  /* ── Palette: burgundy and white ──
+     Change a colour here; the older names below point at these. */
+  --page-bg: #FFFFFF;     /* page background */
+  --card-bg: #FBF7F8;     /* cards, panels, notes */
+  --text-color: #24040C;  /* body text */
+  --accent: #800020;      /* accent text, buttons, links */
+  --soft-fill: #EDDBE0;   /* chips, tags, highlights */
+  --line-color: #CF9EAA;  /* borders, dividers, dashed edges */
+  --small-text: #800020;  /* labels, hints, captions, meta */
+  /* the same colours as numbers, for shadows and see-through washes */
+  --page-bg-rgb: 255, 255, 255;
+  --card-bg-rgb: 251, 247, 248;
+  --text-color-rgb: 36, 4, 12;
+  --accent-rgb: 128, 0, 32;
+  --soft-fill-rgb: 237, 219, 224;
+  --line-color-rgb: 207, 158, 170;
+
+  --cream: var(--page-bg);
+  --paper: var(--card-bg);
+  --sage: var(--soft-fill);
+  --sage-deep: var(--line-color);
+  --rose: var(--soft-fill);
+  --rose-deep: var(--accent);
+  --wine: var(--accent);
+  --logo: var(--accent);
+  --ink: var(--text-color);
+  --cord: var(--card-bg);
 
   /* My Projects: diary covers, tabs and page paper */
-  --cover-sage: #BFCB9E;
-  --cover-rose: #EBB8C3;
-  --cover-cream: #EFE6D6;
-  --cover-plum: #6B3447;
-  --tab-rose: #A84E66;
-  --tab-rose-soft: #E8DADB;
-  --paper-warm: #F4F1EB;
-  --paper-dot: rgba(74, 42, 51, 0.09);
-  --note-pink: #F6DEE5;
-  --note-line: rgba(140, 150, 205, 0.32);
-  --note-margin: rgba(233, 169, 183, 0.75);
+  --cover-sage: var(--line-color);
+  --cover-rose: var(--soft-fill);
+  --cover-cream: var(--card-bg);
+  --cover-plum: var(--accent);
+  --tab-rose: var(--accent);
+  --tab-rose-soft: var(--soft-fill);
+  --paper-warm: var(--card-bg);
+  --paper-dot: rgba(var(--text-color-rgb), 0.09);
+  --note-pink: var(--soft-fill);
+  --note-line: rgba(var(--line-color-rgb), 0.45);
+  --note-margin: rgba(var(--accent-rgb), 0.45);
   --ring-light: #E4E2E1;
   --ring-mid: #A9A5A6;
   --ring-dark: #6E6668;
 
-  --ink-rgb: 74, 42, 51;
-  --paper-rgb: 255, 253, 249;
+  /* Older names for the colours as numbers; they follow the palette above. */
+  --ink-rgb: var(--text-color-rgb);
+  --paper-rgb: var(--card-bg-rgb);
+  --cream-rgb: var(--page-bg-rgb);
+  --rose-rgb: var(--soft-fill-rgb);
+  --rose-deep-rgb: var(--accent-rgb);
+  --sage-rgb: var(--soft-fill-rgb);
+  --sage-deep-rgb: var(--line-color-rgb);
+  --note-pink-rgb: var(--soft-fill-rgb);
+  --cover-plum-rgb: var(--accent-rgb);
+  --white-rgb: 255, 255, 255;
+  /* plain black, only ever used faint, for shading */
+  --shade-rgb: 0, 0, 0;
+
+  /* ── Paper and surfaces ── */
+  --white: #FFFFFF;
+  --paper-card: var(--card-bg); /* cards, modals and notes */
+  --paper-card-rgb: var(--card-bg-rgb);
+  --paper-bright: var(--card-bg); /* polaroids and lined notes in My Projects */
+  --paper-blush: var(--card-bg);
+  --paper-rose: var(--card-bg); /* Compare page paper */
+  --hover-blush: var(--soft-fill);
+  --photo-wait: var(--soft-fill); /* behind a photo while it loads */
+  --photo-empty: var(--soft-fill);
+  --edge-blush: var(--line-color); /* card edges in Community */
+
+  /* ── Darker ink for hover on ink buttons ── */
+  --ink-hover: var(--accent);
+  --ink-hover-warm: var(--accent);
+
+  /* ── Sage greens ── */
+  --sage-text: var(--small-text); /* green text on sage chips */
+  --sage-text-soft: var(--small-text);
+  --sage-text-ask: var(--small-text);
+  --sage-done: var(--soft-fill);
+  --sage-wash: var(--card-bg);
+
+  /* ── Roses ── */
+  --rose-wash: var(--soft-fill);
+  --rose-flag: var(--soft-fill);
+  --rose-avatar: var(--soft-fill);
+  --cover-rose-small: var(--accent);
+  --cover-plum-small: var(--soft-fill);
+
+  /* ── Community circles and post tags ── */
+  --circle-blue: var(--line-color);
+  --circle-blue-rgb: var(--line-color-rgb);
+  --circle-lilac: var(--soft-fill);
+  --circle-lilac-rgb: var(--soft-fill-rgb);
+  --circle-gold: #E0BFC7;
+  --tag-blue-text: var(--small-text);
+  --tag-gold: var(--soft-fill);
+  --tag-gold-text: var(--small-text);
+  --tag-lilac-text: var(--small-text);
+
+  /* ── Ask Fabrifind answer tags ── */
+  --tag-teal-text: var(--small-text);
+  --tag-teal-rgb: var(--soft-fill-rgb);
+  --tag-teal-line-rgb: var(--line-color-rgb);
+  --tag-plum-text: var(--small-text);
+  --tag-plum-rgb: var(--soft-fill-rgb);
+  --tag-plum-line-rgb: var(--line-color-rgb);
+  --tag-ochre-text: var(--small-text);
+  --tag-ochre-rgb: var(--soft-fill-rgb);
+  --tag-ochre-line-rgb: var(--line-color-rgb);
+
+  /* ── Pearl pins and dots ── */
+  --pearl-glow: #F6EEE6;
+  --pearl-mid: #EFE6DD;
+  --pearl-shade: #E2D2CB;
+  --pearl-deep: #DDCDC6;
+  --pearl-dot: #D9C7C1;
+  --pearl-edge: #CDB8B3;
+
+  /* ── Page curls, backdrops, Try It On ── */
+  --curl-cream: var(--soft-fill);
+  --curl-light: #F0E2E6;
+  --curl-shine: var(--card-bg);
+  --curl-shade: #E3C9D0;
+  --stage-top: #E3C9D0;
+  --stage-bottom: var(--soft-fill);
+  --look-empty: #E3C9D0;
+  --garment-button: var(--card-bg);
+  --garment-shadow: #5A3B36;
+  --debug-dot: #E0457B; /* landmark dots, only shown while debugging the model */
+  --debug-label: #7A1F43;
+
+  /* ── Clip on the Compare page (burgundy enamel; names kept from the old brass) ── */
+  --brass-glint: #F6EDF0;
+  --brass-shine: #E0BFC7;
+  --brass-light: var(--line-color);
+  --brass-rim-light: #C27F90;
+  --brass-warm: #A8445E;
+  --brass-mid: #A3405A;
+  --brass-rim: #8F2240;
+  --brass-dark: var(--accent);
+  --brass-shadow: #5C0018;
+  --brass-hole-rgb: 74, 0, 19;
+  --brass-line-rgb: 255, 240, 244;
+
+  /* ── Acorn and cord of the pull cord (blush wood) ── */
+  --acorn-body-left: #E8CFD6;
+  --acorn-body-shine: #F6EDF0;
+  --acorn-body-right: #D9B3BD;
+  --acorn-cap-left: #DDBCC5;
+  --acorn-cap-shine: #F0E2E6;
+  --acorn-cap-right: var(--line-color);
+  --acorn-knot: var(--soft-fill);
+  --acorn-ridge: #C08A98;
+  --acorn-band: #E6CDD4;
+  --acorn-grain: #D6AAB5;
+  --cord-twist: #E3C9D0;
+
+  /* ── Blind on the landing ── */
+  --blind-backing: #4A0013; /* the dark gaps between pleats */
+  /* the blind photo keeps its weave but takes this colour */
+  --blind-tint: var(--accent);
+
+  /* ── Sample bag: burgundy envelope and wax seal ── */
+  --envelope-back-top: #4A0013;
+  --envelope-back-bottom: #5A0017;
+  --envelope-flap-top: #8E0A2C;
+  --envelope-flap-bottom: #70001B;
+  --envelope-left: #70001B;
+  --envelope-right: #69001A;
+  --envelope-right-edge: #79001E;
+  --envelope-bottom: #6C001B;
+  --envelope-bottom-edge: #820022;
+  --envelope-shadow-rgb: 40, 0, 10;
+  --envelope-glint-rgb: 255, 205, 218;
+  --seal-light: #B3405E;
+  --seal-mid: #8F0A2E;
+  --seal-dark: #66001A;
+  --seal-shadow-rgb: 50, 0, 13;
+  --seal-light-rgb: 255, 214, 224;
+
+  /* ── Stamp in My Projects (same burgundy as the wax seal) ── */
+  --stamp-light: var(--seal-light);
+  --stamp-mid: var(--seal-mid);
+  --stamp-dark: var(--seal-dark);
 
   --gathered: 36px;
   /* room kept at the top for the blind: only the landing has one */

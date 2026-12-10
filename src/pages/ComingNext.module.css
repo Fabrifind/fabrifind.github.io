@@ -20,7 +20,7 @@
 
 .icon {
   display: inline-block;
-  color: var(--sage-deep);
+  color: var(--small-text);
 }
 
 .script {
@@ -59,7 +59,7 @@
   margin: 18px auto 0;
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(var(--ink-rgb), 0.75);
+  color: var(--ink);
 }
 
 .tags {
@@ -77,5 +77,5 @@
   border: 1px solid var(--sage-deep);
   border-radius: 999px;
   font-size: 13px;
-  background: rgba(201, 214, 180, 0.35);
+  background: rgba(var(--sage-rgb), 0.35);
 }

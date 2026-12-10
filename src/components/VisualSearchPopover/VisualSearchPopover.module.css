@@ -8,7 +8,7 @@
   display: grid;
   gap: 12px;
   background: var(--paper);
-  border: 1px solid rgba(var(--ink-rgb), 0.1);
+  border: 1px solid var(--line-color);
   border-radius: 3px;
   box-shadow:
     0 1px 2px rgba(var(--ink-rgb), 0.08),
@@ -24,21 +24,21 @@
   width: 11px;
   height: 11px;
   background: var(--paper);
-  border-left: 1px solid rgba(var(--ink-rgb), 0.1);
-  border-top: 1px solid rgba(var(--ink-rgb), 0.1);
+  border-left: 1px solid var(--line-color);
+  border-top: 1px solid var(--line-color);
   transform: rotate(45deg);
 }
 
 .drop {
   min-height: 108px;
   padding: 16px;
-  border: 1.3px dashed rgba(var(--ink-rgb), 0.35);
+  border: 1.3px dashed var(--line-color);
   border-radius: 2px;
-  background: rgba(201, 214, 180, 0.12);
+  background: rgba(var(--sage-rgb), 0.12);
   font-family: var(--font-note);
   font-size: 14.5px;
   line-height: 1.3;
-  color: rgba(var(--ink-rgb), 0.8);
+  color: var(--ink);
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 }
@@ -46,15 +46,15 @@
 .drop:hover,
 .over {
   border-color: var(--rose-deep);
-  background: rgba(233, 169, 183, 0.14);
+  background: rgba(var(--rose-rgb), 0.14);
 }
 
 .linkRow {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: rgba(var(--ink-rgb), 0.6);
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.35);
+  color: var(--small-text);
+  border-bottom: 1px dashed var(--line-color);
 }
 
 .linkRow:focus-within {
@@ -72,7 +72,7 @@
 }
 
 .linkInput::placeholder {
-  color: rgba(var(--ink-rgb), 0.45);
+  color: var(--small-text);
 }
 
 .upload {

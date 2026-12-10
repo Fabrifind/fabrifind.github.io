@@ -1,7 +1,6 @@
 import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { useIntro } from '../../intro/IntroProvider'
 import { CameraIcon, CloseIcon, EnterIcon, SearchIcon } from '../icons/icons'
 import { VisualSearchPopover } from '../VisualSearchPopover/VisualSearchPopover'
 import { usePriorities } from '../../discover/PrioritiesContext'
@@ -22,7 +21,6 @@ export const SearchLine = forwardRef<HTMLTextAreaElement, Props>(function Search
   inputRef,
 ) {
   const navigate = useNavigate()
-  const { contentVisible, instant } = useIntro()
   const [popover, setPopover] = useState(false)
   const cameraRef = useRef<HTMLButtonElement>(null)
   const field = useRef<HTMLTextAreaElement>(null)
@@ -59,26 +57,12 @@ export const SearchLine = forwardRef<HTMLTextAreaElement, Props>(function Search
     navigate(discoverHref({ q, photo: image ? '1' : undefined }, priorities, defaults, mode))
   }
 
-  const t = (delay: number, duration: number) =>
-    instant ? { duration: 0 } : { delay: contentVisible ? delay : 0, duration, ease: [0.65, 0, 0.35, 1] as const }
-
   return (
     <form role="search" className={styles.form} onSubmit={submit} aria-labelledby={labelledBy}>
-      <motion.label
-        htmlFor="make-search"
-        className={styles.label}
-        initial={false}
-        animate={{ opacity: contentVisible ? 1 : 0 }}
-        transition={t(0.12, 0.4)}
-      >
+      <label htmlFor="make-search" className={styles.label}>
         Describe your design
-      </motion.label>
-      <motion.div
-        className={styles.line}
-        initial={false}
-        animate={{ opacity: contentVisible ? 1 : 0 }}
-        transition={t(0.15, 0.4)}
-      >
+      </label>
+      <div className={styles.line}>
         <span className={styles.searchIcon} aria-hidden="true">
           <SearchIcon />
         </span>
@@ -125,15 +109,10 @@ export const SearchLine = forwardRef<HTMLTextAreaElement, Props>(function Search
             drop a photo or paste a link
           </span>
         </span>
-      </motion.div>
+      </div>
 
       <span className={styles.underline} aria-hidden="true">
-        <motion.span
-          className={styles.dashed}
-          initial={false}
-          animate={{ scaleX: contentVisible ? 1 : 0 }}
-          transition={t(0.15, 0.4)}
-        />
+        <span className={styles.dashed} />
         <span className={styles.solid} />
       </span>
 

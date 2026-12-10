@@ -26,7 +26,7 @@
   text-align: center;
   font-size: 11px;
   line-height: 1.4;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 /* a strip of washi tape across the top */
@@ -37,7 +37,7 @@
   width: 64px;
   height: 18px;
   margin-left: -32px;
-  background: rgba(201, 214, 180, 0.62);
+  background: rgba(var(--sage-rgb), 0.62);
   box-shadow: 0 1px 1px rgba(var(--ink-rgb), 0.06);
   /* torn ends */
   -webkit-mask:

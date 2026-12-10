@@ -7,6 +7,15 @@
   pointer-events: none;
 }
 
+/* phones, after the rise: fade out, then stop taking taps */
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s;
+}
+
 .root {
   position: absolute;
   top: 0;
@@ -36,7 +45,7 @@
     repeating-linear-gradient(
       -58deg,
       var(--cord) 0 2.2px,
-      #ddd3c2 2.2px 3.4px,
+      var(--cord-twist) 2.2px 3.4px,
       var(--cord) 3.4px 4.6px
     );
   box-shadow: 3px 3px 3px rgba(var(--ink-rgb), 0.16);
@@ -88,7 +97,7 @@
 .acorn {
   display: block;
   transform-origin: 50% 0;
-  filter: drop-shadow(3px 4px 3px rgba(74, 42, 51, 0.2));
+  filter: drop-shadow(3px 4px 3px rgba(var(--ink-rgb), 0.2));
 }
 
 .wiggly:hover .acorn,

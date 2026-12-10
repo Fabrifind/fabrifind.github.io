@@ -48,7 +48,7 @@
 
 /* fills in rose as you move, like thread pulled through */
 .fill {
-  background: repeating-linear-gradient(90deg, var(--rose-deep) 0 4px, rgba(185, 103, 124, 0.35) 4px 7px);
+  background: repeating-linear-gradient(90deg, var(--rose-deep) 0 4px, rgba(var(--rose-deep-rgb), 0.35) 4px 7px);
 }
 
 .middle {
@@ -68,7 +68,7 @@
   width: 16px;
   margin: -8px 0 0 -8px;
   pointer-events: none;
-  filter: drop-shadow(1px 2px 1.5px rgba(74, 42, 51, 0.22));
+  filter: drop-shadow(1px 2px 1.5px rgba(var(--ink-rgb), 0.22));
   transition: transform 0.2s var(--ease-out);
 }
 
@@ -103,7 +103,7 @@
   justify-content: space-between;
   font-size: 10.5px;
   letter-spacing: 0.04em;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

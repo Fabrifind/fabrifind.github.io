@@ -14,7 +14,7 @@
   margin: 4px 0 0;
   font-family: var(--font-note);
   font-size: 13px;
-  color: rgba(var(--ink-rgb), 0.7);
+  color: var(--ink);
 }
 
 .summary {
@@ -25,13 +25,13 @@
   margin: 0 0 16px;
   font-family: var(--font-mono);
   font-size: 12.5px;
-  color: rgba(var(--ink-rgb), 0.72);
+  color: var(--ink);
 }
 
 .summary > span + span::before {
   content: '·';
   margin: 0 10px;
-  color: rgba(var(--ink-rgb), 0.35);
+  color: var(--small-text);
 }
 
 .bar {
@@ -51,7 +51,7 @@
 
 .chip {
   padding: 5px 13px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  border: 1px dashed var(--line-color);
   border-radius: 999px;
   background: var(--paper);
   font-size: 12px;
@@ -81,7 +81,7 @@
 
 .add:hover,
 .add[aria-expanded='true'] {
-  background: rgba(233, 169, 183, 0.16);
+  background: rgba(var(--rose-rgb), 0.16);
 }
 
 .list {
@@ -116,8 +116,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(233, 169, 183, 0.35);
-  border: 1px solid rgba(185, 103, 124, 0.35);
+  background: rgba(var(--rose-rgb), 0.35);
+  border: 1px solid rgba(var(--rose-deep-rgb), 0.35);
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-size: 16px;
@@ -149,18 +149,18 @@
   align-items: center;
   gap: 8px;
   font-size: 11.5px;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 .kind {
   padding: 1px 6px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.28);
+  border: 1px dashed var(--line-color);
   border-radius: 2px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 .text {
@@ -183,29 +183,29 @@
   display: inline-block;
   padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(201, 214, 180, 0.45);
-  border: 1px solid rgba(143, 162, 122, 0.45);
+  background: rgba(var(--sage-rgb), 0.45);
+  border: 1px solid rgba(var(--sage-deep-rgb), 0.45);
   font-family: var(--font-ui);
   font-size: 11px;
   color: var(--ink);
 }
 
 .issue {
-  background: rgba(233, 169, 183, 0.22);
-  border-color: rgba(185, 103, 124, 0.35);
+  background: rgba(var(--rose-rgb), 0.22);
+  border-color: rgba(var(--rose-deep-rgb), 0.35);
 }
 
 .empty {
   margin: 0;
   padding: 18px;
   font-size: 13px;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 .disclaimer {
   margin: 14px 0 0;
   font-size: 11.5px;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }
 
 /* the add-a-note form, as a paper card */
@@ -224,7 +224,7 @@
   content: '';
   position: absolute;
   inset: 6px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border: 1px dashed var(--line-color);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -244,14 +244,14 @@
   padding: 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--sage-deep);
+  color: var(--small-text);
 }
 
 .field input:not([type='radio']),
 .field textarea {
   width: 100%;
   padding: 8px 10px;
-  border: 1px solid rgba(var(--ink-rgb), 0.22);
+  border: 1px solid var(--line-color);
   border-radius: 2px;
   background: var(--cream);
   font: inherit;
@@ -291,7 +291,7 @@
 .choice span {
   display: inline-block;
   padding: 4px 12px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  border: 1px dashed var(--line-color);
   border-radius: 999px;
   font-size: 12px;
 }
@@ -309,7 +309,7 @@
 
 .tagChip {
   padding: 3px 10px;
-  border: 1px dashed rgba(143, 162, 122, 0.6);
+  border: 1px dashed rgba(var(--sage-deep-rgb), 0.6);
   border-radius: 999px;
   background: transparent;
   font-size: 11.5px;
@@ -317,16 +317,16 @@
 }
 
 .tagChip[aria-pressed='true'] {
-  background: rgba(201, 214, 180, 0.55);
+  background: rgba(var(--sage-rgb), 0.55);
   border-style: solid;
 }
 
 .issueChip {
-  border-color: rgba(185, 103, 124, 0.45);
+  border-color: rgba(var(--rose-deep-rgb), 0.45);
 }
 
 .issueChip[aria-pressed='true'] {
-  background: rgba(233, 169, 183, 0.3);
+  background: rgba(var(--rose-rgb), 0.3);
 }
 
 .formActions {
@@ -354,14 +354,14 @@
   border-bottom: 1px dashed currentColor;
   background: none;
   font-size: 12px;
-  color: rgba(var(--ink-rgb), 0.65);
+  color: var(--small-text);
   cursor: pointer;
 }
 
 .local {
   margin: 0 0 0 auto;
   font-size: 11px;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }
 
 @media (max-width: 720px) {

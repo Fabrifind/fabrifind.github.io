@@ -13,7 +13,7 @@
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.25s;

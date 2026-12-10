@@ -70,7 +70,7 @@
   max-width: 50ch;
   font-size: 15px;
   line-height: 1.6;
-  color: rgba(var(--ink-rgb), 0.75);
+  color: var(--ink);
 }
 
 .notice {
@@ -78,7 +78,7 @@
   padding: 12px 16px;
   border: 1px dashed var(--rose-deep);
   border-radius: 3px;
-  background: rgba(233, 169, 183, 0.12);
+  background: rgba(var(--rose-rgb), 0.12);
   font-size: 14px;
   line-height: 1.55;
 }
@@ -120,15 +120,15 @@
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 /* you: powder pink */
 .bubble {
   margin: 0;
   padding: 11px 16px;
-  background: #f6e1e5;
-  border: 1px solid rgba(185, 103, 124, 0.28);
+  background: var(--rose-wash);
+  border: 1px solid rgba(var(--rose-deep-rgb), 0.28);
   border-radius: 16px 16px 4px 16px;
   font-size: 15px;
   line-height: 1.55;
@@ -139,8 +139,8 @@
 /* Fabrifind: soft sage */
 .card {
   padding: 14px 18px;
-  background: #eef2e6;
-  border: 1px solid rgba(143, 162, 122, 0.45);
+  background: var(--sage-wash);
+  border: 1px solid rgba(var(--sage-deep-rgb), 0.45);
   border-radius: 4px 16px 16px 16px;
   font-size: 15px;
   line-height: 1.62;
@@ -165,7 +165,7 @@
 }
 
 .points li::marker {
-  color: var(--sage-deep);
+  color: var(--small-text);
 }
 
 .answer strong {
@@ -188,29 +188,29 @@
 }
 
 .lblData {
-  color: #5b6e48;
-  border-color: rgba(143, 162, 122, 0.7);
-  background: rgba(201, 214, 180, 0.55);
+  color: var(--sage-text-ask);
+  border-color: rgba(var(--sage-deep-rgb), 0.7);
+  background: rgba(var(--sage-rgb), 0.55);
 }
 .lblResearch {
-  color: #3f5a52;
-  border-color: rgba(84, 122, 110, 0.5);
-  background: rgba(190, 214, 205, 0.5);
+  color: var(--tag-teal-text);
+  border-color: rgba(var(--tag-teal-line-rgb), 0.5);
+  background: rgba(var(--tag-teal-rgb), 0.5);
 }
 .lblExternal {
-  color: #6b4f7a;
-  border-color: rgba(120, 90, 140, 0.4);
-  background: rgba(214, 200, 226, 0.5);
+  color: var(--tag-plum-text);
+  border-color: rgba(var(--tag-plum-line-rgb), 0.4);
+  background: rgba(var(--tag-plum-rgb), 0.5);
 }
 .lblReported {
-  color: #7a5a2e;
-  border-color: rgba(170, 130, 70, 0.45);
-  background: rgba(240, 222, 190, 0.6);
+  color: var(--tag-ochre-text);
+  border-color: rgba(var(--tag-ochre-line-rgb), 0.45);
+  background: rgba(var(--tag-ochre-rgb), 0.6);
 }
 .lblVerify {
   color: var(--wine);
-  border-color: rgba(185, 103, 124, 0.5);
-  background: rgba(233, 169, 183, 0.22);
+  border-color: rgba(var(--rose-deep-rgb), 0.5);
+  background: rgba(var(--rose-rgb), 0.22);
 }
 
 .cite {
@@ -222,7 +222,7 @@
   padding: 0 4px;
   border-radius: 9px;
   background: var(--paper);
-  border: 1px solid rgba(var(--ink-rgb), 0.25);
+  border: 1px solid var(--line-color);
   font-size: 10.5px;
   line-height: 1;
   color: var(--ink);
@@ -246,7 +246,7 @@
 .sources {
   margin-top: 14px;
   padding-top: 10px;
-  border-top: 1px dashed rgba(var(--ink-rgb), 0.22);
+  border-top: 1px dashed var(--line-color);
 }
 
 .sourcesHead {
@@ -254,7 +254,7 @@
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 .sources ol {
@@ -276,12 +276,12 @@
 
 .sources li:target,
 .flash {
-  background: rgba(233, 169, 183, 0.18);
+  background: rgba(var(--rose-rgb), 0.18);
   border-radius: 3px;
 }
 
 .srcN {
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
   text-align: right;
 }
 
@@ -291,27 +291,27 @@
   text-transform: uppercase;
 }
 .kind_library {
-  color: #5b6e48;
+  color: var(--sage-text-ask);
 }
 .kind_curated {
-  color: #3f5a52;
+  color: var(--tag-teal-text);
 }
 .kind_web {
-  color: #6b4f7a;
+  color: var(--tag-plum-text);
 }
 
 .publisher {
-  color: rgba(var(--ink-rgb), 0.8);
+  color: var(--ink);
 }
 
 .date {
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 .srcTitle {
   color: var(--ink);
   text-decoration: none;
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.4);
+  border-bottom: 1px dashed var(--line-color);
 }
 
 .srcTitle:hover {
@@ -325,7 +325,7 @@
   align-items: center;
   gap: 10px;
   font-size: 14px;
-  color: rgba(var(--ink-rgb), 0.75);
+  color: var(--ink);
 }
 
 .dots {
@@ -355,8 +355,8 @@
 }
 
 .errorCard {
-  background: rgba(233, 169, 183, 0.14);
-  border-color: rgba(185, 103, 124, 0.45);
+  background: rgba(var(--rose-rgb), 0.14);
+  border-color: rgba(var(--rose-deep-rgb), 0.45);
 }
 
 .errorActions {
@@ -369,7 +369,7 @@
 .exampleTag {
   margin-left: 8px;
   padding: 1px 6px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.35);
+  border: 1px dashed var(--line-color);
   border-radius: 999px;
   font-size: 9.5px;
   letter-spacing: 0.12em;
@@ -402,7 +402,7 @@
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 /* suggested questions */
@@ -420,7 +420,7 @@
   height: 100%;
   padding: 11px 14px;
   text-align: left;
-  border: 1px solid rgba(185, 103, 124, 0.35);
+  border: 1px solid rgba(var(--rose-deep-rgb), 0.35);
   border-radius: 999px;
   background: var(--paper);
   font-family: var(--font-ui);
@@ -434,7 +434,7 @@
 }
 
 .suggestion:hover {
-  background: #f6e1e5;
+  background: var(--rose-wash);
   border-color: var(--rose-deep);
 }
 
@@ -450,7 +450,7 @@
   z-index: 2;
   margin: 16px calc(-1 * var(--gutter)) calc(-1 * var(--float-space));
   padding: 18px var(--gutter) calc(var(--float-space) - 6px);
-  background: linear-gradient(rgba(251, 247, 240, 0), var(--cream) 18px);
+  background: linear-gradient(rgba(var(--cream-rgb), 0), var(--cream) 18px);
 }
 
 .composer {
@@ -459,7 +459,7 @@
   gap: 8px;
   padding: 8px 8px 8px 18px;
   background: var(--paper);
-  border: 1px solid rgba(var(--ink-rgb), 0.22);
+  border: 1px solid var(--line-color);
   border-radius: 26px;
   box-shadow: 0 10px 24px -16px rgba(var(--ink-rgb), 0.45);
 }
@@ -483,7 +483,7 @@
 }
 
 .input::placeholder {
-  color: rgba(var(--ink-rgb), 0.45);
+  color: var(--small-text);
 }
 
 .send {
@@ -517,7 +517,7 @@
   margin: 8px 0 0;
   text-align: center;
   font-size: 11.5px;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }
 
 .srOnly {

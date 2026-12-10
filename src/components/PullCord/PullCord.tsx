@@ -43,8 +43,12 @@ export function PullCord() {
     replay()
   }
 
+  // On phones the cord is only part of the opening: once the blind is up it fades away,
+  // so it never sits over the headline.
+  const hidden = dims.mobile && stage === 'done'
+
   return (
-    <div className={styles.layer}>
+    <div className={`${styles.layer} ${hidden ? styles.hidden : ''}`}>
       <div className={styles.root} style={{ left: dims.cordX }}>
         <motion.div className={styles.swing} style={{ rotate: mv.cordRot }}>
           <motion.div
@@ -76,32 +80,32 @@ function Acorn() {
     <svg className={styles.acorn} width="22" height="40" viewBox="0 0 22 40" aria-hidden="true">
       <defs>
         <linearGradient id="acorn-body" x1="0" x2="1">
-          <stop offset="0" stopColor="#E6DAC6" />
-          <stop offset="0.38" stopColor="#F8F2E7" />
-          <stop offset="1" stopColor="#D8C9B1" />
+          <stop offset="0" stopColor="var(--acorn-body-left)" />
+          <stop offset="0.38" stopColor="var(--acorn-body-shine)" />
+          <stop offset="1" stopColor="var(--acorn-body-right)" />
         </linearGradient>
         <linearGradient id="acorn-cap" x1="0" x2="1">
-          <stop offset="0" stopColor="#DCCDB5" />
-          <stop offset="0.4" stopColor="#F2EADC" />
-          <stop offset="1" stopColor="#CDBC9F" />
+          <stop offset="0" stopColor="var(--acorn-cap-left)" />
+          <stop offset="0.4" stopColor="var(--acorn-cap-shine)" />
+          <stop offset="1" stopColor="var(--acorn-cap-right)" />
         </linearGradient>
       </defs>
       {/* knot where the cord enters */}
-      <ellipse cx="11" cy="3" rx="2.4" ry="2" fill="#EEE6D8" />
+      <ellipse cx="11" cy="3" rx="2.4" ry="2" fill="var(--acorn-knot)" />
       {/* cap */}
       <path d="M5 11 C5 6.5 7.6 4.4 11 4.4 C14.4 4.4 17 6.5 17 11 Z" fill="url(#acorn-cap)" />
-      <path d="M5.6 9 H16.4 M6.4 7 H15.6" stroke="#C7B597" strokeWidth="0.6" opacity="0.7" />
-      <rect x="4.2" y="10.4" width="13.6" height="2.4" rx="1.2" fill="#E9DFCE" />
+      <path d="M5.6 9 H16.4 M6.4 7 H15.6" stroke="var(--acorn-ridge)" strokeWidth="0.6" opacity="0.7" />
+      <rect x="4.2" y="10.4" width="13.6" height="2.4" rx="1.2" fill="var(--acorn-band)" />
       {/* teardrop body */}
       <path
         d="M5 12.6 C3.6 18 4.4 26 8.2 32.6 C9.2 34.4 10 36 11 37.6 C12 36 12.8 34.4 13.8 32.6 C17.6 26 18.4 18 17 12.6 Z"
         fill="url(#acorn-body)"
       />
       {/* wood grain */}
-      <path d="M8 15 C7.4 21 8.2 27 10.2 33" stroke="#D2C2A8" strokeWidth="0.5" fill="none" opacity="0.8" />
-      <path d="M14.4 15 C15 21 14.2 27 12.4 32.4" stroke="#D2C2A8" strokeWidth="0.5" fill="none" opacity="0.6" />
+      <path d="M8 15 C7.4 21 8.2 27 10.2 33" stroke="var(--acorn-grain)" strokeWidth="0.5" fill="none" opacity="0.8" />
+      <path d="M14.4 15 C15 21 14.2 27 12.4 32.4" stroke="var(--acorn-grain)" strokeWidth="0.5" fill="none" opacity="0.6" />
       {/* highlight */}
-      <ellipse cx="8.6" cy="19" rx="1.3" ry="3.6" fill="#FFFDF9" opacity="0.85" />
+      <ellipse cx="8.6" cy="19" rx="1.3" ry="3.6" fill="var(--paper)" opacity="0.85" />
     </svg>
   )
 }

@@ -14,7 +14,7 @@
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 .project {
@@ -86,13 +86,13 @@
   font-size: 11.5px;
   line-height: 1.25;
   text-align: center;
-  color: rgba(var(--ink-rgb), 0.85);
+  color: var(--ink);
 }
 
 .empty {
   margin: 10px 0 0;
   font-size: 13px;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

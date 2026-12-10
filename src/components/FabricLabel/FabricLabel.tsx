@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { motion, type MotionValue } from 'framer-motion'
-import wordmark from '../../assets/brand/fabrifind-wordmark.png'
+import { Wordmark } from '../Wordmark/Wordmark'
 import styles from './FabricLabel.module.css'
 
 type Props = {
@@ -22,7 +22,7 @@ export const FabricLabel = forwardRef<HTMLSpanElement, Props>(function FabricLab
         <span className={`${styles.corner} ${styles.br}`} />
       </motion.div>
       <span ref={textRef} className={styles.text}>
-        <img src={wordmark} alt="" draggable={false} />
+        <Wordmark />
       </span>
     </div>
   )

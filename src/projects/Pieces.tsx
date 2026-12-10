@@ -224,17 +224,17 @@ export function WaxSeal() {
     <svg className={styles.seal} viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <radialGradient id="mf-seal" cx="0.38" cy="0.32" r="0.8">
-          <stop offset="0" stopColor="#C9CDB4" />
-          <stop offset="0.55" stopColor="#A3A88A" />
-          <stop offset="1" stopColor="#7E8468" />
+          <stop offset="0" stopColor="var(--stamp-light)" />
+          <stop offset="0.55" stopColor="var(--stamp-mid)" />
+          <stop offset="1" stopColor="var(--stamp-dark)" />
         </radialGradient>
       </defs>
       <path
         d="M32 2c5 0 7 3 11 4s8 1 10 5 0 7 2 11 5 6 5 10-3 7-4 11 0 8-4 10-7 0-11 2-6 5-10 5-7-3-11-4-8-1-10-5 0-7-2-11-5-6-5-10 3-7 4-11 0-8 4-10 7 0 11-2 6-5 10-5z"
         fill="url(#mf-seal)"
       />
-      <circle cx="32" cy="32" r="19" fill="none" stroke="rgba(255,253,249,0.35)" strokeWidth="1.2" />
-      <text x="32" y="41" textAnchor="middle" fontFamily="var(--font-display)" fontSize="26" fill="rgba(255,253,249,0.92)">
+      <circle cx="32" cy="32" r="19" fill="none" stroke="rgba(var(--paper-rgb), 0.35)" strokeWidth="1.2" />
+      <text x="32" y="41" textAnchor="middle" fontFamily="var(--font-display)" fontSize="26" fill="rgba(var(--paper-rgb), 0.92)">
         E
       </text>
     </svg>

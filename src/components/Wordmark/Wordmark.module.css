@@ -1,0 +1,12 @@
+.mark {
+  display: block;
+  /* the PNG is 859 × 270 */
+  aspect-ratio: 859 / 270;
+  width: auto;
+  background-color: var(--logo);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  user-select: none;
+}

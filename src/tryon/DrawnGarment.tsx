@@ -7,8 +7,8 @@ import { lerp } from './geometry'
 import type { Landmarks } from './landmarks'
 
 // Shadows take a deep warm brown so pale cloth doesn't turn grey or lilac.
-const SHADOW = '#5A3B36'
-const LIGHT = '#FFFDF9'
+const SHADOW = 'var(--garment-shadow)'
+const LIGHT = 'var(--paper)'
 
 type Props = {
   garment: GarmentDef
@@ -193,7 +193,7 @@ function PieceView({ p, uid, ids, dye, drape }: { p: Piece; uid: string; ids: Id
       {p.buttons?.map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y + 1.5} r="5.5" fill={SHADOW} opacity="0.25" />
-          <circle cx={x} cy={y} r="5" fill="#F4EEE6" stroke={SHADOW} strokeOpacity="0.35" strokeWidth="0.8" />
+          <circle cx={x} cy={y} r="5" fill="var(--garment-button)" stroke={SHADOW} strokeOpacity="0.35" strokeWidth="0.8" />
           <circle cx={x - 1.4} cy={y - 1.4} r="1.6" fill={LIGHT} opacity="0.9" />
         </g>
       ))}

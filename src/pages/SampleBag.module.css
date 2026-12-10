@@ -1,8 +1,8 @@
 /* Sample bag: burgundy envelopes and a request slip on plain cream. */
 
 .page {
-  --card: #fffdf8;
-  --line: rgba(var(--ink-rgb), 0.16);
+  --card: var(--paper-card);
+  --line: var(--line-color);
 
   position: relative;
   z-index: 1;
@@ -36,7 +36,7 @@
 .sub {
   margin: 8px 0 0;
   font-size: 14.5px;
-  color: rgba(var(--ink-rgb), 0.66);
+  color: var(--small-text);
 }
 
 /* ---- layout ---- */
@@ -87,7 +87,7 @@
 .back {
   position: absolute;
   inset: 0;
-  background: linear-gradient(#4E1424, #5E1A2C);
+  background: linear-gradient(var(--envelope-back-top), var(--envelope-back-bottom));
 }
 
 .flap {
@@ -115,14 +115,14 @@
 
 .fold {
   fill: none;
-  stroke: rgba(40, 6, 16, 0.45);
+  stroke: rgba(var(--envelope-shadow-rgb), 0.45);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 /* a faint lit edge alongside each fold, so the creases read on the dark paper */
 .foldLight {
   fill: none;
-  stroke: rgba(255, 210, 222, 0.12);
+  stroke: rgba(var(--envelope-glint-rgb), 0.12);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
@@ -133,7 +133,7 @@
   width: 85%;
   height: 60cqw;
   padding: 6cqw 6cqw 0;
-  background: #fff;
+  background: var(--white);
   box-shadow: 0 1px 3px rgba(var(--ink-rgb), 0.12);
 }
 .cardPhoto {
@@ -152,7 +152,7 @@
 .cardLine {
   margin: 1.2cqw 0 0;
   font-size: 3cqw;
-  color: rgba(var(--ink-rgb), 0.62);
+  color: var(--small-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -165,7 +165,7 @@
   top: 61%;
   width: 18cqw;
   height: 18cqw;
-  filter: drop-shadow(0 2px 2px rgba(40, 6, 16, 0.4)) drop-shadow(0 5px 8px rgba(40, 6, 16, 0.3));
+  filter: drop-shadow(0 2px 2px rgba(var(--envelope-shadow-rgb), 0.4)) drop-shadow(0 5px 8px rgba(var(--envelope-shadow-rgb), 0.3));
 }
 .seal svg {
   display: block;
@@ -239,7 +239,7 @@
 }
 .line {
   padding: 8px 0 9px;
-  border-bottom: 1px solid rgba(var(--ink-rgb), 0.25);
+  border-bottom: 1px solid var(--line-color);
   font-size: 14.5px;
 }
 .lineTop {
@@ -275,7 +275,7 @@
   place-items: center;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(var(--ink-rgb), 0.35);
+  border: 1px solid var(--line-color);
   background: transparent;
   cursor: pointer;
   font-size: 15px;
@@ -291,7 +291,7 @@
 .pack {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 .remove {
   margin-left: auto;
@@ -300,7 +300,7 @@
   background: none;
   cursor: pointer;
   font-size: 12.5px;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
   border-bottom: 1px dashed currentColor;
 }
 .remove:hover {
@@ -331,14 +331,14 @@
 .totalNum small {
   font-family: var(--font-ui);
   font-size: 12px;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 .small {
   margin: 14px 0 0;
   font-size: 12.5px;
   line-height: 1.5;
-  color: rgba(var(--ink-rgb), 0.62);
+  color: var(--small-text);
 }
 
 .field {
@@ -351,7 +351,7 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 .field input,
 .field textarea {
@@ -360,7 +360,7 @@
   margin-top: 4px;
   padding: 4px 0 5px;
   border: 0;
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.4);
+  border-bottom: 1px dashed var(--line-color);
   background: transparent;
   font: inherit;
   font-size: 14.5px;
@@ -374,11 +374,11 @@
   border-bottom-style: solid;
 }
 .field input::placeholder {
-  color: rgba(var(--ink-rgb), 0.38);
+  color: var(--small-text);
 }
 .field input:disabled,
 .field textarea:disabled {
-  color: rgba(var(--ink-rgb), 0.7);
+  color: var(--ink);
 }
 
 .pair {
@@ -407,10 +407,10 @@
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 .send:hover:not(:disabled) {
-  background: #5b3641;
+  background: var(--ink-hover-warm);
 }
 .send.sent {
-  background: #c3cf9f;
+  background: var(--sage-done);
   color: var(--ink);
   cursor: default;
 }
@@ -428,5 +428,5 @@
   margin: 10px 0 0;
   text-align: center;
   font-size: 12px;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }

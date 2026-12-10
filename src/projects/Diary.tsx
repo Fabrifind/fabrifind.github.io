@@ -199,12 +199,12 @@ export function SpiralRings() {
             </linearGradient>
           </defs>
           {/* the punched holes, one in the cover and one in the page */}
-          <ellipse cx="15" cy="8" rx="4.2" ry="3.4" fill="rgba(74,42,51,0.35)" />
-          <ellipse cx="15" cy="84" rx="4.6" ry="3.8" fill="rgba(74,42,51,0.55)" />
+          <ellipse cx="15" cy="8" rx="4.2" ry="3.4" fill="rgba(var(--ink-rgb), 0.35)" />
+          <ellipse cx="15" cy="84" rx="4.6" ry="3.8" fill="rgba(var(--ink-rgb), 0.55)" />
           {/* the wire: a long loop, its far side a little darker */}
           <ellipse cx="15" cy="46" rx="10" ry="39" fill="none" stroke="var(--ring-dark)" strokeWidth="1.2" opacity="0.35" transform="translate(0.8 1.2)" />
           <ellipse cx="15" cy="46" rx="10" ry="39" fill="none" stroke={`url(#${id}-m)`} strokeWidth="3.2" />
-          <ellipse cx="13.6" cy="44" rx="8" ry="35" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="0.8" strokeDasharray="0 18 40 200" />
+          <ellipse cx="13.6" cy="44" rx="8" ry="35" fill="none" stroke="var(--white)" strokeOpacity="0.55" strokeWidth="0.8" strokeDasharray="0 18 40 200" />
         </svg>
       ))}
     </div>

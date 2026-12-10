@@ -17,7 +17,7 @@
 
 /* What shows through hairline gaps between pleats: the shadowed back of the cloth. */
 .underlay {
-  background: #3a1016;
+  background: var(--blind-backing);
 }
 
 .panel {
@@ -29,8 +29,9 @@
   inset: 0 0 auto 0;
   transform-origin: 50% 0;
   will-change: transform;
-  background-color: var(--cream);
-  /* the photo exactly as it is: no tints or highlights laid over the cloth */
+  /* the photo keeps its weave and light, but takes its colour from --blind-tint */
+  background-color: var(--blind-tint);
+  background-blend-mode: luminosity;
   background-image: var(--fabric);
   background-size: var(--tile);
   background-position: var(--cx) calc(var(--offset) + var(--cy));
@@ -48,12 +49,12 @@
   /* neutral shadow only (no cream or mauve), so the folds darken the cloth without changing its colour */
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.3) 0%,
-    rgba(0, 0, 0, 0.06) 14%,
-    rgba(0, 0, 0, 0) 38%,
-    rgba(0, 0, 0, 0) 60%,
-    rgba(0, 0, 0, 0.12) 80%,
-    rgba(0, 0, 0, 0.38) 100%
+    rgba(var(--shade-rgb), 0.3) 0%,
+    rgba(var(--shade-rgb), 0.06) 14%,
+    rgba(var(--shade-rgb), 0) 38%,
+    rgba(var(--shade-rgb), 0) 60%,
+    rgba(var(--shade-rgb), 0.12) 80%,
+    rgba(var(--shade-rgb), 0.38) 100%
   );
   will-change: opacity;
 }
@@ -64,11 +65,11 @@
   pointer-events: none;
   background-image: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.14) 0%,
-    rgba(0, 0, 0, 0.02) 14%,
-    rgba(0, 0, 0, 0) 50%,
-    rgba(0, 0, 0, 0.02) 86%,
-    rgba(0, 0, 0, 0.14) 100%
+    rgba(var(--shade-rgb), 0.14) 0%,
+    rgba(var(--shade-rgb), 0.02) 14%,
+    rgba(var(--shade-rgb), 0) 50%,
+    rgba(var(--shade-rgb), 0.02) 86%,
+    rgba(var(--shade-rgb), 0.14) 100%
   );
   background-repeat: repeat-x;
   will-change: transform, opacity;
@@ -78,7 +79,7 @@
 .hemWrap {
   z-index: 21;
   height: var(--hem);
-  filter: drop-shadow(0 2px 1.5px rgba(74, 42, 51, 0.16)) drop-shadow(0 7px 8px rgba(74, 42, 51, 0.1));
+  filter: drop-shadow(0 2px 1.5px rgba(var(--ink-rgb), 0.16)) drop-shadow(0 7px 8px rgba(var(--ink-rgb), 0.1));
 }
 
 .hem {
@@ -87,14 +88,15 @@
   background-image:
     linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 0.25) 0,
-      rgba(0, 0, 0, 0.04) 3px,
-      rgba(0, 0, 0, 0) 55%,
-      rgba(0, 0, 0, 0.12) 100%
+      rgba(var(--shade-rgb), 0.25) 0,
+      rgba(var(--shade-rgb), 0.04) 3px,
+      rgba(var(--shade-rgb), 0) 55%,
+      rgba(var(--shade-rgb), 0.12) 100%
     ),
     var(--fabric);
   background-size: 100% 100%, var(--tile);
-  background-color: var(--cream);
+  background-color: var(--blind-tint);
+  background-blend-mode: normal, luminosity;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -109,7 +111,7 @@
   height: 1px;
   background: repeating-linear-gradient(
     90deg,
-    rgba(185, 103, 124, 0.75) 0 5px,
+    rgba(var(--rose-deep-rgb), 0.75) 0 5px,
     transparent 5px 9px
   );
 }

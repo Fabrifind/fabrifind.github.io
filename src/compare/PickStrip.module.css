@@ -1,7 +1,7 @@
 /* Fabrifind's pick: a slim cream strip under the table rows, opening in place to say why. */
 
 .strip {
-  --note-cream: #fffdf8;
+  --note-cream: var(--paper-card);
 
   position: relative;
   z-index: 4; /* above the sticky label column on phones */
@@ -20,7 +20,7 @@
   content: '';
   position: absolute;
   inset: 5px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border: 1px dashed var(--line-color);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -40,7 +40,7 @@
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.55);
+  color: var(--small-text);
 }
 
 .summary {
@@ -109,7 +109,7 @@
 .whyInner {
   padding-top: 12px;
   margin-top: 12px;
-  border-top: 1px dotted rgba(var(--ink-rgb), 0.25);
+  border-top: 1px dotted var(--line-color);
 }
 
 .reasons {
@@ -156,7 +156,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.02em;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
   overflow-wrap: anywhere;
 }
 
@@ -168,7 +168,7 @@
   margin: 6px 0 0;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
 }
 
 .forItem {
@@ -179,7 +179,7 @@
 
 .forChip {
   padding: 2px 9px;
-  border: 1px solid rgba(var(--ink-rgb), 0.3);
+  border: 1px solid var(--line-color);
   border-radius: 999px;
   background: transparent;
   font: inherit;
@@ -242,7 +242,7 @@
   content: '';
   position: absolute;
   inset: 6px;
-  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border: 1px dashed var(--line-color);
   border-radius: 2px;
   pointer-events: none;
 }
@@ -258,7 +258,7 @@
   place-items: center;
   border: 0;
   background: none;
-  color: rgba(var(--ink-rgb), 0.6);
+  color: var(--small-text);
   cursor: pointer;
 }
 
@@ -281,7 +281,7 @@
   gap: 6px 12px;
   margin-top: 16px;
   padding-top: 10px;
-  border-top: 1px dashed rgba(var(--ink-rgb), 0.15);
+  border-top: 1px dashed var(--line-color);
 }
 
 .reset {
@@ -296,7 +296,7 @@
 
 .footNote {
   font-size: 11.5px;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }
 
 /* phone: label, thumbnail and name on one row; the reason under it; "show why" under that */

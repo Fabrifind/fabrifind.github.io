@@ -4,20 +4,20 @@
   justify-content: space-between;
   gap: 10px;
   padding: 5px 0;
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.12);
+  border-bottom: 1px dashed var(--line-color);
 }
 
 .label {
   font-size: 11.5px;
   letter-spacing: 0.02em;
-  color: rgba(var(--ink-rgb), 0.85);
+  color: var(--ink);
   line-height: 1.25;
 }
 
 .ends {
   display: block;
   font-size: 10px;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }
 
 .dots {
@@ -31,7 +31,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1px solid rgba(var(--ink-rgb), 0.3);
+  border: 1px solid var(--line-color);
   background: transparent;
 }
 
@@ -42,5 +42,5 @@
 
 .missing {
   font-size: 10.5px;
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }

@@ -30,13 +30,13 @@
   gap: 12px;
   padding: 10px 12px;
   background: var(--cream);
-  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border: 1px solid var(--line-color);
 }
 
 .row[data-on] {
   border-color: var(--rose-deep);
-  box-shadow: inset 0 0 0 2px rgba(233, 169, 183, 0.55);
-  background: #fdf8f6;
+  box-shadow: inset 0 0 0 2px rgba(var(--rose-rgb), 0.55);
+  background: var(--paper-blush);
 }
 
 .chip {
@@ -98,7 +98,7 @@
 .meta {
   font-family: var(--font-ui);
   font-size: 12px;
-  color: rgba(var(--ink-rgb), 0.7);
+  color: var(--ink);
 }
 
 .rename {
@@ -138,7 +138,7 @@
   margin: 16px 0 0;
   padding: 16px 0 0;
   border: 0;
-  border-top: 1px dashed rgba(var(--ink-rgb), 0.18);
+  border-top: 1px dashed var(--line-color);
   min-width: 0;
 }
 
@@ -156,7 +156,7 @@
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(var(--ink-rgb), 0.62);
+  color: var(--small-text);
 }
 
 .kickerBtn {
@@ -186,7 +186,7 @@
   box-sizing: border-box;
   padding: 6px 0;
   border: 0;
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.55);
+  border-bottom: 1px dashed var(--line-color);
   background: transparent;
   font-family: var(--font-display);
   font-size: 17px;
@@ -194,7 +194,7 @@
 }
 
 .input::placeholder {
-  color: rgba(var(--ink-rgb), 0.5);
+  color: var(--small-text);
 }
 
 .input:focus {
@@ -214,7 +214,7 @@
   height: 28px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(var(--ink-rgb), 0.18);
+  border: 1px solid var(--line-color);
   cursor: pointer;
 }
 
