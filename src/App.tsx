@@ -1,6 +1,6 @@
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { IntroProvider, useIntro } from './intro/IntroProvider'
 import { Blind } from './components/Blind/Blind'
 import { PullCord } from './components/PullCord/PullCord'
@@ -12,12 +12,10 @@ import { Discover } from './pages/Discover'
 import { Library } from './pages/Library'
 import { Compare } from './pages/Compare'
 import { MaterialPage } from './pages/MaterialPage'
-import { CompareTray } from './components/CompareTray/CompareTray'
-import { useCompare } from './compare/CompareContext'
 import { CompareProvider } from './compare/CompareContext'
 import { PrioritiesProvider } from './discover/PrioritiesContext'
 import { StampDefs } from './components/EvidenceStamp/EvidenceStamp'
-import { FloatingBar } from './components/FloatingBar/FloatingBar'
+import { Dock } from './components/Dock/Dock'
 import { ModeToast } from './components/ModeToast/ModeToast'
 import { ModeProvider } from './mode/ModeContext'
 import { SavedProvider } from './saved/SavedContext'
@@ -73,11 +71,6 @@ function Moved({ to }: { to: string }) {
 function Shell() {
   const { reducedMotion } = useIntro()
   const { pathname } = useLocation()
-  const { ids } = useCompare()
-  // Always where comparing is possible (Results, the Swatch Library, each material page);
-  // elsewhere once something is pinned. Never over the landing hero or on the compare page itself.
-  const comparable = pathname === '/discover' || pathname === '/library' || /^\/material\/[^/]+\/?$/.test(pathname)
-  const tray = comparable || (ids.length > 0 && !['/', '/compare'].includes(pathname))
   const curtain = useCurtain(pathname === '/')
   return (
     <motion.div
@@ -117,8 +110,7 @@ function Shell() {
           <Route path="*" element={<ComingNext title="Lost a thread" />} />
         </Routes>
       </main>
-      <AnimatePresence initial={false}>{tray && <CompareTray key="tray" />}</AnimatePresence>
-      <FloatingBar />
+      <Dock />
       <ModeToast />
     </motion.div>
   )

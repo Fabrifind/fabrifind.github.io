@@ -1,11 +1,7 @@
 .tray {
-  position: fixed;
-  z-index: 19; /* above the page, under the nav menu sheet */
-  left: 50%;
-  /* stacked just above the floating bar, never over it */
-  bottom: calc(var(--float-bottom) + var(--float-h) + 10px);
-  width: min(760px, calc(100% - 32px));
-  margin-left: calc(min(760px, calc(100% - 32px)) / -2);
+  /* placed by the Dock, just above the icon bar */
+  position: relative;
+  width: min(760px, calc(100vw - 32px));
   background: var(--cream);
   border-radius: 4px;
   overflow: hidden;
@@ -143,18 +139,38 @@
   background: var(--ink);
 }
 
-@media (max-width: 640px) {
+.pill {
+  display: none;
+}
+
+/* phones: a compact pill above the icon bar; tapping it opens the slots */
+@media (max-width: 720px) {
+  .tray {
+    align-self: center;
+    width: auto;
+    max-width: calc(100vw - 24px);
+    border-radius: 999px;
+    border: 1px solid rgba(var(--ink-rgb), 0.2);
+  }
+  .open {
+    width: calc(100vw - 24px);
+    border-radius: 6px;
+  }
+  .edge,
   .body {
+    display: none;
+  }
+  .open .body {
+    display: flex;
     flex-wrap: wrap;
     gap: 8px 12px;
-    padding: 8px 12px 10px;
+    padding: 10px 12px 4px;
   }
-  .hint {
-    flex: 1 1 auto;
-    order: 0;
+  .open .hint,
+  .open .body .go {
+    display: none;
   }
   .slots {
-    order: 2;
     flex-basis: 100%;
   }
   .name {
@@ -167,5 +183,61 @@
   .remove {
     top: 1px;
     right: 1px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 4px 4px 6px;
+  }
+  .pillToggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 8px 0 2px;
+    border: 0;
+    background: none;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .pillCloths {
+    display: flex;
+  }
+  .pillCloth {
+    --tooth: 4px;
+    --depth: 2px;
+    width: 24px;
+    height: 24px;
+  }
+  .pillCloth + .pillCloth {
+    margin-left: -8px;
+  }
+  .pillMore {
+    color: rgba(var(--ink-rgb), 0.6);
+  }
+  .chev {
+    font-size: 10px;
+    color: rgba(var(--ink-rgb), 0.55);
+  }
+  .pillGo {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--rose-deep);
+    color: var(--paper);
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }

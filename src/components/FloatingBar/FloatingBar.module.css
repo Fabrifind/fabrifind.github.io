@@ -3,14 +3,10 @@
  * edge, an inner stitched line and a soft shadow, like a label sewn in.
  */
 .bar {
-  position: fixed;
-  z-index: 20;
-  left: 0;
-  right: 0;
-  bottom: var(--float-bottom);
+  /* placed by the Dock, which holds it at the bottom */
+  position: relative;
   width: fit-content;
   max-width: calc(100% - 24px);
-  margin: 0 auto;
   padding: 4px 10px;
   background: var(--paper);
   border: 1px solid rgba(var(--ink-rgb), 0.55);
@@ -156,6 +152,7 @@
   .bar {
     width: auto;
     max-width: none;
+    align-self: stretch;
     padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
     border-width: 1px 0 0;
     border-radius: 0;

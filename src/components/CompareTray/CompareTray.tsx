@@ -10,10 +10,17 @@ import { CloseIcon } from '../icons/icons'
 import { DRAG_TYPE } from '../SwatchCard/SwatchCard'
 import styles from './CompareTray.module.css'
 
-/** Slim bar at the bottom: three pinned slots. "+ compare" or dropping a card fills them. */
+/**
+ * The pinned materials, shown in the Dock above the icon bar once something is
+ * pinned (or while a card is dragged). Three slots on desktop; on phones a
+ * compact pill ("2 pinned · compare →") that opens to the slots.
+ * "+ compare" or dropping a card fills them.
+ */
 export function CompareTray() {
   const { ids, add, remove } = useCompare()
   const [over, setOver] = useState(false)
+  const [open, setOpen] = useState(false)
+  const compareHref = `/compare?ids=${ids.join(',')}`
   const reduced = useReducedMotion()
 
   const onDragOver = (e: DragEvent) => {
@@ -33,7 +40,7 @@ export function CompareTray() {
 
   return (
     <motion.div
-      className={`${styles.tray} ${over ? styles.over : ''}`}
+      className={`${styles.tray} ${over ? styles.over : ''} ${open ? styles.open : ''}`}
       role="region"
       aria-label="Compare tray"
       initial={reduced ? { opacity: 0 } : { opacity: 0, y: 30 }}
@@ -45,10 +52,10 @@ export function CompareTray() {
       onDrop={onDrop}
     >
       <div className={styles.edge} aria-hidden="true" style={{ backgroundImage: `url("${fabricUrl()}")` }} />
-      <div className={styles.body}>
+      <div className={styles.body} id="compare-slots">
         <p className={styles.hint} aria-live="polite">
           {ids.length === 0
-            ? 'pin up to three to compare'
+            ? 'drop here to pin'
             : ids.length === 1
               ? 'add one or two more'
               : `${ids.length} pinned`}
@@ -94,12 +101,41 @@ export function CompareTray() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <Link to={`/compare?ids=${ids.join(',')}`} className={styles.go}>
+              <Link to={compareHref} className={styles.go}>
                 compare these <span aria-hidden="true">→</span>
               </Link>
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
+      {/* phones: one compact line instead of three slots */}
+      <div className={styles.pill}>
+        <button
+          type="button"
+          className={styles.pillToggle}
+          aria-expanded={open}
+          aria-controls="compare-slots"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className={styles.pillCloths} aria-hidden="true">
+            {ids.map((id) => (
+              <FabricSwatch key={id} id={id} className={styles.pillCloth} />
+            ))}
+          </span>
+          <span>
+            {ids.length} pinned
+            {ids.length < 2 && <span className={styles.pillMore}> · add one more</span>}
+          </span>
+          <span className={styles.chev} aria-hidden="true">
+            {open ? '▾' : '▴'}
+          </span>
+          <span className={styles.srOnly}>{open ? 'Hide pinned materials' : 'Show pinned materials'}</span>
+        </button>
+        {ids.length >= 2 && (
+          <Link to={compareHref} className={styles.pillGo}>
+            compare <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </div>
     </motion.div>
   )

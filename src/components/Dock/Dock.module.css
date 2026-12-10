@@ -1,0 +1,38 @@
+/* the pinned tray (when there is one) stacked above the icon bar, in one piece */
+.dock {
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  bottom: var(--float-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+/* slides below the edge while scrolling down */
+.tucked {
+  transform: translateY(calc(100% + var(--float-bottom) + 8px));
+}
+
+/* phones: the bar sits on the very edge, the pinned pill just above it */
+@media (max-width: 720px) {
+  .dock {
+    bottom: 0;
+    align-items: stretch;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    transition: none;
+  }
+}

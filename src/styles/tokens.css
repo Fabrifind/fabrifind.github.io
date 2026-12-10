@@ -43,7 +43,8 @@
   --float-gap: 20px;
   --float-bottom: calc(var(--float-gap) + env(safe-area-inset-bottom));
   /* room kept under every page so the last content scrolls clear of it */
-  --float-space: calc(var(--float-h) + var(--float-bottom) + 28px);
+  /* --dock-h is measured by the Dock (icon bar plus any pinned tray) */
+  --float-space: calc(var(--dock-h, calc(var(--float-h) + var(--float-bottom))) + 28px);
   --cord-inset: 7vw;
   --gutter: clamp(16px, 4vw, 56px);
 
