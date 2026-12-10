@@ -1,0 +1,115 @@
+.blind {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 0;
+  z-index: 30;
+  cursor: default;
+}
+
+.blind > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* What shows through hairline gaps between pleats: the shadowed back of the cloth. */
+.underlay {
+  background: #3a1016;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.inner {
+  position: absolute;
+  inset: 0 0 auto 0;
+  transform-origin: 50% 0;
+  will-change: transform;
+  background-color: var(--cream);
+  /* the photo exactly as it is: no tints or highlights laid over the cloth */
+  background-image: var(--fabric);
+  background-size: var(--tile);
+  background-position: var(--cx) calc(var(--offset) + var(--cy));
+  background-repeat: repeat;
+}
+
+/*
+ * One pleat, top to bottom: tucked under the fold above, bulging into the
+ * light, rolling over into a darker crease.
+ */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* neutral shadow only (no cream or mauve), so the folds darken the cloth without changing its colour */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.06) 14%,
+    rgba(0, 0, 0, 0) 38%,
+    rgba(0, 0, 0, 0) 60%,
+    rgba(0, 0, 0, 0.12) 80%,
+    rgba(0, 0, 0, 0.38) 100%
+  );
+  will-change: opacity;
+}
+
+/* Festoon swags: soft vertical gathers between the scallops. */
+.ruche {
+  z-index: 20;
+  pointer-events: none;
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.14) 0%,
+    rgba(0, 0, 0, 0.02) 14%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 0, 0, 0.02) 86%,
+    rgba(0, 0, 0, 0.14) 100%
+  );
+  background-repeat: repeat-x;
+  will-change: transform, opacity;
+}
+
+/* Turned hem: a doubled band of the same cloth with a stitched line. */
+.hemWrap {
+  z-index: 21;
+  height: var(--hem);
+  filter: drop-shadow(0 2px 1.5px rgba(74, 42, 51, 0.16)) drop-shadow(0 7px 8px rgba(74, 42, 51, 0.1));
+}
+
+.hem {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.25) 0,
+      rgba(0, 0, 0, 0.04) 3px,
+      rgba(0, 0, 0, 0) 55%,
+      rgba(0, 0, 0, 0.12) 100%
+    ),
+    var(--fabric);
+  background-size: 100% 100%, var(--tile);
+  background-color: var(--cream);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.stitch {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(185, 103, 124, 0.75) 0 5px,
+    transparent 5px 9px
+  );
+}

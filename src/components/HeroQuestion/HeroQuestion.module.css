@@ -1,0 +1,37 @@
+.question {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: clamp(30px, 3.8vw, 52px);
+  line-height: 1.1;
+  text-align: center;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Keep the headline on a single line wherever there's room for it. */
+@media (min-width: 720px) {
+  .question {
+    white-space: nowrap;
+  }
+}
+
+.question em {
+  font-family: var(--font-display-italic);
+  font-style: italic;
+  color: var(--wine);
+  padding-right: 0.04em;
+}
+
+.lede {
+  max-width: 40em;
+  margin: clamp(14px, 2.2vh, 20px) 0 0;
+  font-family: var(--font-ui);
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: rgba(var(--ink-rgb), 0.7);
+  text-wrap: balance;
+}

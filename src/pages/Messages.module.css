@@ -1,0 +1,217 @@
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(960px, 100%);
+  margin: 0 auto;
+  padding: 22px var(--gutter) 24px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.list ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.convo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  background: #fffdf8;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.convo:hover {
+  border-color: rgba(var(--ink-rgb), 0.35);
+}
+.convo[aria-current='true'] {
+  border-left: 3px solid var(--rose-deep);
+  box-shadow: 0 10px 22px -16px rgba(var(--ink-rgb), 0.45);
+}
+.convo:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+.convoText {
+  min-width: 0;
+}
+.convoName {
+  display: block;
+  font-size: 14.5px;
+}
+.convoSub {
+  display: block;
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.thread {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+  background: #fffdf8;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.05),
+    0 10px 24px -18px rgba(var(--ink-rgb), 0.35);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.22);
+}
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+}
+.sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: rgba(var(--ink-rgb), 0.62);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.request {
+  align-self: flex-end;
+  max-width: min(420px, 100%);
+  padding: 12px 14px;
+  border: 1px solid rgba(233, 169, 183, 0.6);
+  background: rgba(246, 222, 229, 0.45);
+}
+.reqKind {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+.reqMain {
+  margin: 6px 0 2px;
+  font-size: 15px;
+}
+.reqLine,
+.reqNeed {
+  margin: 2px 0;
+  font-size: 13px;
+  color: rgba(var(--ink-rgb), 0.72);
+}
+.reqNeed {
+  font-style: italic;
+}
+.status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border: 1px dashed var(--sage-deep);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #4f6140;
+}
+
+.coming {
+  margin: auto 0 0;
+  padding-top: 24px;
+  font-family: var(--font-script);
+  font-size: calc(18px * var(--script-scale));
+  text-align: center;
+  color: var(--wine);
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.22);
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 14px;
+}
+.input:disabled,
+.send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.send {
+  padding: 6px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13.5px;
+}
+
+.empty {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 28px 24px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+.emptyTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.fine {
+  margin: 20px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list ul {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .list li {
+    flex: none;
+  }
+  .convo {
+    width: auto;
+  }
+}

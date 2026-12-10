@@ -1,0 +1,67 @@
+.label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 40px 19px;
+}
+
+.cloth {
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  background:
+    repeating-linear-gradient(0deg, rgba(var(--ink-rgb), 0.025) 0 1px, transparent 1px 2.5px),
+    repeating-linear-gradient(90deg, rgba(var(--ink-rgb), 0.02) 0 1px, transparent 1px 3px),
+    var(--paper);
+  box-shadow:
+    0 1px 1px rgba(var(--ink-rgb), 0.12),
+    0 6px 14px -6px rgba(var(--ink-rgb), 0.28);
+}
+
+/* stitched border sewing it to the curtain */
+.cloth::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.42);
+}
+
+/* tiny cross-stitches at the corners */
+.corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background:
+    linear-gradient(45deg, transparent 44%, rgba(185, 103, 124, 0.8) 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, rgba(185, 103, 124, 0.8) 44% 56%, transparent 56%);
+}
+
+.tl {
+  top: 2.5px;
+  left: 2.5px;
+}
+.tr {
+  top: 2.5px;
+  right: 2.5px;
+}
+.bl {
+  bottom: 2.5px;
+  left: 2.5px;
+}
+.br {
+  bottom: 2.5px;
+  right: 2.5px;
+}
+
+.text {
+  position: relative;
+  display: block;
+}
+
+.text img {
+  display: block;
+  height: clamp(60px, 7vw, 88px);
+  width: auto;
+  user-select: none;
+}

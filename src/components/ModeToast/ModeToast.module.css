@@ -1,0 +1,27 @@
+.slot {
+  position: fixed;
+  z-index: 31;
+  top: calc(var(--bar-top) + var(--top-space) + 12px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.toast {
+  margin: 0;
+  padding: 9px 18px;
+  background: var(--paper);
+  border: 1px dashed rgba(var(--ink-rgb), 0.32);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.06),
+    0 12px 26px -14px rgba(var(--ink-rgb), 0.35);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--ink);
+}

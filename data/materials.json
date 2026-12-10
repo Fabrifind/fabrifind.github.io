@@ -1,0 +1,1381 @@
+{
+  "checked": "2026-11-03",
+  "statusLegend": {
+    "Verified": "independent body, certifier or official record",
+    "Research-based": "published study or research institute",
+    "Reported": "news journalism",
+    "Unverified": "brand, mill or seller's own claim",
+    "To check": "confirm on the swatch"
+  },
+  "materials": [
+    {
+      "id": "tencel",
+      "name": "Tencel lyocell",
+      "alsoCalled": "TENCEL™ Lyocell (Lenzing); generic lyocell",
+      "family": "Regenerated cellulose",
+      "leadLine": "Cool, liquid and soft. It falls rather than holds.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% lyocell from eucalyptus wood pulp",
+          "gsm": "130–160",
+          "drape": "Fluid",
+          "breathability": "High",
+          "handFeel": [
+            "cool",
+            "smooth",
+            "soft"
+          ],
+          "care": "Cool gentle wash, line dry, low iron"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 370,
+            "max": 480
+          },
+          "smallestBuy": "1 m (retail sellers)",
+          "bulkMOQ": "Bulk mills 300 m+",
+          "leadTime": "7–10 days retail",
+          "whereMade": "Fibre: Lenzing (Austria & other sites). Fabric woven in India (Tiruppur, Delhi). Grasim's Indian lyocell plant due mid-2027.",
+          "availableInIndia": "Mostly reachable"
+        },
+        "sustainability": {
+          "process": "Wood pulp dissolved in NMMO solvent and spun; closed loop recovers >99% of solvent",
+          "certificationsToAskFor": "FSC/PEFC wood, EU Ecolabel, OEKO-TEX 100; ask for Lenzing licence/hangtag to confirm it is real TENCEL",
+          "endOfLife": "Biodegradable fibre (blends and finishes change this)"
+        },
+        "experiment": {
+          "commonIssues": "Seam slippage, fibrillation (peach-skin surface) if washed hard",
+          "clips": [
+            "tencel_hang.mp4",
+            "tencel_swish.mp4",
+            "tencel_scrunch.mp4",
+            "tencel_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Slip dresses, blouses, wide trousers, soft shirts",
+          "techniques": "Bias cut, gathering, dyeing",
+          "avoid": "Tailored structure"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "Lyocell closed loop recovers more than 99% of solvent (Lenzing cites 99.8%)",
+          "source": "Fibre2Fashion – TENCEL Lyocell & Modal (Lenzing article, Jul 2026)",
+          "sourceType": "Brand / manufacturer",
+          "url": "https://www.fibre2fashion.com/industry-article/11624/submitArticleLink",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Closed-loop process recovers >99.7% of solvent; effluent non-hazardous",
+          "source": "WRAP Clothing Knowledge Hub – Technology & Process",
+          "sourceType": "Independent body",
+          "url": "https://ckh.wrap.org.uk/clothingKnowledgeHub/detail/83",
+          "status": "Verified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "TENCEL wood comes from FSC/PEFC controlled or certified sources",
+          "source": "Fibre2Fashion – TENCEL Lyocell & Modal (Lenzing article, Jul 2026)",
+          "sourceType": "Brand / manufacturer",
+          "url": "https://www.fibre2fashion.com/industry-article/11624/submitArticleLink",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "India's first large lyocell plant (Grasim, Harihar, 55,000 t/yr) due by mid-2027",
+          "source": "Business Today – Grasim ₹3,094 cr lyocell investment (Jun 2026)",
+          "sourceType": "News",
+          "url": "https://www.businesstoday.in/amp/industry/story/vote-of-confidence-in-india-grasim-announces-rs3094-crore-investment-to-expand-sustainable-fibre-capacity-535642-2026-06-08",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Fluid', hand-feel 'cool, smooth, soft'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Eco-Fab Textiles",
+          "where": "New Delhi · IndiaMART",
+          "product": "Tencel lyocell fabric",
+          "gsm": "—",
+          "width": "—",
+          "priceINRPerMetre": 370,
+          "smallestCut": "Ask",
+          "moq": "Ask",
+          "url": "https://dir.indiamart.com/impcat/tencel-fabric.html",
+          "note": "Many cheap 'Tencel' listings are blends; ask for composition",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "(listed seller)",
+          "where": "IndiaMART",
+          "product": "Tencel lyocell fabric, 100% Tencel",
+          "gsm": "130–160",
+          "width": "58 in",
+          "priceINRPerMetre": 480,
+          "smallestCut": "Ask",
+          "moq": "Ask",
+          "url": "https://dir.indiamart.com/impcat/tencel-fabric.html?biz=30",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Tessuti",
+          "where": "Online",
+          "product": "Tencel / lyocell / modal blends",
+          "gsm": "Listed per item",
+          "width": "150 cm",
+          "priceINRPerMetre": 390,
+          "smallestCut": "1 m",
+          "moq": "—",
+          "url": "https://www.tessuti.in/collections/tencel",
+          "note": "Check each item is 100% lyocell",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 4,
+        "affordability": 3,
+        "fluidDrape": 5,
+        "smallQtyAvailability": 4
+      },
+      "drapeSketch": {
+        "stiffness": 0.05,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "hemp",
+      "name": "Hemp",
+      "alsoCalled": "Industrial hemp, bhang fibre",
+      "family": "Natural bast fibre",
+      "leadLine": "Dry and sturdy at first, softer with every wash.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% hemp",
+          "gsm": "115–190",
+          "drape": "Structured",
+          "breathability": "High",
+          "handFeel": [
+            "dry",
+            "crisp",
+            "softens with washing"
+          ],
+          "care": "Machine wash, line dry, softens each wash"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 700,
+            "max": 990
+          },
+          "smallestBuy": "0.5 m (Suvetah)",
+          "bulkMOQ": "Bulk pricing above 100 m",
+          "leadTime": "7–10 working days",
+          "whereMade": "Licensed cultivation in Uttarakhand (since 2018 pilot); other states conditional. Check where the yarn was grown.",
+          "availableInIndia": "Made here"
+        },
+        "sustainability": {
+          "process": "Stalks retted, decorticated, spun; mostly mechanical",
+          "certificationsToAskFor": "Organic (if claimed), OEKO-TEX 100; ask for yarn origin",
+          "endOfLife": "Biodegradable"
+        },
+        "experiment": {
+          "commonIssues": "Creasing, shrinkage on first wash",
+          "clips": [
+            "hemp_hang.mp4",
+            "hemp_swish.mp4",
+            "hemp_scrunch.mp4",
+            "hemp_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Shirts, trousers, jackets, bags",
+          "techniques": "Tailoring, natural dyeing, washing for softness",
+          "avoid": "Liquid drapey silhouettes"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "Hemp needs 38% less crop water and has a 60% lower water footprint than cotton (review of 28 sources)",
+          "source": "Wise et al. 2023, Journal of Agrometeorology 25(3) – hemp vs cotton water",
+          "sourceType": "Research paper",
+          "url": "https://doaj.org/article/372adc0ccd404acb9ecbf8637ded87ef",
+          "status": "Research-based",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Water productivity of hemp ~6x cotton in a dry-year German field trial (one site, one year)",
+          "source": "ATB Potsdam – hemp water productivity study (2020)",
+          "sourceType": "Research institute",
+          "url": "https://www.atb-potsdam.de/en/news-and-press/news/news-details/hemp-an-undemanding-alternative-to-thirsty-fibre-plants-like-cotton",
+          "status": "Research-based",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Industrial hemp cultivation in India is legal only under state licence; Uttarakhand is the clearest route",
+          "source": "Hemp Foundation – State of industrial hemp legality in India (2026)",
+          "sourceType": "Industry body",
+          "url": "https://hempfoundation.net/?p=37709",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Uttarakhand issued India's first hemp cultivation licence (IIHA, Pauri Garhwal, 2018)",
+          "source": "Business Standard – IIHA gets licence to grow hemp in Uttarakhand",
+          "sourceType": "News",
+          "url": "https://business-standard.com/article/pti-stories/iiha-gets-licence-to-grow-industrial-hemp-in-uttarakhand-118071000871_1.html",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "In a lab test, 100% hemp fabric had a much higher tear strength than cotton (about 47–54 N vs 28–29 N)",
+          "source": "HOGENT – Hemp4All: hemp textile fabrics for casual and workwear (explorative study)",
+          "sourceType": "Research institute",
+          "url": "https://hogent.be/sites/hogent/assets/File/Hemp4All%20An%20explorative%20study%20of%20the%20use%20of%20hemp%20textile%20fabrics%20for%20casual%20and%20workwear.pdf",
+          "status": "Research-based",
+          "checked": "2026-11-18"
+        },
+        {
+          "claim": "Pure hemp shrank about 5% lengthwise after the first industrial wash; hemp–organic cotton blends creased and pilled less",
+          "source": "HOGENT – Hemp4All: hemp textile fabrics for casual and workwear (explorative study)",
+          "sourceType": "Research institute",
+          "url": "https://hogent.be/sites/hogent/assets/File/Hemp4All%20An%20explorative%20study%20of%20the%20use%20of%20hemp%20textile%20fabrics%20for%20casual%20and%20workwear.pdf",
+          "status": "Research-based",
+          "checked": "2026-11-18"
+        },
+        {
+          "claim": "Drape 'Structured', hand-feel 'dry, crisp, softens with washing'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Suvetah",
+          "where": "Online",
+          "product": "Pure hemp SU-HF-203",
+          "gsm": "140–145",
+          "width": "58 in",
+          "priceINRPerMetre": 985,
+          "smallestCut": "0.5 m (₹500)",
+          "moq": "Bulk above 100 m",
+          "url": "https://suvetah.com/products/hemp-fabric",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Echo Earth",
+          "where": "Jodhpur · IndiaMART",
+          "product": "100% hemp, natural",
+          "gsm": "180–190",
+          "width": "58 in",
+          "priceINRPerMetre": 700,
+          "smallestCut": "Ask",
+          "moq": "Ask",
+          "url": "https://www.indiamart.com/proddetail/hemp-fabric-2853189696462.html",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "HP Singh",
+          "where": "Online",
+          "product": "20s natural hemp",
+          "gsm": "—",
+          "width": "—",
+          "priceINRPerMetre": 990,
+          "smallestCut": "1 m",
+          "moq": "—",
+          "url": "https://www.hpsingh.com/product/20s-natural-hemp-fabric-4613519",
+          "note": "",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 4,
+        "affordability": 2,
+        "fluidDrape": 2,
+        "smallQtyAvailability": 3
+      },
+      "drapeSketch": {
+        "stiffness": 0.6,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "linen",
+      "name": "Linen",
+      "alsoCalled": "Flax",
+      "family": "Natural bast fibre",
+      "leadLine": "Crisp and cool, it holds its shape and creases honestly.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% linen (60 lea common)",
+          "gsm": "100–170",
+          "drape": "Crisp",
+          "breathability": "Very high",
+          "handFeel": [
+            "cool",
+            "crisp",
+            "slubby"
+          ],
+          "care": "Machine wash gentle, iron damp"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 430,
+            "max": 990
+          },
+          "smallestBuy": "1 m (retail)",
+          "bulkMOQ": "Wholesale packs of 10 m",
+          "leadTime": "Varies",
+          "whereMade": "Woven in India from imported flax yarn; fibre flax grown mainly in Western Europe",
+          "availableInIndia": "Mostly reachable"
+        },
+        "sustainability": {
+          "process": "European flax: rain-fed, dew-retted in fields, scutched mechanically",
+          "certificationsToAskFor": "European Flax™ / Masters of Linen™ for traceability, OEKO-TEX 100",
+          "endOfLife": "Biodegradable"
+        },
+        "experiment": {
+          "commonIssues": "Creasing, fraying on loose weaves",
+          "clips": [
+            "linen_hang.mp4",
+            "linen_swish.mp4",
+            "linen_scrunch.mp4",
+            "linen_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Shirts, summer dresses, trousers, kurtas",
+          "techniques": "Structured cuts, pleats, garment dyeing",
+          "avoid": "Clingy or bias-cut drape"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "European flax grows without irrigation and is dew-retted in fields",
+          "source": "Alliance for European Flax-Linen & Hemp – process mapping",
+          "sourceType": "Industry body",
+          "url": "https://allianceflaxlinenhemp.eu/en/document_resources/13/download",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Water retting in ponds can pollute; dew retting is the common Western European method",
+          "source": "Cateran Ecomuseum – flax retting methods",
+          "sourceType": "Heritage / education",
+          "url": "https://cateranecomuseum.co.uk/?p=3361",
+          "status": "Research-based",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Indian 60 lea linen is woven from imported flax yarn",
+          "source": "IndiaMART – Nvahan Textile, 100% linen 60 lea",
+          "sourceType": "Supplier listing",
+          "url": "https://www.indiamart.com/proddetail/100-linen-60-lea-fabrics-11417090830.html",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Crisp', hand-feel 'cool, crisp, slubby'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Nvahan Textile",
+          "where": "Mumbai · IndiaMART",
+          "product": "100% linen 60 lea",
+          "gsm": "100–150",
+          "width": "58–60 in",
+          "priceINRPerMetre": 440,
+          "smallestCut": "Ask",
+          "moq": "Ask",
+          "url": "https://www.indiamart.com/proddetail/100-linen-60-lea-fabrics-11417090830.html",
+          "note": "Imported flax yarn",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Fabric Pandit",
+          "where": "Online",
+          "product": "60 lea linen, solids",
+          "gsm": "—",
+          "width": "—",
+          "priceINRPerMetre": 989,
+          "smallestCut": "1 m",
+          "moq": "—",
+          "url": "https://fabricpandit.com/collections/linen-fabric-material-online",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "The Design Cart",
+          "where": "Online",
+          "product": "Pure linen 60 lea (wholesale)",
+          "gsm": "160",
+          "width": "58 in",
+          "priceINRPerMetre": 790,
+          "smallestCut": "10 m pack",
+          "moq": "10 m",
+          "url": "https://thedesigncart.com/products/pure-white-pure-linen-fabric-60-lea-wsu-kbg-purelinen-01",
+          "note": "",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 4,
+        "affordability": 3,
+        "fluidDrape": 2,
+        "smallQtyAvailability": 5
+      },
+      "drapeSketch": {
+        "stiffness": 0.35,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "organic-cotton",
+      "name": "Organic cotton",
+      "alsoCalled": "GOTS cotton",
+      "family": "Natural seed fibre",
+      "leadLine": "Soft and familiar, with a certificate that is worth checking.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% certified organic cotton",
+          "gsm": "100–150",
+          "drape": "Medium",
+          "breathability": "High",
+          "handFeel": [
+            "soft",
+            "matte",
+            "familiar"
+          ],
+          "care": "Machine wash, may shrink first wash"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 350,
+            "max": 500
+          },
+          "smallestBuy": "1 m (some sellers)",
+          "bulkMOQ": "Mills often 1,000 m",
+          "leadTime": "Varies",
+          "whereMade": "Grown and woven in India (MP, Odisha, Gujarat, Rajasthan)",
+          "availableInIndia": "Made here"
+        },
+        "sustainability": {
+          "process": "Grown without synthetic pesticides/GMOs, certified through the supply chain",
+          "certificationsToAskFor": "GOTS (check the scope certificate on the GOTS public database), NPOP for farm level",
+          "endOfLife": "Biodegradable"
+        },
+        "experiment": {
+          "commonIssues": "Shrinkage, certificate fraud risk",
+          "clips": [
+            "organic-cotton_hang.mp4",
+            "organic-cotton_swish.mp4",
+            "organic-cotton_scrunch.mp4",
+            "organic-cotton_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Shirts, dresses, babywear, basics",
+          "techniques": "Most construction methods, dyeing, printing",
+          "avoid": "—"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "India grew 51% of the world's organic cotton in 2018/19",
+          "source": "Texintel – India 51% of global organic cotton (TE 2020 report)",
+          "sourceType": "News citing industry report",
+          "url": "https://www.texintel.com/eco-news/india-produces-51-of-the-global-organic-cotton-crop-according-to-the-2020-organic-cotton-market-report-from-the-textile-exchange",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "India's share was 38% in the 2022 Organic Cotton Market Report",
+          "source": "Textilbündnis – Organic Cotton Market Report 2022 summary",
+          "sourceType": "Industry body",
+          "url": "https://www.textilbuendnis.com/en/ocmr2022/",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "APEDA penalised Indian certifiers; experts disputed India's organic cotton figures",
+          "source": "Apparel Resources – India organic cotton figures row",
+          "sourceType": "News",
+          "url": "https://apparelresources.com/business-news/sustainability/indias-organic-cotton-farming-figures-row-expert-ask-textile-exchanges-report-withdrawal/",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Textile Exchange said it 'can't be confident in every number' for 2022",
+          "source": "Inside Denim – Textile Exchange 'can't be confident in every number' (2022)",
+          "sourceType": "News",
+          "url": "https://insidedenim.com/News/162995",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Medium', hand-feel 'soft, matte, familiar'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Herbal Fab",
+          "where": "Ahmedabad · IndiaMART",
+          "product": "GOTS organic cotton 100 GSM",
+          "gsm": "100",
+          "width": "58–60 in",
+          "priceINRPerMetre": 350,
+          "smallestCut": "Ask",
+          "moq": "Ask",
+          "url": "https://www.indiamart.com/proddetail/gots-certified-organic-cotton-fabric-18960051697.html",
+          "note": "Ask for GOTS scope certificate number",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Herbal Fab",
+          "where": "Ahmedabad · IndiaMART",
+          "product": "GOTS organic cotton plain weave",
+          "gsm": "150",
+          "width": "54–56 in",
+          "priceINRPerMetre": 400,
+          "smallestCut": "Ask",
+          "moq": "Ask",
+          "url": "https://www.indiamart.com/proddetail/gots-certified-organic-cotton-muslin-fabric-18960108855.html",
+          "note": "",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 3,
+        "affordability": 4,
+        "fluidDrape": 3,
+        "smallQtyAvailability": 5
+      },
+      "drapeSketch": {
+        "stiffness": 0.25,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "banana",
+      "name": "Banana fibre",
+      "alsoCalled": "Banana silk, musa fibre",
+      "family": "Natural leaf/stem fibre",
+      "leadLine": "Made from the stem a farmer would otherwise burn, with a soft sheen.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% banana or banana–cotton blend",
+          "gsm": "90–145",
+          "drape": "Medium-crisp",
+          "breathability": "High",
+          "handFeel": [
+            "papery",
+            "slight sheen",
+            "wiry"
+          ],
+          "care": "Hand wash gentle"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 450,
+            "max": 750
+          },
+          "smallestBuy": "0.5 m (Suvetah)",
+          "bulkMOQ": "Bulk above 100 m",
+          "leadTime": "7–10 days",
+          "whereMade": "Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, Maharashtra, Gujarat",
+          "availableInIndia": "Made here"
+        },
+        "sustainability": {
+          "process": "Pseudostem (agricultural waste) stripped by hand or raspador machine, then spun",
+          "certificationsToAskFor": "Few certifications exist; ask for composition test (many listings are blends)",
+          "endOfLife": "Biodegradable (if not blended with synthetics)"
+        },
+        "experiment": {
+          "commonIssues": "'Banana crepe' listings are often polyester; low yield makes pure fabric scarce",
+          "clips": [
+            "banana_hang.mp4",
+            "banana_swish.mp4",
+            "banana_scrunch.mp4",
+            "banana_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Shirts, summer dresses, scarves, light layers",
+          "techniques": "Handloom weaving, natural dyes, blending with cotton",
+          "avoid": "Fitted high-stress seams"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "Pseudostem yields 60–80 t/ha and is mostly wasted in Indian states",
+          "source": "Navsari Agricultural University – banana pseudostem value chain booklet",
+          "sourceType": "Research institute",
+          "url": "https://fr.slideshare.net/kumarreddy34/93472423-englishbookletbananapseudostemfinal27042011",
+          "status": "Research-based",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Hand extraction yields only ~0.5 kg fibre per person per day; raspador machines speed this up",
+          "source": "Navsari Agricultural University – banana pseudostem value chain booklet",
+          "sourceType": "Research institute",
+          "url": "https://fr.slideshare.net/kumarreddy34/93472423-englishbookletbananapseudostemfinal27042011",
+          "status": "Research-based",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Tamil Nadu has India's largest banana area and production",
+          "source": "Serials Journals – banana fibre value addition, Tamil Nadu",
+          "sourceType": "Research paper",
+          "url": "https://serialsjournals.com/abstract/14611_14.pdf",
+          "status": "Research-based",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Banana fibre uses agricultural waste; strength comparable to jute or hemp",
+          "source": "AIACA Craft Katha – Banana fibre craft",
+          "sourceType": "Craft organisation",
+          "url": "https://www.aiacaonline.org/craftkatha-pop-up/?p=5994",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Medium-crisp', hand-feel 'papery, slight sheen, wiry'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Suvetah",
+          "where": "Online",
+          "product": "Banana fibre textile",
+          "gsm": "90",
+          "width": "—",
+          "priceINRPerMetre": 450,
+          "smallestCut": "0.5 m (₹225)",
+          "moq": "Bulk above 100 m",
+          "url": "https://suvetah.com/products/banana-fabric",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Taruwar Agro",
+          "where": "Online",
+          "product": "50% banana / 50% cotton handloom",
+          "gsm": "145",
+          "width": "44 in",
+          "priceINRPerMetre": 749,
+          "smallestCut": "1 m",
+          "moq": "—",
+          "url": "https://taruwar.com/product/banana-cotton-fabric-handloom/",
+          "note": "Blend",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 4,
+        "affordability": 3,
+        "fluidDrape": 2,
+        "smallQtyAvailability": 3
+      },
+      "drapeSketch": {
+        "stiffness": 0.4,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "cupro",
+      "name": "Cupro (Bemberg™)",
+      "alsoCalled": "Bemberg, cupra, 'vegan silk'",
+      "family": "Regenerated cellulose",
+      "leadLine": "Silk's drape, made from the fuzz left on cotton seeds.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% cupro from cotton linter",
+          "gsm": "55–105",
+          "drape": "Fluid",
+          "breathability": "High",
+          "handFeel": [
+            "silky",
+            "cool",
+            "smooth"
+          ],
+          "care": "Gentle wash; follow fabric label"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 200,
+            "max": 260
+          },
+          "smallestBuy": "0.5 m (Etsy, ~₹570–980)",
+          "bulkMOQ": "Surat/Mumbai wholesalers 50–80 m",
+          "leadTime": "~15 days",
+          "whereMade": "Fibre made only in Nobeoka, Japan; yarn exported to India since 1976 and woven in Surat for sarees, dupattas, linings",
+          "availableInIndia": "Imported fibre, woven here"
+        },
+        "sustainability": {
+          "process": "Cotton linter dissolved in copper-ammonia solution and spun; solvent recovered",
+          "certificationsToAskFor": "GRS (Asahi Kasei), OEKO-TEX 100; ask for Bemberg tag",
+          "endOfLife": "Biodegradable; marine biodegradability certificate claimed"
+        },
+        "experiment": {
+          "commonIssues": "Cheap 'Bemberg' listings may be viscose blends; seam slippage",
+          "clips": [
+            "cupro_hang.mp4",
+            "cupro_swish.mp4",
+            "cupro_scrunch.mp4",
+            "cupro_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Linings, sarees, slip dresses, blouses",
+          "techniques": "Draping, gathering, linings",
+          "avoid": "Structure"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "Bemberg is made from cotton linter, a pre-consumer by-product of cottonseed oil",
+          "source": "Asahi Kasei – What is Bemberg",
+          "sourceType": "Brand / manufacturer",
+          "url": "https://www.asahi-kasei.co.jp/fibers/en/lp/bemberg/001/",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Asahi Kasei is the only cupro manufacturer; cupro is 0.02% of world fibre; GRS certified",
+          "source": "Asahi Kasei – Bemberg 90th anniversary (GRS, 0.02% of fibre)",
+          "sourceType": "Brand / manufacturer",
+          "url": "https://www.asahi-kasei.com/news/2021/e211214.html",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "About one-third of Bemberg's cotton linter comes from India; yarn exported to Indian weavers",
+          "source": "Asahi Kasei – Bemberg & UNDP Business Call to Action, India (2016)",
+          "sourceType": "Brand / manufacturer",
+          "url": "https://www.asahi-kasei.co.jp/asahi/en/news/2016/e160524.html",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Marine biodegradability certified by TÜV Austria (stated in brand PR; certificate not checked)",
+          "source": "Textile Excellence – Bemberg, a sustainable choice for India",
+          "sourceType": "Brand PR",
+          "url": "https://news.textileexcellence.com/bemberg-a-sustainable-choice-for-indian-textile-industry",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Fluid', hand-feel 'silky, cool, smooth'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "G B M Fabrics",
+          "where": "Surat · IndiaMART",
+          "product": "Bemberg cupro",
+          "gsm": "—",
+          "width": "—",
+          "priceINRPerMetre": 240,
+          "smallestCut": "—",
+          "moq": "50 m",
+          "url": "https://www.indiamart.com/gbm-fabrics/bemberg-fabric.html",
+          "note": "Verify 100% cupro",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Hitesh Trading Co.",
+          "where": "Mumbai · IndiaMART",
+          "product": "Cupro fabrics (satin, twill, chiffon)",
+          "gsm": "55–105",
+          "width": "44 in",
+          "priceINRPerMetre": 225,
+          "smallestCut": "—",
+          "moq": "80 m",
+          "url": "https://www.htcsilk.com/cupro-fabric.html",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Etsy sellers",
+          "where": "Online",
+          "product": "100% Bemberg cupro lining, half metre",
+          "gsm": "~130 g/yd",
+          "width": "—",
+          "priceINRPerMetre": 1954,
+          "smallestCut": "0.5 m (~₹977)",
+          "moq": "—",
+          "url": "https://www.etsy.com/in-en/market/bemberg_fabric",
+          "note": "Price per m = 2 × half-metre price; imported",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 3,
+        "affordability": 3,
+        "fluidDrape": 5,
+        "smallQtyAvailability": 2
+      },
+      "drapeSketch": {
+        "stiffness": 0.05,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "eri-silk",
+      "name": "Eri silk",
+      "alsoCalled": "Ahimsa silk, peace silk, endi",
+      "family": "Animal protein fibre",
+      "leadLine": "Matte, slubby and warm, spun from cocoons the moths have left.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% eri silk (spun)",
+          "gsm": "60–175",
+          "drape": "Soft, medium",
+          "breathability": "High",
+          "handFeel": [
+            "matte",
+            "slubby",
+            "soft",
+            "warm"
+          ],
+          "care": "Gentle hand wash, do not soak, dry in shade"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 500,
+            "max": 1900
+          },
+          "smallestBuy": "0.5 m (Suvetah)",
+          "bulkMOQ": "Bulk 100 m",
+          "leadTime": "7–10 days; handwoven longer",
+          "whereMade": "Northeast India: Assam, Manipur, Meghalaya, Nagaland",
+          "availableInIndia": "Made here"
+        },
+        "sustainability": {
+          "process": "Silkworms fed on castor leaves; moth emerges, open cocoons are spun like wool, not reeled",
+          "certificationsToAskFor": "India Handloom Brand / Handloom Mark for handwoven; Silk Mark",
+          "endOfLife": "Biodegradable"
+        },
+        "experiment": {
+          "commonIssues": "Colour bleed on natural dyes, irregular slubs; pupae are often eaten locally (affects 'cruelty-free' wording)",
+          "clips": [
+            "eri-silk_hang.mp4",
+            "eri-silk_swish.mp4",
+            "eri-silk_scrunch.mp4",
+            "eri-silk_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Shawls, kurtas, blouses, dresses, jackets",
+          "techniques": "Natural dyeing, digital print, layering",
+          "avoid": "High-sheen looks"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "Moths leave the cocoon before processing; cocoons are spun, not reeled",
+          "source": "Google Arts & Culture / Dastkari Haat Samiti – Indigenous silks of Assam",
+          "sourceType": "Craft organisation",
+          "url": "https://artsandculture.google.com/story/lAXBV_ee-6uGKw",
+          "status": "Verified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Assam 38.3%, Manipur 29.8%, Meghalaya 22.6%, Nagaland 6.8% of India's eri production",
+          "source": "Wandering Silk – What is eri silk",
+          "sourceType": "Brand",
+          "url": "https://wanderingsilk.org/post/what-is-eri-silk",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Eri is ~8% of India's silk output; hand-spinning limits volume",
+          "source": "Wandering Silk – What is eri silk",
+          "sourceType": "Brand",
+          "url": "https://wanderingsilk.org/post/what-is-eri-silk",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Eri pupae are a traditional food in Assam (nuance for 'cruelty-free' claims)",
+          "source": "Wandering Silk – What is eri silk",
+          "sourceType": "Brand",
+          "url": "https://wanderingsilk.org/post/what-is-eri-silk",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Soft, medium', hand-feel 'matte, slubby, soft, warm'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Suvetah",
+          "where": "Online",
+          "product": "100% eri SU-SK-102, greige",
+          "gsm": "104",
+          "width": "44 in",
+          "priceINRPerMetre": 900,
+          "smallestCut": "0.5 m (₹460)",
+          "moq": "Bulk 100 m",
+          "url": "https://suvetah.com/products/eri-silk-fabric",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "(various Guwahati sellers)",
+          "where": "Guwahati · IndiaMART",
+          "product": "Handloom pure eri",
+          "gsm": "—",
+          "width": "36 in",
+          "priceINRPerMetre": 1799,
+          "smallestCut": "Ask",
+          "moq": "Ask",
+          "url": "https://dir.indiamart.com/guwahati/eri-silk-fabric.html",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "The Silk Chamber",
+          "where": "Online",
+          "product": "Handwoven eri silk",
+          "gsm": "—",
+          "width": "—",
+          "priceINRPerMetre": 3500,
+          "smallestCut": "Listed piece",
+          "moq": "—",
+          "url": "https://thesilkchamber.com/collections/fabrics/eri-silk",
+          "note": "Premium handwoven",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 4,
+        "affordability": 2,
+        "fluidDrape": 3,
+        "smallQtyAvailability": 3
+      },
+      "drapeSketch": {
+        "stiffness": 0.2,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "handloom-cotton",
+      "name": "Handloom cotton / khadi",
+      "alsoCalled": "Khadi, mulmul, handloom",
+      "family": "Natural seed fibre",
+      "leadLine": "Airy and a little uneven: you can see the hands that made it.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% cotton, handspun (khadi) or mill yarn handwoven",
+          "gsm": "86–190",
+          "drape": "Soft, medium",
+          "breathability": "Very high",
+          "handFeel": [
+            "airy",
+            "textured",
+            "soft after wash"
+          ],
+          "care": "Cold hand wash, pre-wash before cutting"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 250,
+            "max": 400
+          },
+          "smallestBuy": "0.5 m (Suvetah)",
+          "bulkMOQ": "Bulk above 100 m",
+          "leadTime": "7–10 days",
+          "whereMade": "Across India (e.g. Phulia WB, Bhagalpur, Gujarat)",
+          "availableInIndia": "Made here"
+        },
+        "sustainability": {
+          "process": "Yarn hand-spun on charkha (khadi) and woven on handloom",
+          "certificationsToAskFor": "Handloom Mark, India Handloom Brand, GOTS if organic",
+          "endOfLife": "Biodegradable"
+        },
+        "experiment": {
+          "commonIssues": "Shrinkage, uneven weave",
+          "clips": [
+            "handloom-cotton_hang.mp4",
+            "handloom-cotton_swish.mp4",
+            "handloom-cotton_scrunch.mp4",
+            "handloom-cotton_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Kurtas, shirts, dresses, layers",
+          "techniques": "Natural dyeing, block print, gathers",
+          "avoid": "Very sharp tailoring"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "Ministry of Textiles proposed making the Handloom Mark mandatory for anything sold as 'handloom'",
+          "source": "ELP – Handloom Mark regulations 2025 proposed (Mar 2026)",
+          "sourceType": "Legal analysis",
+          "url": "https://elplaw.in/leadership/new-marking-requirements-for-handlooms-key-features-and-implications-for-stakeholders/",
+          "status": "Verified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "India Handloom Brand launched 2015 to certify genuine handloom products",
+          "source": "Vikaspedia – India Handloom Brand",
+          "sourceType": "Government portal",
+          "url": "https://en.vikaspedia.in/social-welfare/entrepreneurship/indian-handloom/india-handloom-brand",
+          "status": "Verified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Khadi is defined by hand-spun yarn and hand weaving; it shrinks, so pre-wash",
+          "source": "TradeUNO – Khadi fabric (process and pre-wash note)",
+          "sourceType": "Supplier listing",
+          "url": "https://www.tradeuno.com/collections/khadi-fabric",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Soft, medium', hand-feel 'airy, textured, soft after wash'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Suvetah",
+          "where": "Online",
+          "product": "Khadi cotton SU-KD-104, greige",
+          "gsm": "100",
+          "width": "44 in",
+          "priceINRPerMetre": 275,
+          "smallestCut": "0.5 m (₹138)",
+          "moq": "Bulk above 100 m",
+          "url": "https://suvetah.com/products/khadi-fabrics",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Suvetah",
+          "where": "Online",
+          "product": "Organic khadi SU-KD-105 (GOTS)",
+          "gsm": "90",
+          "width": "44 in",
+          "priceINRPerMetre": 350,
+          "smallestCut": "1 m",
+          "moq": "Bulk above 100 m",
+          "url": "https://suvetah.com/products/organic-khadi-cotton-fabric",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Anuprerna",
+          "where": "Online",
+          "product": "Handwoven khadi / mulmul range",
+          "gsm": "86–190",
+          "width": "—",
+          "priceINRPerMetre": null,
+          "smallestCut": "Made to order",
+          "moq": "—",
+          "url": "https://anuprerna.com/products/fabric",
+          "note": "Good for GSM range; prices on site",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 4,
+        "affordability": 4,
+        "fluidDrape": 3,
+        "smallQtyAvailability": 4
+      },
+      "drapeSketch": {
+        "stiffness": 0.2,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "modal",
+      "name": "Modal",
+      "alsoCalled": "Lenzing Modal, TENCEL™ Modal, Birla Modal, Liva",
+      "family": "Regenerated cellulose",
+      "leadLine": "Soft as a T-shirt you've worn for years, from the first day.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% modal (beech wood pulp)",
+          "gsm": "75–120",
+          "drape": "Fluid",
+          "breathability": "High",
+          "handFeel": [
+            "silky",
+            "soft",
+            "cool"
+          ],
+          "care": "Gentle cold wash, low heat"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": 115,
+            "max": 174
+          },
+          "smallestBuy": "Swatch / 1 m (Fabriclore)",
+          "bulkMOQ": "Bulk on request",
+          "leadTime": "Varies",
+          "whereMade": "Lenzing (Austria) or Birla Modal (Grasim, India); fabric woven in India",
+          "availableInIndia": "Made here"
+        },
+        "sustainability": {
+          "process": "Modified viscose process from beech pulp with chemical recovery",
+          "certificationsToAskFor": "FSC/PEFC wood, EU Ecolabel (TENCEL Modal), OEKO-TEX 100",
+          "endOfLife": "Biodegradable fibre"
+        },
+        "experiment": {
+          "commonIssues": "Pilling on low grades; 'modal' labels without a brand don't say where the wood came from",
+          "clips": [
+            "modal_hang.mp4",
+            "modal_swish.mp4",
+            "modal_scrunch.mp4",
+            "modal_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Loungewear, kurtas, dresses, innerwear",
+          "techniques": "Draping, printing",
+          "avoid": "Structure"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "Lenzing Modal is made from beech wood from sustainably managed forests",
+          "source": "Nonwovens Industry – Lenzing Modal from beech wood",
+          "sourceType": "News citing brand",
+          "url": "https://www.nonwovens-industry.com/contents/view_breaking-news/2011-09-26/lenzing-launches-eco-friendly-fiber/",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "TENCEL Modal is 'twice as soft as cotton' (brand claim)",
+          "source": "Verhees – TENCEL Modal properties (softness claim)",
+          "sourceType": "Reseller citing brand",
+          "url": "https://issuu.com/eeschenck/docs/verhees_tencel_modal",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Grasim makes Birla Modal in India",
+          "source": "Grasim Annual Report FY25 – Cellulosic Fibres (Birla Modal, Excel)",
+          "sourceType": "Company report",
+          "url": "https://www.grasim.com/fy25-annualreport/pdf/Cellulosic Fibres.pdf",
+          "status": "Verified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Fluid', hand-feel 'silky, soft, cool'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Fabriclore",
+          "where": "Online",
+          "product": "Lenzing Modal satin 60s",
+          "gsm": "115",
+          "width": "57 in",
+          "priceINRPerMetre": 174,
+          "smallestCut": "Swatch available",
+          "moq": "Bulk on request",
+          "url": "https://fabriclore.com/collections/wholesale-modal-fabric-supplier",
+          "note": "",
+          "checked": "2026-11-03"
+        },
+        {
+          "seller": "Fabriclore",
+          "where": "Online",
+          "product": "Liva Modal satin 60s",
+          "gsm": "120",
+          "width": "57 in",
+          "priceINRPerMetre": 157,
+          "smallestCut": "Swatch available",
+          "moq": "Bulk on request",
+          "url": "https://fabriclore.com/collections/wholesale-modal-fabric-supplier",
+          "note": "",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 3,
+        "affordability": 5,
+        "fluidDrape": 4,
+        "smallQtyAvailability": 4
+      },
+      "drapeSketch": {
+        "stiffness": 0.08,
+        "isIllustrative": true
+      }
+    },
+    {
+      "id": "lotus",
+      "name": "Lotus fibre",
+      "alsoCalled": "Lotus silk",
+      "family": "Natural stem fibre",
+      "leadLine": "Rare and slow: one scarf takes about two months of hands.",
+      "leadLineIsDraft": true,
+      "lenses": {
+        "basic": {
+          "composition": "100% lotus stem fibre (often blended)",
+          "gsm": "Not published",
+          "drape": "Soft",
+          "breathability": "High",
+          "handFeel": [
+            "soft",
+            "slightly linen-like"
+          ],
+          "care": "Hand wash only"
+        },
+        "practical": {
+          "priceINRPerMetre": {
+            "min": null,
+            "max": null
+          },
+          "smallestBuy": "Finished pieces only (scarves ₹18,000+)",
+          "bulkMOQ": "Special order",
+          "leadTime": "Weeks to months",
+          "whereMade": "Loktak Lake, Bishnupur, Manipur (Sanajing Sana Thambal); also Myanmar, Cambodia",
+          "availableInIndia": "Hard to reach"
+        },
+        "sustainability": {
+          "process": "Stems collected (May–Dec), snapped, fibres pulled and rolled by hand, spun and handwoven",
+          "certificationsToAskFor": "None standard; maker's own provenance",
+          "endOfLife": "Biodegradable"
+        },
+        "experiment": {
+          "commonIssues": "Not buyable by the metre; use as a case study, not a sourcing option",
+          "clips": [
+            "lotus_hang.mp4",
+            "lotus_swish.mp4",
+            "lotus_scrunch.mp4",
+            "lotus_light.mp4"
+          ]
+        },
+        "application": {
+          "garments": "Scarves, stoles, neckties",
+          "techniques": "Handloom only",
+          "avoid": "Anything needing yardage"
+        }
+      },
+      "evidence": [
+        {
+          "claim": "India's first lotus-fibre venture at scale (Sanajing Sana Thambal); a scarf takes ~2 months and costs ₹18,000+",
+          "source": "The Better India – Bijiyashanti's lotus fabric team (Nov 2025)",
+          "sourceType": "News",
+          "url": "https://thebetterindia.com/web-stories/innovation/lotus-fabric-manipur-women-weavers-sustainable-fashion-loktak-lake-bijiyashanti-10796730",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Stems are collected from Loktak Lake May–December and the fibre is hand-rolled",
+          "source": "ThePrint / PTI – Manipur lotus silk venture",
+          "sourceType": "News",
+          "url": "https://theprint.in/india/weaving-success-manipur-woman-seeks-to-employ-more-locals-in-her-lotus-silk-venture/1124204",
+          "status": "Reported",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Fibre must be processed within 24 hours of harvest or it breaks",
+          "source": "Online Clothing Study – Lotus silk: a sacred luxury",
+          "sourceType": "Education blog",
+          "url": "https://www.onlineclothingstudy.com/2021/02/lotus-silk-sacred-luxury.html",
+          "status": "Unverified",
+          "checked": "2026-11-03"
+        },
+        {
+          "claim": "Drape 'Soft', hand-feel 'soft, slightly linen-like'",
+          "source": "Your swatch test",
+          "sourceType": "Designer test",
+          "url": null,
+          "status": "To check",
+          "checked": null
+        }
+      ],
+      "sourcing": [
+        {
+          "seller": "Sanajing Sana Thambal (Bijiyashanti Tongbram)",
+          "where": "Thanga, Manipur",
+          "product": "Lotus fibre scarves, stoles, ties",
+          "gsm": "—",
+          "width": "—",
+          "priceINRPerMetre": null,
+          "smallestCut": "Finished pieces",
+          "moq": "—",
+          "url": "https://thebetterindia.com/web-stories/innovation/lotus-fabric-manipur-women-weavers-sustainable-fashion-loktak-lake-bijiyashanti-10796730",
+          "note": "Contact maker for images / a piece",
+          "checked": "2026-11-03"
+        }
+      ],
+      "sliderScoresDraft": {
+        "sustainability": 4,
+        "affordability": 1,
+        "fluidDrape": 2,
+        "smallQtyAvailability": 1
+      },
+      "drapeSketch": {
+        "stiffness": 0.3,
+        "isIllustrative": true
+      }
+    }
+  ]
+}

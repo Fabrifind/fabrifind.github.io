@@ -1,0 +1,408 @@
+/* Community: three columns on plain cream, as on Compare. */
+
+.page {
+  position: relative;
+  z-index: 1;
+  /* edge to edge like the top bar, within the same side gutters */
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(20px, 4vh, 36px) var(--gutter) 40px;
+}
+
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.page::before {
+  background: var(--cream);
+}
+
+/* ─────────── heading row ─────────── */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 22px;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(38px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+}
+
+.script {
+  font-family: var(--font-script);
+  font-size: calc(clamp(20px, 2vw, 26px) * var(--script-scale));
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--wine);
+}
+
+/* the pill switch: STORIES · CONNECT · MENTORS */
+.tabs {
+  position: relative;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(var(--ink-rgb), 0.5);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 8px 20px -16px rgba(var(--ink-rgb), 0.4);
+}
+.tabs::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.18);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.tab {
+  position: relative;
+  min-height: 36px;
+  padding: 6px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.tab:hover {
+  background: rgba(201, 214, 180, 0.4);
+}
+.tab[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.tab:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+
+/* ─────────── columns ─────────── */
+
+.grid {
+  display: grid;
+  grid-template-columns: clamp(210px, 15vw, 260px) minmax(0, 1fr) clamp(280px, 21vw, 340px);
+  gap: clamp(28px, 3vw, 48px);
+  align-items: start;
+}
+
+.centre {
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+/* circles: card-file tabs; the active one slides out to the right */
+.circles {
+  position: sticky;
+  top: calc(var(--blind-space) + var(--top-space) + 16px);
+}
+.circles ul {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.circle {
+  --edge: #e8d9d3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: calc(100% - 10px);
+  padding: 11px 14px 11px 18px;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  border-left: 4px solid var(--edge);
+  border-radius: 0 4px 4px 0;
+  background: #fffdf8;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(var(--ink-rgb), 0.04);
+  transition:
+    transform 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    background-color 0.2s;
+}
+.circle:hover {
+  transform: translateX(4px);
+}
+.circle[aria-pressed='true'] {
+  transform: translateX(10px);
+  box-shadow:
+    0 2px 4px rgba(var(--ink-rgb), 0.06),
+    0 12px 22px -12px rgba(var(--ink-rgb), 0.45);
+}
+.circle:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+.circleName {
+  font-size: 14.5px;
+}
+.circleNote {
+  font-size: 11.5px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+/* right column */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.box {
+  padding: 18px 16px 18px;
+  background: #fffdf8;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.05),
+    0 10px 24px -18px rgba(var(--ink-rgb), 0.35);
+}
+
+.boxTitle {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.mentorList,
+.talked {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mentorList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mentor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.mentor:hover .mentorName {
+  color: var(--wine);
+}
+.mentor:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+  border-radius: 999px 4px 4px 999px;
+}
+.mentorName {
+  display: block;
+  font-size: 14px;
+}
+.mentorNote {
+  display: block;
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.more {
+  margin-top: 14px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--wine);
+  cursor: pointer;
+}
+.more:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+
+.talked {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px 3px 4px;
+  border: 1px solid rgba(var(--ink-rgb), 0.28);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.talk:hover {
+  border-color: var(--rose-deep);
+}
+.talk:focus-visible {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 2px;
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #eadfcf center / cover no-repeat;
+}
+
+.rules {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(var(--ink-rgb), 0.78);
+}
+
+.fine {
+  margin: 36px 0 0;
+  font-size: 12px;
+  text-align: center;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+.toast {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: calc(var(--float-space) + 6px);
+  translate: -50% 0;
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  background: var(--cream);
+  border: 1px dashed rgba(var(--ink-rgb), 0.35);
+  border-radius: 2px;
+  box-shadow: 0 10px 24px -12px rgba(var(--ink-rgb), 0.45);
+  font-size: 13px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  animation: toast 0.25s var(--ease-out);
+}
+@keyframes toast {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ─────────── tablet: no right column ─────────── */
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 28px;
+  }
+  .right {
+    display: none;
+  }
+}
+
+/* ─────────── phone: circles become a row of small paper tabs ─────────── */
+@media (max-width: 760px) {
+  .head {
+    margin-bottom: 16px;
+  }
+  .tabs {
+    width: 100%;
+  }
+  .tab {
+    flex: 1;
+    padding: 6px 8px;
+    letter-spacing: 0.12em;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .circles {
+    position: static;
+    min-width: 0;
+  }
+  .kicker {
+    display: none;
+  }
+  .circles ul {
+    flex-direction: row;
+    gap: 8px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 14px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .circles ul::-webkit-scrollbar {
+    display: none;
+  }
+  .circles li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .circle {
+    width: auto;
+    padding: 7px 12px 7px 11px;
+    border-left-width: 3px;
+  }
+  .circle:hover {
+    transform: none;
+  }
+  /* the active tab lifts with a shadow instead of sliding out */
+  .circle[aria-pressed='true'] {
+    transform: translateY(-3px);
+  }
+  .circleName {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .circleNote {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle,
+  .tab {
+    transition: none;
+  }
+  .toast {
+    animation: none;
+  }
+}

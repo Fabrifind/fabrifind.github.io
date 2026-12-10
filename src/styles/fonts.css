@@ -1,0 +1,28 @@
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/Newsreader-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/Newsreader-Italic-Variable.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Trying Playfair (the newer family, which goes down to 300). To go back: 'Newsreader' */
+  --font-display: 'Playfair', Georgia, 'Times New Roman', serif;
+  --font-display-italic: var(--font-display);
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  /* notes, labels and short sentences: upright and easy to read */
+  --font-note: var(--font-ui);
+  --font-ui: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --display-weight: 300; /* Playfair's lightest weight */
+  --display-tracking: -0.01em;
+  --script-scale: 1.25;
+}

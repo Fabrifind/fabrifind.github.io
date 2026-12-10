@@ -1,0 +1,201 @@
+.thread {
+  display: flex;
+  flex-direction: column;
+}
+
+.back {
+  align-self: flex-start;
+  margin: 0 0 12px;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: var(--wine);
+  cursor: pointer;
+}
+.back:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+
+.replies {
+  margin-left: 8px;
+}
+
+/* ─────────── stitched reply lines ───────────
+   each list is indented; every item draws a dashed vertical down its left
+   (stopping at the elbow on the last one) and a curved dashed elbow into the card */
+.list {
+  --stitch: var(--rose-deep);
+  --indent: 24px;
+  --elbow-y: 30px;
+  margin: 0;
+  padding: 0 0 0 var(--indent);
+  list-style: none;
+}
+.list .list {
+  --indent: 22px;
+}
+
+.item {
+  position: relative;
+  padding-top: 14px;
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--indent) * -1 + 1px);
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed var(--stitch);
+}
+.item:last-child::before {
+  bottom: auto;
+  height: calc(14px + var(--elbow-y) - 12px);
+}
+
+.item::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--indent) * -1 + 1px);
+  top: calc(14px + var(--elbow-y) - 12px);
+  width: calc(var(--indent) - 2px);
+  height: 12px;
+  border-left: 1px dashed var(--stitch);
+  border-bottom: 1px dashed var(--stitch);
+  border-bottom-left-radius: 10px;
+}
+
+.reply {
+  padding: 14px 18px 12px 16px;
+  background: #fffdf8;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.05),
+    0 10px 24px -18px rgba(var(--ink-rgb), 0.35);
+}
+.helpful {
+  border-color: rgba(143, 162, 122, 0.7);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(var(--ink-rgb), 0.66);
+}
+
+.name {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+button.name {
+  cursor: pointer;
+}
+button.name:hover {
+  color: var(--wine);
+}
+button.name:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--rose-deep);
+  border-radius: 2px;
+}
+
+.where {
+  white-space: nowrap;
+}
+
+.helpfulTag {
+  font-size: 12px;
+  color: #4f6140;
+}
+
+.text {
+  margin: 10px 0 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(var(--ink-rgb), 0.88);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.inline {
+  margin-top: 8px;
+}
+
+.none {
+  margin: 16px 0 0 24px;
+  font-size: 14px;
+  color: rgba(var(--ink-rgb), 0.62);
+}
+
+.bottom {
+  margin: 16px 0 0 32px;
+}
+
+.box {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  resize: none;
+}
+.input::placeholder {
+  color: rgba(var(--ink-rgb), 0.5);
+}
+.box:focus-within {
+  border-color: rgba(185, 103, 124, 0.6);
+}
+.boxActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.missing {
+  padding: 40px 20px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.25);
+  text-align: center;
+  font-size: 15px;
+}
+
+@media (max-width: 560px) {
+  .list {
+    --indent: 16px;
+  }
+  .list .list {
+    --indent: 14px;
+  }
+  .replies {
+    margin-left: 4px;
+  }
+  .bottom {
+    margin-left: 0;
+  }
+}

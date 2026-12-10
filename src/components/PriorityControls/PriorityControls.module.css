@@ -1,0 +1,21 @@
+.controls {
+  display: grid;
+  gap: 16px;
+}
+
+.useDefaults {
+  justify-self: start;
+  margin: -4px 0 2px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--wine);
+  cursor: pointer;
+  background-image: repeating-linear-gradient(90deg, var(--rose-deep) 0 3px, transparent 3px 6px);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}

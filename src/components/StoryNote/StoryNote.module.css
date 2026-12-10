@@ -1,0 +1,103 @@
+.note {
+  position: relative;
+  width: min(680px, 100%);
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.07),
+    0 10px 24px -14px rgba(var(--ink-rgb), 0.28);
+}
+
+/* the folded-down corner */
+.note::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(225deg, var(--cream) 50%, #efe6da 50%);
+  box-shadow: -1px 1px 2px rgba(var(--ink-rgb), 0.12);
+  border-bottom-left-radius: 2px;
+  transition: width 0.4s var(--ease-out), height 0.4s var(--ease-out);
+}
+
+.open::before {
+  width: 16px;
+  height: 16px;
+}
+
+.fold {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 44px 18px 24px;
+  border: 0;
+  background:
+    /* the crease across the folded note */
+    linear-gradient(transparent calc(50% - 0.5px), rgba(var(--ink-rgb), 0.08) 50%, transparent calc(50% + 0.5px));
+  border-radius: 3px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.open .fold {
+  background: none;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.15);
+  border-radius: 3px 3px 0 0;
+}
+
+.script {
+  font-family: var(--font-script);
+  font-size: calc(22px * var(--script-scale));
+  line-height: 1;
+  color: var(--wine);
+}
+
+.cue {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.body {
+  padding: 18px 24px 22px;
+}
+
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.route li + li::before {
+  content: '→';
+  margin: 0 10px;
+  color: var(--wine);
+}
+
+.text {
+  margin: 14px 0 0;
+  font-family: var(--font-note);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(var(--ink-rgb), 0.82);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note::before {
+    transition: none;
+  }
+}

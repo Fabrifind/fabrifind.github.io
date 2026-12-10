@@ -1,0 +1,113 @@
+.layer {
+  /* clips the long cord so its off-screen length never widens the page */
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.root {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.swing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+/* Twisted cord: diagonal light/shadow segments plus a rounded body shade. */
+.cord {
+  position: absolute;
+  left: -1.75px;
+  top: 0;
+  width: 3.5px;
+  transform-origin: 50% 100%;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, rgba(var(--ink-rgb), 0.16), rgba(var(--paper-rgb), 0) 45%, rgba(var(--ink-rgb), 0.22)),
+    repeating-linear-gradient(
+      -58deg,
+      var(--cord) 0 2.2px,
+      #ddd3c2 2.2px 3.4px,
+      var(--cord) 3.4px 4.6px
+    );
+  box-shadow: 3px 3px 3px rgba(var(--ink-rgb), 0.16);
+  pointer-events: none;
+}
+
+.pull {
+  position: absolute;
+  left: -18px;
+  top: -2px;
+  width: 36px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  border-radius: 12px;
+  pointer-events: auto;
+}
+
+.pull:active {
+  cursor: grabbing;
+}
+
+/* the dashed focus box is for keyboard users only: never on load, click or hover */
+.pull:focus {
+  outline: none;
+}
+
+.pull:focus-visible {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 2px;
+}
+
+/* Extend the hit area up the cord so clicking the cord itself works. */
+.pull::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 100%;
+  height: 120px;
+}
+
+.acorn {
+  display: block;
+  transform-origin: 50% 0;
+  filter: drop-shadow(3px 4px 3px rgba(74, 42, 51, 0.2));
+}
+
+.wiggly:hover .acorn,
+.wiggly:focus-visible .acorn {
+  animation: wiggle 0.9s ease-in-out;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(7deg);
+  }
+  55% {
+    transform: rotate(-5deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}

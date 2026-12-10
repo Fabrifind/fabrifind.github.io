@@ -1,0 +1,85 @@
+/* The landing uses the site's default background (cream and a faint dot grid), as on the Swatch Library. */
+
+.centre {
+  position: relative;
+  /* above the library teaser, so the "what matters" card opens over it */
+  z-index: 2;
+  /* exactly the space left under the strip and nav: no scrolling on desktop */
+  min-height: calc(100vh - var(--blind-space) - var(--top-space));
+  min-height: calc(100dvh - var(--blind-space) - var(--top-space));
+  display: grid;
+  place-items: center;
+  /*
+   * a little room on top so the question sits just below centre; at the bottom,
+   * room for the floating bar, the scroll cue (~55px tall) and a gap above it
+   */
+  padding: clamp(0px, 6vh, 56px) var(--gutter) calc(var(--float-h) + var(--float-bottom) + 92px);
+}
+
+.stack {
+  width: min(1060px, 100%);
+  /* a grid item: let it shrink below the textarea's built-in width on narrow screens */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* two separate helpers: one at each end of the search line */
+.links {
+  /* same width as the search line (SearchLine's .form) */
+  width: min(1060px, 100%);
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+
+.mattersWrap {
+  position: relative;
+}
+
+.guided {
+  padding: 6px 2px;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  color: var(--wine);
+  cursor: pointer;
+  background-image: repeating-linear-gradient(90deg, var(--rose-deep) 0 3px, transparent 3px 6px);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s var(--ease-out);
+}
+
+.guided:hover,
+.guided:focus-visible {
+  background-size: 100% 1px;
+}
+
+.guided span {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.guided:hover span {
+  transform: translateX(3px);
+}
+
+/* the sparkle doesn't travel */
+.mattersWrap .guided:hover span {
+  transform: none;
+}
+
+@media (max-width: 520px) {
+  .links {
+    flex-direction: column;
+    align-items: center;
+  }
+}

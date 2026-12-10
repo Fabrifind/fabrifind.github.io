@@ -1,0 +1,113 @@
+.slider {
+  display: grid;
+  gap: 4px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.label {
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.value {
+  font-family: var(--font-note);
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--wine);
+  white-space: nowrap;
+}
+
+.trackWrap {
+  position: relative;
+  height: 30px;
+  /* keep the pearl inside at either end */
+  margin: 0 8px;
+}
+
+/* the stitched line */
+.track,
+.fill {
+  position: absolute;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+}
+
+.track {
+  left: 0;
+  right: 0;
+  background: repeating-linear-gradient(90deg, rgba(var(--ink-rgb), 0.32) 0 4px, transparent 4px 7px);
+}
+
+/* fills in rose as you move, like thread pulled through */
+.fill {
+  background: repeating-linear-gradient(90deg, var(--rose-deep) 0 4px, rgba(185, 103, 124, 0.35) 4px 7px);
+}
+
+.middle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 9px;
+  margin: -4.5px 0 0 -0.5px;
+  background: rgba(var(--ink-rgb), 0.35);
+}
+
+/* the pearl head sits on the line; the needle goes down through the paper */
+.handle {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  margin: -8px 0 0 -8px;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 1.5px rgba(74, 42, 51, 0.22));
+  transition: transform 0.2s var(--ease-out);
+}
+
+.handle svg {
+  display: block;
+}
+
+.input {
+  position: absolute;
+  inset: 0 -8px;
+  width: calc(100% + 16px);
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.input:active ~ .handle,
+.trackWrap:hover .handle {
+  transform: scale(1.12);
+}
+
+.trackWrap:has(.input:focus-visible) {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .handle {
+    transition: none;
+  }
+}

@@ -1,0 +1,148 @@
+/* Shared community controls. Buttons get a ring by box-shadow, since the site
+   turns off outlines on buttons (global.css) and keyboard focus must still show. */
+
+.ink,
+.line,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.ink {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.ink:hover {
+  background: #5d3742;
+}
+.ink:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.line {
+  border: 1px solid rgba(var(--ink-rgb), 0.6);
+  background: var(--paper);
+  color: var(--ink);
+}
+.line:hover {
+  border-color: var(--rose-deep);
+  color: var(--wine);
+}
+.line[aria-pressed='true'],
+.done {
+  border-style: dashed;
+  border-color: var(--sage-deep);
+  background: rgba(201, 214, 180, 0.35);
+  color: #4f6140;
+}
+
+.chip {
+  min-height: 30px;
+  padding: 4px 13px;
+  border: 1px solid rgba(var(--ink-rgb), 0.5);
+  background: var(--paper);
+  color: var(--ink);
+}
+.chip:hover {
+  border-color: var(--sage-deep);
+}
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] {
+  border-color: var(--sage-deep);
+  background: var(--sage);
+}
+
+.text {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: rgba(var(--ink-rgb), 0.72);
+  cursor: pointer;
+}
+.text:hover {
+  color: var(--wine);
+}
+
+.ink:focus-visible,
+.line:focus-visible,
+.chip:focus-visible,
+.text:focus-visible,
+.ring:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--rose-deep);
+}
+
+.label {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.62);
+}
+
+.field {
+  width: 100%;
+  padding: 6px 0 7px;
+  border: 0;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.45);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--ink);
+  resize: vertical;
+}
+.field:focus {
+  border-bottom: 1px solid var(--rose-deep);
+}
+.field::placeholder {
+  color: rgba(var(--ink-rgb), 0.45);
+}
+
+select.field {
+  appearance: none;
+  padding-right: 22px;
+  background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 8px center / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 3px center / 5px 5px no-repeat;
+  cursor: pointer;
+}
+
+.error {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--wine);
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+/* a cream paper card with a thin outline and a soft shadow */
+.card {
+  background: #fffdf8;
+  border: 1px solid rgba(var(--ink-rgb), 0.14);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.05),
+    0 10px 24px -18px rgba(var(--ink-rgb), 0.35);
+}

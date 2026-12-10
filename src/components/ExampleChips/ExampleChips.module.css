@@ -1,0 +1,28 @@
+.chips {
+  /* spread across the full column, wider than the search line, in fewer rows */
+  width: min(900px, 100%);
+  list-style: none;
+  margin: clamp(26px, 4.5vh, 40px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 10px;
+}
+
+.chip {
+  padding: 8px 16px;
+  border: 1px solid var(--sage-deep);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.chip:hover {
+  background: var(--sage);
+}

@@ -1,0 +1,51 @@
+.polaroid {
+  position: relative;
+  flex: none;
+  width: 148px;
+  margin: 0;
+  padding: 10px 10px 30px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 10px 22px -12px rgba(var(--ink-rgb), 0.3);
+}
+
+.polaroid img,
+.missing {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--cream);
+}
+
+.missing {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+/* a strip of washi tape across the top */
+.tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 64px;
+  height: 18px;
+  margin-left: -32px;
+  background: rgba(201, 214, 180, 0.62);
+  box-shadow: 0 1px 1px rgba(var(--ink-rgb), 0.06);
+  /* torn ends */
+  -webkit-mask:
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left / 3px 6px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right / 3px 6px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 5px) 100% no-repeat;
+  mask:
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) left / 3px 6px repeat-y,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) right / 3px 6px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 5px) 100% no-repeat;
+}

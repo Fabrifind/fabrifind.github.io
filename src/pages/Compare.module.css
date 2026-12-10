@@ -1,0 +1,652 @@
+/* Compare: one clipboard sheet on plain cream. */
+
+.page {
+  --paper-rose: #f7e6e6;
+  --brass-light: #e4d6b4;
+  --brass-mid: #c9b88e;
+  --brass-dark: #a8956c;
+  --rule: rgba(var(--ink-rgb), 0.3);
+  --marker: rgba(233, 169, 183, 0.62);
+  --label-w: 132px;
+
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(28px, 6vh, 60px) var(--gutter) 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* this page only: plain cream over the whole page (covers the dot grid) */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.page::before {
+  background: var(--cream);
+}
+
+
+.intro {
+  margin: 10px 0 0;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  letter-spacing: 0.01em;
+  color: rgba(var(--ink-rgb), 0.72);
+  text-align: center;
+}
+
+/* ─────────── the clipboard ─────────── */
+
+.board {
+  position: relative;
+  width: min(1100px, 100%);
+  margin-top: clamp(44px, 7vh, 64px);
+}
+
+.clip {
+  position: absolute;
+  z-index: 3;
+  top: -62px;
+  left: 50%;
+  width: 200px;
+  height: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 3px rgba(var(--ink-rgb), 0.22)) drop-shadow(0 8px 10px rgba(var(--ink-rgb), 0.1));
+  pointer-events: none;
+}
+
+/* the shadow sits on a wrapper so it follows the torn edge */
+.shadow {
+  filter: drop-shadow(0 2px 2px rgba(var(--ink-rgb), 0.08)) drop-shadow(0 18px 26px rgba(var(--ink-rgb), 0.16));
+}
+
+.paper {
+  position: relative;
+  padding: 78px clamp(18px, 4vw, 52px) 48px;
+  background-color: var(--paper-rose);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 32% 18%, rgba(255, 253, 249, 0.55), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 80% 100%, rgba(185, 103, 124, 0.06), transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.29  0 0 0 0 0.16  0 0 0 0 0.2  0.16 0 0 0 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  color: var(--ink);
+}
+
+.comparing {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: calc(20px * var(--script-scale));
+  line-height: 1.2;
+  color: var(--wine);
+}
+
+/* ─────────── table ─────────── */
+
+.scroller {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.scroller:focus-visible {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 6px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.corner,
+.rowHead {
+  width: var(--label-w);
+  min-width: var(--label-w);
+}
+
+.rowHead {
+  padding: 18px 16px 18px 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: var(--sage-deep);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.colHead,
+.cell {
+  padding: 18px clamp(10px, 1.6vw, 22px);
+  vertical-align: top;
+  transition:
+    padding 0.32s var(--ease-out),
+    width 0.34s var(--ease-out) 0.06s;
+}
+
+.colHead {
+  padding-top: 8px;
+  padding-bottom: 22px;
+  font-weight: inherit;
+}
+
+.out {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.inner {
+  overflow: hidden;
+  min-width: 0;
+}
+
+tbody tr {
+  border-top: 1px dotted var(--rule);
+}
+
+/* header: photo, name, lead line */
+.photo {
+  position: relative;
+  isolation: isolate;
+  max-width: 340px;
+  padding-top: 6px;
+}
+
+.cloth {
+  aspect-ratio: 5 / 4;
+  filter: drop-shadow(0 6px 10px rgba(var(--ink-rgb), 0.14));
+}
+
+.pin {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  margin-left: -8px;
+  filter: drop-shadow(1.5px 2.5px 1.5px rgba(74, 42, 51, 0.22));
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  left: 0;
+  padding: 5px 18px 5px 10px;
+  background: #f3d3da;
+  /* a notched tail on the right */
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 1px 1px rgba(var(--ink-rgb), 0.12));
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: var(--wine);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.remove {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(var(--paper-rgb), 0.9);
+  box-shadow: 0 1px 3px rgba(var(--ink-rgb), 0.2);
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s var(--ease-out);
+}
+
+.remove:hover {
+  background: var(--paper);
+  transform: scale(1.06);
+}
+
+.remove:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 3.5px var(--rose-deep);
+}
+
+.name {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.15;
+  letter-spacing: var(--display-tracking);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.lead {
+  max-width: 38ch;
+  margin: 8px 0 0;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--wine);
+}
+
+/* values */
+.value {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.missing {
+  color: rgba(var(--ink-rgb), 0.45);
+  font-style: italic;
+}
+
+/* the soft highlighter band */
+.mark {
+  padding: 0 3px;
+  margin: 0 -3px;
+  background: linear-gradient(
+    to bottom,
+    transparent 48%,
+    var(--marker) 48%,
+    var(--marker) 92%,
+    transparent 92%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* drape scale */
+.scale {
+  display: block;
+  margin-top: 12px;
+  max-width: 220px;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 10px;
+  margin: 0 5px;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.4);
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--rose-deep);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+/* evidence stamps */
+.stamps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 0 0 0 -16px;
+  padding: 0;
+  /* the first stamp on each line pushes its separator dot past the clipped edge */
+  overflow: hidden;
+}
+
+.stamps li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stamps li::before {
+  content: '·';
+  position: absolute;
+  left: -11px;
+  color: rgba(var(--ink-rgb), 0.45);
+}
+
+/* Fabrifind's pick strip, a row of its own above the buttons */
+.pickRow {
+  border-top: 0 !important;
+}
+
+.pickCell {
+  padding: 10px 0 4px;
+}
+
+.pickHold {
+  width: 100%;
+}
+
+/* actions */
+.actionsRow .cell {
+  padding-top: 22px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 16px;
+  border: 1px solid rgba(var(--ink-rgb), 0.5);
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.pill:hover {
+  background: rgba(var(--paper-rgb), 0.6);
+}
+
+.pill[aria-pressed='true'] {
+  border-color: var(--sage-deep);
+  color: var(--sage-deep);
+}
+
+.filled {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.filled:hover {
+  background: rgba(var(--ink-rgb), 0.86);
+}
+
+.pill:focus-visible,
+.where:focus-visible,
+.name:focus-visible,
+.addLink:focus-visible,
+.together:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--paper-rose),
+    0 0 0 3.5px var(--rose-deep);
+  border-radius: 999px;
+}
+
+.name:focus-visible,
+.addLink:focus-visible {
+  border-radius: 3px;
+}
+
+.where {
+  margin-top: 2px;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: var(--wine);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 1px;
+}
+
+/* the dashed "add another" column */
+.addCol {
+  border-left: 1.5px dashed rgba(var(--ink-rgb), 0.22);
+  border-right: 1.5px dashed rgba(var(--ink-rgb), 0.22);
+  padding: 0 clamp(10px, 1.6vw, 22px);
+  vertical-align: middle;
+}
+
+.addHead {
+  border-top: 1.5px dashed rgba(var(--ink-rgb), 0.22);
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.addLast {
+  border-bottom: 1.5px dashed rgba(var(--ink-rgb), 0.22);
+}
+
+.addLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 44px 8px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--wine);
+  text-decoration: none;
+  text-align: center;
+}
+
+.addPlus {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.addLink:hover .addPlus {
+  background: rgba(var(--paper-rgb), 0.6);
+}
+
+/* under the table */
+.footnote {
+  margin: 22px 0 0;
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.6);
+  text-align: center;
+}
+
+.together {
+  display: table;
+  margin: 18px auto 0;
+  font-family: var(--font-script);
+  font-size: calc(19px * var(--script-scale));
+  line-height: 1.2;
+  color: var(--wine);
+  text-decoration: none;
+}
+
+.together:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* empty sheet */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0 36px;
+  text-align: center;
+}
+
+.emptyLine {
+  margin: 0 0 10px;
+  font-size: 15px;
+  color: rgba(var(--ink-rgb), 0.75);
+}
+
+/* the paper note after "+ save to my projects" (same look as the mode toast) */
+.noteSlot {
+  position: fixed;
+  z-index: 31;
+  top: calc(var(--bar-top) + var(--top-space) + 12px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.note {
+  margin: 0;
+  padding: 9px 18px;
+  background: var(--paper);
+  border: 1px dashed rgba(var(--ink-rgb), 0.32);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.06),
+    0 12px 26px -14px rgba(var(--ink-rgb), 0.35);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+/* ─────────── tablet ─────────── */
+@media (max-width: 960px) {
+  .page {
+    --label-w: 112px;
+  }
+  .lead,
+  .value {
+    font-size: 14px;
+  }
+}
+
+/* ─────────── phone: the table scrolls inside the paper, labels stay put ─────────── */
+@media (max-width: 720px) {
+  .page {
+    --label-w: 96px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .board {
+    margin-top: 40px;
+  }
+
+  .clip {
+    top: -44px;
+    width: 140px;
+  }
+
+  .paper {
+    padding: 58px 14px 36px;
+  }
+
+  .table[data-cols='1'] {
+    min-width: calc(var(--label-w) + 230px);
+  }
+  .table[data-cols='2'] {
+    min-width: calc(var(--label-w) + 2 * 220px);
+  }
+  .table[data-cols='3'] {
+    min-width: calc(var(--label-w) + 3 * 210px);
+  }
+
+  .corner,
+  .rowHead {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: var(--paper-rose);
+    white-space: normal;
+    padding-right: 10px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  /* the pick strip stays in view while the columns scroll under it */
+  .pickHold {
+    position: sticky;
+    left: 0;
+    width: calc(100vw - 52px);
+  }
+
+  /* a soft fade so it's clear the columns slide under the labels */
+  .rowHead::after,
+  .corner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -12px;
+    width: 12px;
+    background: linear-gradient(to right, var(--paper-rose), transparent);
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colHead,
+  .cell,
+  .remove,
+  .pill {
+    transition: none;
+  }
+}

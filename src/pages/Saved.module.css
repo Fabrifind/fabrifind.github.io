@@ -1,0 +1,74 @@
+.note {
+  margin: 16px auto 0;
+  max-width: 44ch;
+  font-family: var(--font-note);
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(var(--ink-rgb), 0.75);
+}
+
+.note a {
+  color: var(--wine);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+
+.board {
+  margin-top: 28px;
+  text-align: left;
+}
+
+.bag {
+  list-style: none;
+  margin: 24px auto 0;
+  padding: 0;
+  max-width: 460px;
+  text-align: left;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.2);
+}
+
+.bagItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 2px;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.2);
+}
+
+.bagName {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 19px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.bagName:hover {
+  color: var(--wine);
+}
+
+.bagSeller {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: rgba(var(--ink-rgb), 0.65);
+}
+
+.remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--wine);
+  cursor: pointer;
+}
+
+.remove:focus-visible {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 2px;
+}

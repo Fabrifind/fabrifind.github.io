@@ -1,0 +1,43 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: rgba(var(--ink-rgb), 0.18);
+  backdrop-filter: saturate(0.85);
+}
+
+.card {
+  width: min(440px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 7px;
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.55);
+  box-shadow: 0 24px 50px -24px rgba(var(--ink-rgb), 0.45);
+  color: var(--ink);
+}
+
+.inner {
+  padding: 26px 20px 20px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.22);
+}
+
+@media (max-width: 720px) {
+  .scrim {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .card {
+    width: 100%;
+    max-height: 88vh;
+    border-width: 1px 0 0;
+    border-radius: 10px 10px 0 0;
+    padding-bottom: calc(7px + env(safe-area-inset-bottom));
+  }
+  .inner {
+    border-radius: 6px 6px 0 0;
+  }
+}

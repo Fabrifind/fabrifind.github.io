@@ -1,0 +1,102 @@
+.rail {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.row {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.project {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: calc(20px * var(--script-scale));
+  line-height: 1.1;
+  color: var(--wine);
+}
+
+.tiles {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 4px 2px 10px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 92px;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.tiles li {
+  scroll-snap-align: start;
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 6px;
+  padding: 10px 6px 9px;
+  background: var(--paper);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 6px 12px -10px rgba(var(--ink-rgb), 0.35);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.2s var(--ease-out);
+}
+
+.tile:hover {
+  transform: translateY(-1px);
+}
+
+.active {
+  border-color: var(--rose-deep);
+  box-shadow:
+    0 0 0 1px var(--rose-deep),
+    0 6px 12px -10px rgba(var(--ink-rgb), 0.35);
+}
+
+.icon {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.name {
+  font-size: 11.5px;
+  line-height: 1.25;
+  text-align: center;
+  color: rgba(var(--ink-rgb), 0.85);
+}
+
+.empty {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+}

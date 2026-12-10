@@ -1,0 +1,105 @@
+/* same centred paper card as the guided questions (GuidedModal) */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(251, 247, 240, 0.78);
+}
+
+.card {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 36px clamp(22px, 5vw, 40px) 22px;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 30px 60px -28px rgba(var(--ink-rgb), 0.4);
+  text-align: left;
+}
+
+/* stitched inner edge, like the label */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  pointer-events: none;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  color: rgba(var(--ink-rgb), 0.7);
+  cursor: pointer;
+}
+
+.count {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.title {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.15;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  min-height: 40px;
+}
+
+.reset {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--wine);
+  cursor: pointer;
+  border-bottom: 1px dashed currentColor;
+}
+
+.done {
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rose-deep);
+  color: var(--paper);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.done:hover {
+  background: var(--ink);
+}
+
+.note {
+  margin: 10px 0 0;
+  font-size: 11px;
+  text-align: right;
+  color: rgba(var(--ink-rgb), 0.55);
+}

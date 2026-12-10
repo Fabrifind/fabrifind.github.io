@@ -1,0 +1,57 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px clamp(16px, 2.4vw, 30px);
+}
+
+.tab {
+  position: relative;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.6);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+
+.tab:hover,
+.tab[aria-selected='true'] {
+  color: var(--ink);
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--rose-deep) 0 4px, transparent 4px 7px);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+/* phones: one swipeable row instead of a tall stack (scrolls inside itself, never the page) */
+@media (max-width: 720px) {
+  .tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+}

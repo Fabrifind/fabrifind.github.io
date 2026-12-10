@@ -1,0 +1,383 @@
+/* All sellers: calm cream cards on plain cream. */
+
+.page {
+  --card: #fffdf8;
+  --line: rgba(var(--ink-rgb), 0.16);
+
+  position: relative;
+  z-index: 1;
+  width: min(1232px, 100%);
+  margin: 0 auto;
+  padding: 18px var(--gutter) 140px;
+}
+
+/* plain cream over the whole page (covers the dot grid), as on Compare */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.page::before {
+  background: var(--cream);
+}
+
+/* ---- breadcrumb (as on the material page) ---- */
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+.crumbs a:hover {
+  color: var(--wine);
+}
+.back {
+  color: var(--wine) !important;
+}
+.crumbs ol {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+}
+.crumbs ol li + li::before {
+  content: '/';
+  margin: 0 8px;
+  color: rgba(var(--ink-rgb), 0.3);
+}
+.crumbs [aria-current] {
+  color: var(--ink);
+}
+
+/* ---- header ---- */
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: clamp(28px, 5vh, 48px);
+}
+
+.photo {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.1),
+    0 8px 16px rgba(var(--ink-rgb), 0.12);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.sub {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: rgba(var(--ink-rgb), 0.66);
+}
+
+/* ---- why prices differ ---- */
+
+.why {
+  display: flex;
+  gap: 4px 12px;
+  align-items: baseline;
+  width: min(900px, 100%);
+  margin: 26px auto 0;
+  padding: 14px 18px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  background: rgba(255, 253, 248, 0.55);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.why p {
+  margin: 0;
+  color: rgba(var(--ink-rgb), 0.85);
+}
+.whyLabel {
+  flex: none;
+  color: var(--wine);
+  font-weight: 500;
+}
+
+/* ---- sort chips ---- */
+
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-top: 28px;
+}
+.sortLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.5);
+}
+.chip {
+  padding: 4px 0 5px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(var(--ink-rgb), 0.62);
+  /* a stitched underline when active */
+  background-image: linear-gradient(90deg, var(--rose-deep) 55%, transparent 0);
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 7px 0;
+  transition: color 0.2s ease;
+}
+.chip:hover {
+  color: var(--ink);
+}
+.chip[aria-pressed='true'] {
+  color: var(--ink);
+  background-size: 7px 1.5px;
+}
+.chip:focus-visible {
+  outline: 1.5px dashed var(--rose-deep) !important;
+  outline-offset: 3px;
+}
+
+/* ---- grid of cards ---- */
+
+.grid {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+/* one or two sellers: centred, at a card's usual width */
+.grid[data-n='1'] {
+  grid-template-columns: minmax(0, 380px);
+  justify-content: center;
+}
+.grid[data-n='2'] {
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+}
+@media (max-width: 1000px) {
+  .grid,
+  .grid[data-n='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .grid,
+  .grid[data-n] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .head {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .photo {
+    width: 64px;
+    height: 64px;
+  }
+  .why {
+    flex-direction: column;
+  }
+}
+
+.card {
+  padding: 26px 24px 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.05),
+    0 14px 30px rgba(var(--ink-rgb), 0.09);
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+.nameRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.price {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.price small {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+.onRequest {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.where {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.rows {
+  margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.28);
+  display: grid;
+  gap: 8px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.row dt {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+.row dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.note,
+.pieces {
+  margin: 20px 0 0;
+  padding: 9px 10px;
+  background: rgba(233, 169, 183, 0.2);
+  color: var(--wine);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.pieces {
+  background: rgba(201, 214, 180, 0.32);
+  color: #5f7150;
+}
+.pieces + .note {
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.btn:hover {
+  background: rgba(var(--ink-rgb), 0.06);
+}
+.primary .btn {
+  background: var(--ink);
+  color: var(--paper);
+}
+.primary .btn:hover {
+  background: #5b3641;
+}
+.btn.added,
+.primary .btn.added {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--ink);
+  cursor: default;
+}
+.btn:focus-visible {
+  outline: 1.5px dashed var(--rose-deep) !important;
+  outline-offset: 3px;
+}
+
+.open {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.6);
+  text-decoration: none;
+}
+.open:hover {
+  color: var(--wine);
+}
+
+.bagLink {
+  display: table;
+  margin: 36px auto 0;
+  font-size: 14.5px;
+  color: var(--wine);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 2px;
+}

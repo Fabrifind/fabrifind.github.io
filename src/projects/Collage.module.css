@@ -1,0 +1,644 @@
+/* Sizes are in --u: 1% of the canvas width on desktop and tablet, so the whole
+   collage scales together. They match the footprints in layout.ts. */
+
+.frame {
+  container-type: inline-size;
+  --u: 1cqw;
+}
+
+.canvas {
+  position: relative;
+  width: 100%;
+  touch-action: pan-y;
+}
+
+/* ── a piece ── */
+
+.piece {
+  position: absolute;
+  box-sizing: border-box;
+  transition: opacity 0.25s ease;
+}
+
+.canvas[data-tidying] .piece {
+  transition:
+    left 0.6s var(--ease-out),
+    top 0.6s var(--ease-out),
+    opacity 0.25s ease;
+}
+
+.piece[data-dim],
+.section[data-dim],
+.words[data-dim],
+.group[data-dim] {
+  opacity: 0.22;
+}
+
+.hit {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 2px;
+  transition:
+    transform 0.18s var(--ease-out),
+    filter 0.18s var(--ease-out);
+}
+
+.list .hit {
+  cursor: pointer;
+  touch-action: auto;
+}
+
+.hit[role='group'] {
+  cursor: grab;
+}
+
+.hit:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--paper-warm),
+    0 0 0 4.5px var(--rose-deep);
+}
+
+.piece[data-lifted] .hit {
+  cursor: grabbing;
+  transform: scale(1.035) rotate(-0.8deg);
+  filter: drop-shadow(0 18px 18px rgba(74, 42, 51, 0.22));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hit,
+  .piece,
+  .canvas[data-tidying] .piece {
+    transition: none;
+  }
+  .piece[data-lifted] .hit {
+    transform: none;
+  }
+}
+
+.remove {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(var(--ink-rgb), 0.3);
+  border-radius: 50%;
+  background: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.piece:hover .remove,
+.piece:focus-within .remove,
+.listItem:hover .remove,
+.listItem:focus-within .remove,
+.remove:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .remove {
+    opacity: 0.75;
+  }
+}
+
+.remove:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+
+.piece[data-lifted] .remove {
+  opacity: 0;
+}
+
+/* ── shared bits ── */
+
+.label {
+  margin: 0 0 calc(var(--u) * 0.8);
+  font-family: var(--font-ui);
+  font-size: max(9px, calc(var(--u) * 0.9));
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--wine);
+  overflow-wrap: anywhere;
+}
+
+.card {
+  box-sizing: border-box;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 10px 22px -14px rgba(var(--ink-rgb), 0.35);
+}
+
+.caption {
+  margin: calc(var(--u) * 0.7) 0 0;
+  font-family: var(--font-display);
+  font-size: max(13px, calc(var(--u) * 1.45));
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.placeholder {
+  opacity: 0.55;
+  font-style: italic;
+}
+
+/* ── material ── */
+
+.swatch {
+  width: 100%;
+  aspect-ratio: 1.18;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.1),
+    0 10px 18px -12px rgba(var(--ink-rgb), 0.4);
+}
+
+.swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: calc(var(--u) * 0.6) 0 0;
+  font-family: var(--font-ui);
+  font-size: max(9px, calc(var(--u) * 0.85));
+  color: var(--ink);
+}
+
+.drape {
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.stamps {
+  display: flex;
+  gap: 4px;
+  margin-top: calc(var(--u) * 0.5);
+}
+
+/* ── look ── */
+
+.polaroid {
+  box-sizing: border-box;
+  padding: calc(var(--u) * 0.55) calc(var(--u) * 0.55) calc(var(--u) * 0.9);
+  background: #fffefb;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.1),
+    0 14px 24px -14px rgba(var(--ink-rgb), 0.45);
+}
+
+.photo {
+  aspect-ratio: 524 / 680;
+  overflow: hidden;
+  background: #efe7e2;
+}
+
+.figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.polaroid .caption {
+  padding: 0 calc(var(--u) * 0.3);
+}
+
+/* ── sketch ── */
+
+.sketch {
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 1.4) calc(var(--u) * 1.2);
+}
+
+.sketchImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 13;
+  object-fit: contain;
+  background: var(--paper);
+}
+
+/* ── samples ── */
+
+.samples {
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 1.5) calc(var(--u) * 1.1);
+  border: 1px solid rgba(var(--ink-rgb), 0.1);
+}
+
+.samplesTitle {
+  margin: 0 0 calc(var(--u) * 0.6);
+  padding-bottom: calc(var(--u) * 0.6);
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.18);
+  font-family: var(--font-display);
+  font-size: max(14px, calc(var(--u) * 1.5));
+  color: var(--ink);
+}
+
+.sampleList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sampleRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: calc(var(--u) * 0.9);
+  padding: calc(var(--u) * 0.6) 0;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.14);
+}
+
+.postmark {
+  display: grid;
+  place-items: center;
+  width: max(26px, calc(var(--u) * 2.8));
+  aspect-ratio: 1;
+  border: 1.4px dashed var(--rose-deep);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: max(7px, calc(var(--u) * 0.62));
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--wine);
+  rotate: -8deg;
+}
+
+.postmark span {
+  width: 70%;
+}
+
+.sampleText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-family: var(--font-ui);
+}
+
+.sampleName {
+  font-size: max(10px, calc(var(--u) * 0.88));
+  color: var(--ink);
+}
+
+.sampleState {
+  font-size: max(9px, calc(var(--u) * 0.8));
+  color: rgba(var(--ink-rgb), 0.62);
+}
+
+.marks {
+  display: flex;
+  gap: 3px;
+}
+
+.marks span {
+  width: max(8px, calc(var(--u) * 1));
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(var(--ink-rgb), 0.12);
+}
+
+.marks span[data-done] {
+  background: var(--rose-deep);
+}
+
+.legend {
+  margin: calc(var(--u) * 0.7) 0 0;
+  font-family: var(--font-ui);
+  font-size: max(8px, calc(var(--u) * 0.72));
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+/* ── notes ── */
+
+.lined {
+  --line: calc(var(--u) * 2.25);
+  position: relative;
+  box-sizing: border-box;
+  /* text sits just above each ruled line */
+  padding: calc(var(--u) * 1.35) calc(var(--u) * 1.4) calc(var(--u) * 0.9) calc(var(--u) * 2.8);
+  background-color: #fffefb;
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--u) * 1.9), var(--note-margin) calc(var(--u) * 1.9), var(--note-margin) calc(var(--u) * 1.9 + 1px), transparent calc(var(--u) * 1.9 + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--line) - 1px), var(--note-line) calc(var(--line) - 1px) var(--line));
+  background-position: 0 calc(var(--u) * 1);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 12px 22px -14px rgba(var(--ink-rgb), 0.35);
+}
+
+.noteText,
+.noteInput {
+  margin: 0;
+  font-family: var(--font-note);
+  font-size: max(13px, calc(var(--u) * 1.45));
+  line-height: var(--line, 1.5);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.noteInput {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  resize: none;
+  cursor: text;
+}
+
+.noteInput:focus {
+  box-shadow: 0 0 0 2px var(--rose-deep);
+}
+
+.sticky {
+  --line: 1.3;
+  box-sizing: border-box;
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 1.4) calc(var(--u) * 1.5);
+  background: var(--note-pink);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 12px 20px -14px rgba(var(--ink-rgb), 0.35);
+}
+
+.stickyLabel {
+  margin: 0 0 calc(var(--u) * 0.5);
+  font-family: var(--font-mono);
+  font-size: max(8px, calc(var(--u) * 0.72));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.notePiece .hit[role='button'] {
+  cursor: grab;
+}
+
+/* ── decorations ── */
+
+.seal {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 6px rgba(74, 42, 51, 0.25));
+}
+
+.pearl {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(74, 42, 51, 0.25));
+}
+
+.pearlPiece .hit {
+  border-radius: 50%;
+}
+
+.section {
+  position: absolute;
+  left: 5.5%;
+  top: calc(var(--u) * 1.6);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 2.05);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wine);
+  transition: opacity 0.25s ease;
+}
+
+.words {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 2.4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: max(9px, calc(var(--u) * 0.95));
+  letter-spacing: 0.32em;
+  text-transform: lowercase;
+  color: var(--wine);
+  transition: opacity 0.25s ease;
+}
+
+.words li {
+  writing-mode: vertical-rl;
+}
+
+.wordsL {
+  left: 3.6%;
+  top: calc(var(--u) * 15);
+}
+
+.wordsL li {
+  rotate: 180deg;
+}
+
+.wordsR {
+  right: 3.4%;
+  top: calc(var(--u) * 22);
+}
+
+.wordsEdit {
+  position: absolute;
+  right: 3%;
+  top: calc(var(--u) * 1.8);
+  z-index: 1001;
+}
+
+.textBtn {
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.4);
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.65);
+  cursor: pointer;
+}
+
+.textBtn:hover {
+  color: var(--wine);
+  border-bottom-color: var(--rose-deep);
+}
+
+.textBtn:focus-visible,
+.smallSolid:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+
+.popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 250px;
+  padding: 14px;
+  background: var(--paper);
+  border: 1px solid rgba(var(--ink-rgb), 0.2);
+  box-shadow: 0 16px 34px -18px rgba(var(--ink-rgb), 0.5);
+}
+
+.popLabel {
+  display: block;
+  margin: 0 0 4px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.62);
+}
+
+.popInput {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.5);
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.popInput:focus {
+  border-bottom: 1px solid var(--rose-deep);
+}
+
+.popHint {
+  margin: -4px 0 12px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.popButtons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+
+.smallSolid {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.foot {
+  position: absolute;
+  left: 7.5%;
+  right: 5.5%;
+  bottom: calc(var(--u) * 2.5);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.captionLine,
+.captionInput {
+  max-width: 44ch;
+  font-family: var(--font-ui);
+  font-size: max(12px, calc(var(--u) * 1.1));
+  line-height: 1.4;
+  color: var(--wine);
+}
+
+.captionInput {
+  width: 44ch;
+  max-width: 100%;
+}
+
+.bigWord {
+  font-family: var(--font-display);
+  font-size: calc(var(--u) * 2.5);
+  letter-spacing: 0.06em;
+  color: var(--wine);
+  line-height: 1;
+}
+
+.emptyPage {
+  position: absolute;
+  inset: 40% 10% auto;
+  margin: 0;
+  font-family: var(--font-note);
+  font-size: 16px;
+  text-align: center;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+/* ── phones: a list by kind ── */
+
+.list {
+  display: grid;
+  gap: 26px;
+  padding: 6px 0 10px;
+}
+
+.list .emptyPage {
+  position: static;
+}
+
+.group {
+  display: grid;
+  gap: 18px;
+  transition: opacity 0.25s ease;
+}
+
+.groupTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wine);
+}
+
+.listItem {
+  position: relative;
+  width: min(100%, 340px);
+}
+
+.listItem .remove {
+  top: -8px;
+  right: -4px;
+}
+
+/* on a phone a swatch is a strip, and photos stay polaroid-sized */
+.list .swatch {
+  aspect-ratio: 2.4;
+}
+
+.list .polaroid,
+.list .sketch {
+  max-width: 230px;
+}

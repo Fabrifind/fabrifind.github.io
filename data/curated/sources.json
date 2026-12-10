@@ -1,0 +1,4 @@
+{
+  "_readme": "Extra research for Ask Fabrifind's curated index, on top of the evidence URLs already in data/materials.json. Add {url, title?, publisher?, date?, note?} entries, then run `npm run curate`. Prefer peer-reviewed papers, institutes, standards bodies and industry reports; HTML pages only (PDFs are skipped).",
+  "sources": []
+}

@@ -1,0 +1,137 @@
+/*
+ * A soft studio arch: rounded top, flat bottom, filled with the photo's own
+ * backdrop so she stands in it rather than on the page.
+ */
+.arch {
+  position: relative;
+  width: 100%;
+  /* tall enough to read her, short enough that the buttons under it stay in view */
+  max-width: calc(min(100dvh - var(--top-space) - 210px, 880px) * 680 / 1490);
+  min-width: min(260px, 100%);
+  aspect-ratio: 680 / 1490;
+  margin: 0 auto;
+  border-radius: 999px 999px 6px 6px;
+  overflow: hidden;
+  background: linear-gradient(#d8cac3, #e1d3cc);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 18px 40px -24px rgba(var(--ink-rgb), 0.35);
+  transition: box-shadow 0.3s;
+}
+
+/* stitched inner border */
+.arch::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(var(--paper-rgb), 0.85);
+  border-radius: 999px 999px 3px 3px;
+  pointer-events: none;
+}
+
+.over {
+  box-shadow:
+    0 0 0 2px var(--rose),
+    0 0 34px 6px rgba(233, 169, 183, 0.75),
+    0 18px 40px -24px rgba(var(--ink-rgb), 0.35);
+}
+
+.pearl {
+  position: absolute;
+  z-index: 2;
+  top: 1px;
+  left: 50%;
+  margin-left: -6.5px;
+  filter: drop-shadow(0 1px 1px rgba(74, 42, 51, 0.25));
+}
+
+.figure,
+.back {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.backNote {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  background: var(--paper);
+  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  border-radius: 3px;
+  box-shadow: 0 6px 16px -10px rgba(var(--ink-rgb), 0.4);
+  font-size: 13px;
+  white-space: nowrap;
+  color: rgba(var(--ink-rgb), 0.75);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.28);
+  border-radius: 50%;
+  background: rgba(var(--paper-rgb), 0.82);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.arrow:hover {
+  background: var(--paper);
+}
+
+.prev {
+  left: 14px;
+}
+
+.next {
+  right: 14px;
+}
+
+.soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.soonScript {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: calc(24px * var(--script-scale));
+  color: var(--wine);
+}
+
+.soonText {
+  margin: 6px 0 0;
+  padding: 12px 18px;
+  background: var(--paper);
+  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  border-radius: 3px;
+  font-size: 14px;
+  color: rgba(var(--ink-rgb), 0.75);
+}
+
+/* the lower garment's "let it move" sway pivots from its top */
+:global(.tryon-sway) {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}

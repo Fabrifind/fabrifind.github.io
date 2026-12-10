@@ -1,0 +1,27 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(251, 247, 240, 0.86);
+}
+
+.overlay::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--blind-space) + var(--top-space) + 20px) 20px 20px;
+  border: 1.5px dashed var(--rose-deep);
+  border-radius: 6px;
+}
+
+.text {
+  margin: 0;
+  padding: 0 24px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(26px, 4vw, 44px);
+  color: var(--ink);
+}

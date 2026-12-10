@@ -1,0 +1,137 @@
+.sources {
+  padding: 18px 0;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.22);
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.22);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.2;
+}
+
+.inner {
+  padding-top: 20px;
+}
+
+.legend {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  background: rgba(var(--paper-rgb), 0.7);
+  border: 1px dashed rgba(var(--ink-rgb), 0.18);
+  border-radius: 3px;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: rgba(var(--ink-rgb), 0.7);
+}
+
+.legend strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.slips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.slip {
+  --edge: rgba(var(--ink-rgb), 0.5);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 14px 18px 14px 16px;
+  background: var(--paper);
+  border-left: 3px solid var(--edge);
+  border-radius: 2px 3px 3px 2px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.06),
+    0 6px 16px -10px rgba(var(--ink-rgb), 0.2);
+}
+
+.slip[data-status='Verified'] {
+  --edge: var(--rose-deep);
+}
+.slip[data-status='Research-based'] {
+  --edge: var(--ink);
+}
+.slip[data-status='Reported'] {
+  --edge: rgba(var(--ink-rgb), 0.7);
+}
+.slip[data-status='Unverified'] {
+  --edge: rgba(var(--ink-rgb), 0.3);
+}
+.slip[data-status='To check'] {
+  --edge: var(--sage-deep);
+}
+
+.body {
+  min-width: 0;
+}
+
+.claim {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.meta {
+  margin: 5px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgba(var(--ink-rgb), 0.6);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--wine);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 1px;
+}
+
+.yours {
+  color: var(--sage-deep);
+  letter-spacing: 0.02em;
+  border-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .slip {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .link {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

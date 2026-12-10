@@ -1,0 +1,323 @@
+.card {
+  position: relative;
+  height: 100%;
+  perspective: 1400px;
+  outline: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible .face {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 4px;
+}
+
+/* the pearl pin at top centre, holding the card to the board */
+.pin {
+  position: absolute;
+  z-index: 3;
+  top: -7px;
+  left: 50%;
+  margin-left: -7.5px;
+  filter: drop-shadow(1.5px 2.5px 1.5px rgba(74, 42, 51, 0.22));
+  pointer-events: none;
+}
+
+/* context tag pinned over the top-left corner */
+.label {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: -8px;
+  max-width: calc(100% - 40px);
+  padding: 4px 10px 4px 9px;
+  background: var(--cream);
+  border: 1px dashed rgba(var(--ink-rgb), 0.3);
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(var(--ink-rgb), 0.12);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--wine);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.label::before {
+  /* the tiny pin through the tag */
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: radial-gradient(circle at 35% 35%, var(--paper), #d9c7c1);
+  box-shadow: 0 0 0 0.5px rgba(var(--ink-rgb), 0.25);
+}
+
+/* Both faces share one grid cell, so the card is as tall as its taller face. */
+.flipper {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-in-out);
+}
+
+.flipped .flipper {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.07),
+    0 8px 22px -10px rgba(var(--ink-rgb), 0.22);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  position: relative;
+}
+
+/* thin stitched border, set in from the edge like a sewn hem */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.front {
+  padding: 14px 14px 16px;
+}
+
+.cloth {
+  aspect-ratio: 5 / 4;
+  width: 100%;
+  flex: none;
+}
+
+.body {
+  position: relative;
+  z-index: 1;
+  padding: 14px 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 23px;
+  line-height: 1.1;
+  letter-spacing: var(--display-tracking);
+}
+
+.lead {
+  margin: 0;
+  font-family: var(--font-note);
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(var(--ink-rgb), 0.75);
+}
+
+.price {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.tags {
+  margin: 0 0 4px;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--sage-deep);
+}
+
+.tags {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* the wishlist ribbon, tucked into the cloth's top-right corner */
+.ribbon {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px dashed rgba(var(--ink-rgb), 0.25);
+  border-radius: 50%;
+  background: rgba(var(--paper-rgb), 0.82);
+  color: rgba(var(--ink-rgb), 0.6);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+
+.ribbon:hover {
+  color: var(--wine);
+  background: var(--paper);
+}
+
+.ribbon[aria-pressed='true'] {
+  color: var(--wine);
+}
+
+.ribbon:focus-visible {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 2px;
+}
+
+/* drape · gsm (and the full bulk text) on the back */
+.specs {
+  margin: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--sage-deep);
+}
+
+.specs span {
+  white-space: nowrap;
+}
+
+.specs .full {
+  display: block;
+  margin-top: 2px;
+  white-space: normal;
+}
+
+.back {
+  transform: rotateY(180deg);
+  /* clear of the corner tag */
+  padding: 44px 20px 18px;
+  gap: 10px;
+}
+
+.backName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.ratings {
+  margin: 0;
+}
+
+.where {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(var(--ink-rgb), 0.8);
+}
+
+.india {
+  display: block;
+  margin-top: 2px;
+  color: var(--wine);
+}
+
+.feel {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+
+.feel li {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(201, 214, 180, 0.45);
+  border: 1px solid rgba(143, 162, 122, 0.45);
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.15);
+}
+
+.action {
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--wine);
+  text-decoration: none;
+  cursor: pointer;
+  background-image: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 6px);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  transition: background-size 0.35s var(--ease-out);
+}
+
+.action:hover,
+.action:focus-visible {
+  background-size: 100% 1px;
+}
+
+.action[aria-pressed='true'] {
+  color: var(--sage-deep);
+}
+
+.action:disabled {
+  color: rgba(var(--ink-rgb), 0.35);
+  cursor: not-allowed;
+}
+
+.open {
+  margin-left: auto;
+  color: var(--ink);
+}
+
+/* Reduced motion: a crossfade instead of the 3D turn. */
+@media (prefers-reduced-motion: reduce) {
+  .flipper,
+  .flipped .flipper {
+    transform: none;
+    transition: none;
+  }
+  .face {
+    transition: opacity 0.25s linear;
+  }
+  .back {
+    transform: none;
+    opacity: 0;
+  }
+  .flipped .front {
+    opacity: 0;
+  }
+  .flipped .back {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,330 @@
+/* Fabrifind's pick: a slim cream strip under the table rows, opening in place to say why. */
+
+.strip {
+  --note-cream: #fffdf8;
+
+  position: relative;
+  z-index: 4; /* above the sticky label column on phones */
+  padding: 14px 20px;
+  background: var(--note-cream);
+  border-radius: 2px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.07),
+    0 10px 24px -16px rgba(var(--ink-rgb), 0.3);
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+
+/* the stitched inner line */
+.strip::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.label {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+.summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.who {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.who .label {
+  margin-right: 5px;
+}
+
+.thumb {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(var(--ink-rgb), 0.2);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 22px;
+  line-height: 1.1;
+  letter-spacing: var(--display-tracking);
+  white-space: nowrap;
+}
+
+.headline {
+  min-width: 0;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--wine);
+}
+
+.toggle {
+  flex: none;
+  margin-left: auto;
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--wine);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.why {
+  position: relative;
+}
+
+.whyInner {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px dotted rgba(var(--ink-rgb), 0.25);
+}
+
+.reasons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.reasons li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* a small stitched tick */
+.reasons li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.42em;
+  width: 8px;
+  height: 4.5px;
+  border-left: 1.5px solid var(--sage-deep);
+  border-bottom: 1.5px solid var(--sage-deep);
+  transform: rotate(-45deg);
+}
+
+.line {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.key {
+  font-weight: 500;
+  color: var(--wine);
+}
+
+.based {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgba(var(--ink-rgb), 0.6);
+  overflow-wrap: anywhere;
+}
+
+.forRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.forItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.forChip {
+  padding: 2px 9px;
+  border: 1px solid rgba(var(--ink-rgb), 0.3);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.forChip[aria-pressed='true'] {
+  background: var(--sage);
+  border-color: var(--sage-deep);
+}
+
+.forChip:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+}
+
+.changeWrap {
+  position: relative;
+  margin-top: 8px;
+  padding-bottom: 2px;
+}
+
+.change {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--wine);
+  cursor: pointer;
+}
+
+.toggle:focus-visible,
+.change:focus-visible,
+.close:focus-visible,
+.reset:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--note-cream),
+    0 0 0 3.5px var(--rose-deep);
+  border-radius: 3px;
+}
+
+.popover {
+  position: absolute;
+  z-index: 6;
+  /* opens upward, over the table: below it the sheet's sideways-scroll area would cut it off */
+  bottom: calc(100% + 10px);
+  left: 0;
+  width: min(340px, calc(100vw - 48px));
+  padding: 22px 22px 14px;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 16px 36px -14px rgba(var(--ink-rgb), 0.32);
+}
+
+.popover::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.2);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.close {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: rgba(var(--ink-rgb), 0.6);
+  cursor: pointer;
+}
+
+.popTitle {
+  margin: 0 0 14px;
+  font-family: var(--font-note);
+  font-weight: 400;
+  font-size: 18.5px;
+  line-height: 1.1;
+  color: var(--wine);
+}
+
+.foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(var(--ink-rgb), 0.15);
+}
+
+.reset {
+  padding: 2px 0;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  font-size: 12.5px;
+  color: var(--wine);
+  cursor: pointer;
+}
+
+.footNote {
+  font-size: 11.5px;
+  color: rgba(var(--ink-rgb), 0.5);
+}
+
+/* phone: label, thumbnail and name on one row; the reason under it; "show why" under that */
+@media (max-width: 720px) {
+  .strip {
+    padding: 14px 16px;
+  }
+  .bar,
+  .summary {
+    flex-wrap: wrap;
+  }
+  .summary {
+    flex-basis: 100%;
+  }
+  /* on a very narrow screen the name drops under the label instead of running off the strip */
+  .who {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+    row-gap: 8px;
+  }
+  .name {
+    white-space: normal;
+  }
+  .headline {
+    flex-basis: 100%;
+  }
+  .toggle {
+    margin-left: 0;
+  }
+}

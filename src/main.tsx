@@ -1,0 +1,24 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from './App'
+import './styles/tokens.css'
+import './styles/fonts.css'
+import './styles/global.css'
+
+// One-time move of anything saved under the old brand name (Evoura) to the Fabrifind keys.
+try {
+  for (const k of Object.keys(localStorage)) {
+    if (!k.startsWith('evoura')) continue
+    const next = 'fabrifind' + k.slice('evoura'.length)
+    if (localStorage.getItem(next) == null) localStorage.setItem(next, localStorage.getItem(k)!)
+    localStorage.removeItem(k)
+  }
+} catch {
+  /* storage unavailable */
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

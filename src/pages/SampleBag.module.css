@@ -1,0 +1,432 @@
+/* Sample bag: burgundy envelopes and a request slip on plain cream. */
+
+.page {
+  --card: #fffdf8;
+  --line: rgba(var(--ink-rgb), 0.16);
+
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vh, 48px) var(--gutter) 140px;
+}
+
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.page::before {
+  background: var(--cream);
+}
+
+.head {
+  text-align: center;
+}
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.08;
+}
+.sub {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: rgba(var(--ink-rgb), 0.66);
+}
+
+/* ---- layout ---- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 434px);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  margin-top: clamp(24px, 4vh, 40px);
+}
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px 28px;
+  min-width: 0;
+}
+
+/* ---- the envelope (all inner sizes in cqw: 100cqw = envelope width, drawn at 400 × 270) ---- */
+
+.envWrap {
+  container-type: inline-size;
+  width: min(400px, 100%);
+  margin: 0;
+}
+.many .envWrap {
+  width: min(262px, 100%);
+}
+
+.envSpace {
+  height: 44cqw;
+}
+
+.env {
+  position: relative;
+  height: 67.5cqw;
+  filter: drop-shadow(0 12px 22px rgba(var(--ink-rgb), 0.22));
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#4E1424, #5E1A2C);
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 61.1%;
+  transform-origin: 50% 0;
+}
+.flap svg,
+.pockets {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pockets {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fold {
+  fill: none;
+  stroke: rgba(40, 6, 16, 0.45);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+/* a faint lit edge alongside each fold, so the creases read on the dark paper */
+.foldLight {
+  fill: none;
+  stroke: rgba(255, 210, 222, 0.12);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.card {
+  position: absolute;
+  left: 7.5%;
+  width: 85%;
+  height: 60cqw;
+  padding: 6cqw 6cqw 0;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(var(--ink-rgb), 0.12);
+}
+.cardPhoto {
+  width: 100%;
+  height: 35cqw;
+}
+.cardName {
+  margin: 4cqw 0 0;
+  font-family: var(--font-display);
+  font-size: 5cqw;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardLine {
+  margin: 1.2cqw 0 0;
+  font-size: 3cqw;
+  color: rgba(var(--ink-rgb), 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 61%;
+  width: 18cqw;
+  height: 18cqw;
+  filter: drop-shadow(0 2px 2px rgba(40, 6, 16, 0.4)) drop-shadow(0 5px 8px rgba(40, 6, 16, 0.3));
+}
+.seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.caption {
+  margin-top: 6cqw;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: max(22px, 8cqw);
+  line-height: 1.2;
+  color: var(--wine);
+}
+
+/* ---- empty ---- */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(20px, 3vh, 32px);
+}
+.script {
+  margin: 22px 0 0;
+  font-family: var(--font-script);
+  font-size: calc(26px * var(--script-scale));
+  color: var(--wine);
+}
+.link {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--wine);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 2px;
+}
+
+/* ---- request slip ---- */
+
+.slipShadow {
+  filter: drop-shadow(0 1px 2px rgba(var(--ink-rgb), 0.06)) drop-shadow(0 16px 26px rgba(var(--ink-rgb), 0.12));
+  min-width: 0;
+}
+
+.slip {
+  --scallop: 7px;
+  padding: 34px 22px 20px;
+  background: var(--card);
+  /* a perforated top edge: half-circles bitten out along the top */
+  -webkit-mask:
+    radial-gradient(circle var(--scallop) at 50% 0, transparent 96%, #000 100%) top left / 18px 18px repeat-x,
+    linear-gradient(#000 0 0) 0 18px / 100% calc(100% - 18px) no-repeat;
+  mask:
+    radial-gradient(circle var(--scallop) at 50% 0, transparent 96%, #000 100%) top left / 18px 18px repeat-x,
+    linear-gradient(#000 0 0) 0 18px / 100% calc(100% - 18px) no-repeat;
+}
+
+.slipTitle {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.line {
+  padding: 8px 0 9px;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.25);
+  font-size: 14.5px;
+}
+.lineTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.linePrice {
+  flex: none;
+  white-space: nowrap;
+}
+.lineControls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.stepper span {
+  min-width: 48px;
+  text-align: center;
+}
+.stepper button {
+  width: 26px;
+  height: 26px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--ink-rgb), 0.35);
+  background: transparent;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.stepper button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.stepper button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pack {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+.remove {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  color: rgba(var(--ink-rgb), 0.55);
+  border-bottom: 1px dashed currentColor;
+}
+.remove:hover {
+  color: var(--wine);
+}
+.stepper button:focus-visible,
+.remove:focus-visible,
+.send:focus-visible {
+  outline: 1.5px dashed var(--rose-deep) !important;
+  outline-offset: 3px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.totalNum {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 24px;
+  text-align: right;
+}
+.totalNum small {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.small {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(var(--ink-rgb), 0.62);
+}
+
+.field {
+  display: block;
+  margin-top: 14px;
+}
+.field span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 4px 0 5px;
+  border: 0;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.4);
+  background: transparent;
+  font: inherit;
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: inherit;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: var(--rose-deep);
+  border-bottom-style: solid;
+}
+.field input::placeholder {
+  color: rgba(var(--ink-rgb), 0.38);
+}
+.field input:disabled,
+.field textarea:disabled {
+  color: rgba(var(--ink-rgb), 0.7);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+  align-items: end;
+}
+@media (max-width: 420px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+.send {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.send:hover:not(:disabled) {
+  background: #5b3641;
+}
+.send.sent {
+  background: #c3cf9f;
+  color: var(--ink);
+  cursor: default;
+}
+
+.track {
+  display: table;
+  margin: 10px auto 0;
+  font-size: 13px;
+  color: var(--wine);
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+
+.demo {
+  margin: 10px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.55);
+}

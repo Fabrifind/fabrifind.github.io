@@ -1,0 +1,19 @@
+.clip {
+  overflow: hidden;
+}
+
+.more {
+  padding: 4px 0 2px;
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  background: none;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  color: var(--wine);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.more:hover {
+  color: var(--ink);
+}

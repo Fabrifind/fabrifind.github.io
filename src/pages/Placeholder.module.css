@@ -1,0 +1,88 @@
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(28px, 6vh, 64px) var(--gutter) 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.narrow {
+  width: min(620px, 100%);
+}
+
+.note {
+  margin: 14px 0 0;
+  font-family: var(--font-note);
+  font-size: 16px;
+  color: var(--wine);
+}
+
+.board {
+  width: 100%;
+  margin-top: clamp(32px, 5vh, 48px);
+  text-align: left;
+}
+
+.back {
+  margin-top: 36px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 2px;
+}
+
+.hero {
+  position: relative;
+  width: min(420px, 100%);
+  margin: 0;
+  padding: 14px;
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.07),
+    0 12px 28px -14px rgba(var(--ink-rgb), 0.28);
+}
+
+.heroPin {
+  position: absolute;
+  z-index: 2;
+  top: -8px;
+  left: 50%;
+  margin-left: -8px;
+  filter: drop-shadow(1.5px 2.5px 1.5px rgba(74, 42, 51, 0.22));
+}
+
+.heroCloth {
+  aspect-ratio: 5 / 4;
+}
+
+.family {
+  margin: 28px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.title {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: var(--display-tracking);
+}
+
+.lead {
+  margin: 12px 0 0;
+  max-width: 36ch;
+  font-family: var(--font-note);
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: rgba(var(--ink-rgb), 0.78);
+}

@@ -1,0 +1,209 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 18px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+}
+
+.muted {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(var(--ink-rgb), 0.55);
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cards li {
+  min-width: 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  padding: 18px 18px 16px;
+  background: var(--paper);
+  border-radius: 3px;
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.07),
+    0 8px 20px -12px rgba(var(--ink-rgb), 0.24);
+  transition: box-shadow 0.25s var(--ease-out);
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.18);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+
+.seller {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 19px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.where {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+.product {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.details {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(var(--ink-rgb), 0.65);
+}
+
+.price {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.note {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--wine);
+}
+
+/* the main buying action first (Add sample or Ask for a quote, by mode), the other quieter */
+.actions {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.action {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.primary .action {
+  background: var(--rose-deep);
+  color: var(--paper);
+}
+
+.primary .action:hover {
+  background: var(--ink);
+}
+
+.primary .action[aria-pressed='true'] {
+  background: rgba(201, 214, 180, 0.6);
+  color: var(--ink);
+}
+
+.secondary .action {
+  padding: 4px 0;
+  color: var(--wine);
+  background-image: repeating-linear-gradient(90deg, var(--rose-deep) 0 3px, transparent 3px 6px);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+
+.action:focus-visible,
+.open:focus-visible {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 2px;
+}
+
+.hint {
+  opacity: 0.75;
+}
+
+.secondary .hint {
+  display: none;
+}
+
+/* a small line back to the source listing, for transparency */
+.open {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.open:hover {
+  color: var(--wine);
+}
+
+.all {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px dashed currentColor;
+}
+
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

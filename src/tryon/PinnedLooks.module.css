@@ -1,0 +1,87 @@
+.strip {
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.6);
+}
+
+.list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 4px 2px 10px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 122px;
+  gap: 14px;
+  overflow-x: auto;
+}
+
+.polaroid {
+  padding: 8px 8px 8px;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px rgba(var(--ink-rgb), 0.08),
+    0 10px 20px -14px rgba(var(--ink-rgb), 0.4);
+}
+
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #dccec7;
+  cursor: pointer;
+}
+
+.figure {
+  display: block;
+  width: 100%;
+  aspect-ratio: 560 / 1290;
+}
+
+.caption {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: rgba(var(--ink-rgb), 0.7);
+  cursor: pointer;
+}
+
+.pick input {
+  margin: 0;
+  accent-color: var(--rose-deep);
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(var(--ink-rgb), 0.55);
+  cursor: pointer;
+}

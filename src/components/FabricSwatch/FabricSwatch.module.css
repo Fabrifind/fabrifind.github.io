@@ -1,0 +1,36 @@
+.swatch {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.swatch img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+/*
+ * Pinking-shear edges: a row of teeth on each side, plus the solid middle.
+ * --tooth is the width of one tooth; --depth how far it bites in.
+ */
+.pinked {
+  --tooth: 9px;
+  --depth: 4.5px;
+  -webkit-mask:
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) top / var(--tooth) var(--depth) repeat-x,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / var(--tooth) var(--depth) repeat-x,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) left / var(--depth) var(--tooth) repeat-y,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) right / var(--depth) var(--tooth) repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--depth) + 1px) calc(100% - 2 * var(--depth) + 1px)
+      no-repeat;
+  mask:
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) top / var(--tooth) var(--depth) repeat-x,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / var(--tooth) var(--depth) repeat-x,
+    conic-gradient(from 225deg at 100% 50%, #000 90deg, #0000 0) left / var(--depth) var(--tooth) repeat-y,
+    conic-gradient(from 45deg at 0 50%, #000 90deg, #0000 0) right / var(--depth) var(--tooth) repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 2 * var(--depth) + 1px) calc(100% - 2 * var(--depth) + 1px)
+      no-repeat;
+}

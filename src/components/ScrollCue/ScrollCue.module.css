@@ -1,0 +1,54 @@
+.cue {
+  position: absolute;
+  /* centred without transform: the reveal animation owns transform */
+  left: 0;
+  right: 0;
+  width: fit-content;
+  margin: 0 auto;
+  /* just above the floating bar */
+  bottom: calc(var(--float-bottom) + var(--float-h) + 14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.word {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: lowercase;
+  padding-left: 0.3em;
+  color: rgba(var(--ink-rgb), 0.5);
+}
+
+.thread {
+  width: 1px;
+  height: 34px;
+  transform-origin: 50% 0;
+  background: linear-gradient(rgba(var(--ink-rgb), 0.38), rgba(var(--ink-rgb), 0));
+  animation: sway 3.6s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(0) scaleY(1);
+  }
+  50% {
+    transform: rotate(2deg) scaleY(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thread {
+    animation: none;
+  }
+}
+
+/* short screens: the cue would sit on the chips */
+@media (max-height: 620px) {
+  .cue {
+    display: none;
+  }
+}

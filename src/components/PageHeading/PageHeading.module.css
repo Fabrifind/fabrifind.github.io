@@ -1,0 +1,24 @@
+.heading {
+  text-align: center;
+}
+
+.left {
+  text-align: left;
+}
+
+.script {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: calc(22px * var(--script-scale));
+  line-height: 1.2;
+  color: var(--wine);
+}
+
+.title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.08;
+  letter-spacing: var(--display-tracking);
+}

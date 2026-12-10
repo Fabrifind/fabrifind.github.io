@@ -1,0 +1,72 @@
+:root {
+  --cream: #FBF7F0;
+  --paper: #FFFDF9;
+  --sage: #C9D6B4;
+  --sage-deep: #8FA27A;
+  --rose: #E9A9B7;
+  --rose-deep: #B9677C;
+  --wine: #7A2438; /* burgundy of the sample-bag envelope; used for accent text */
+  --ink: #4A2A33;
+  --cord: #F7F3EC;
+
+  /* My Projects: diary covers, tabs and page paper */
+  --cover-sage: #BFCB9E;
+  --cover-rose: #EBB8C3;
+  --cover-cream: #EFE6D6;
+  --cover-plum: #6B3447;
+  --tab-rose: #A84E66;
+  --tab-rose-soft: #E8DADB;
+  --paper-warm: #F4F1EB;
+  --paper-dot: rgba(74, 42, 51, 0.09);
+  --note-pink: #F6DEE5;
+  --note-line: rgba(140, 150, 205, 0.32);
+  --note-margin: rgba(233, 169, 183, 0.75);
+  --ring-light: #E4E2E1;
+  --ring-mid: #A9A5A6;
+  --ring-dark: #6E6668;
+
+  --ink-rgb: 74, 42, 51;
+  --paper-rgb: 255, 253, 249;
+
+  --gathered: 36px;
+  /* room kept at the top for the blind: only the landing has one */
+  --blind-space: var(--gathered);
+  --nav-h: 64px;
+  /* where the fixed top bar sits: under the blind, or at the very top once it gathers away */
+  --bar-top: var(--blind-space);
+  /* phones give the mode words a row of their own under the top bar */
+  --mode-row: 0px;
+  /* everything the fixed top bar takes up */
+  --top-space: calc(var(--nav-h) + var(--mode-row));
+  /* the floating paper capsule at the bottom */
+  --float-h: 46px;
+  --float-gap: 20px;
+  --float-bottom: calc(var(--float-gap) + env(safe-area-inset-bottom));
+  /* room kept under every page so the last content scrolls clear of it */
+  --float-space: calc(var(--float-h) + var(--float-bottom) + 28px);
+  --cord-inset: 7vw;
+  --gutter: clamp(16px, 4vw, 56px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gathered: 32px;
+    --nav-h: 56px;
+    --cord-inset: 6vw;
+    --mode-row: 30px;
+    /* a full-width bar along the bottom edge */
+    --float-h: 56px;
+    --float-gap: 0px;
+  }
+}
+
+:root[data-blind='off'] {
+  --blind-space: 0px;
+}
+
+:root[data-curtain='away'] {
+  --bar-top: 0px;
+}

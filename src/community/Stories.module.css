@@ -1,0 +1,93 @@
+.stories {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.prompt {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.35);
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  text-align: left;
+  color: rgba(var(--ink-rgb), 0.6);
+  cursor: text;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prompt:hover {
+  color: var(--ink);
+}
+.prompt:focus-visible {
+  border-bottom: 1px solid var(--rose-deep);
+  color: var(--ink);
+}
+
+.sorts {
+  display: flex;
+  gap: 18px;
+  margin-top: 2px;
+}
+
+.sort {
+  position: relative;
+  padding: 4px 0 6px;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--ink-rgb), 0.55);
+  cursor: pointer;
+}
+.sort:hover {
+  color: var(--ink);
+}
+.sort[aria-pressed='true'] {
+  color: var(--ink);
+}
+/* stitched underline on the active sort */
+.sort[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--rose-deep) 0 3px, transparent 3px 5px);
+}
+.sort:focus-visible {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+  border-radius: 2px;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  margin: 8px 0;
+  padding: 28px 20px;
+  border: 1px dashed rgba(var(--ink-rgb), 0.25);
+  font-size: 14.5px;
+  text-align: center;
+  color: rgba(var(--ink-rgb), 0.66);
+}
