@@ -32,3 +32,11 @@
 .more:hover span {
   transform: translateX(3px);
 }
+
+/* while the landing's polaroids are on their way, each card's photo waits (--landed-N is set by SwatchFlight) */
+.flight li:nth-child(1) article img { opacity: var(--landed-0, 1); }
+.flight li:nth-child(2) article img { opacity: var(--landed-1, 1); }
+.flight li:nth-child(3) article img { opacity: var(--landed-2, 1); }
+.flight li:nth-child(4) article img { opacity: var(--landed-3, 1); }
+.flight li:nth-child(5) article img { opacity: var(--landed-4, 1); }
+.flight li:nth-child(6) article img { opacity: var(--landed-5, 1); }

@@ -86,7 +86,8 @@ export function IntroProvider({ children }: { children: ReactNode }) {
   // The opening only plays on the landing; arriving straight on any other page
   // (a shared results link, say) starts with the blind already gathered.
   const { pathname } = useLocation()
-  const [startsOpen] = useState(() => reducedMotion || readPlayed() || pathname !== '/')
+  // config.introBlind off (the welcome swatch tag replaced it): always start open, never play
+  const [startsOpen] = useState(() => !config.introBlind || reducedMotion || readPlayed() || pathname !== '/')
 
   const mv: IntroValues = {
     b: useMotionValue(startsOpen ? dims.Gs : dims.L),
@@ -351,6 +352,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
 
   // First load
   useEffect(() => {
+    if (!config.introBlind) return
     if (startsOpen) startIdle()
     else play(config.introHold)
     return () => {

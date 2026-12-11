@@ -1,85 +1,201 @@
-/* The landing uses the site's default background (cream and a faint dot grid), as on the Swatch Library. */
+/* The landing (image 1): plain white, everything centred. */
 
-.centre {
+.landing {
   position: relative;
-  /* above the library teaser, so the "what matters" card opens over it */
-  z-index: 2;
-  /* exactly the space left under the strip and nav: no scrolling on desktop */
-  min-height: calc(100vh - var(--blind-space) - var(--top-space));
-  min-height: calc(100dvh - var(--blind-space) - var(--top-space));
-  display: grid;
-  place-items: center;
-  /*
-   * a little room on top so the question sits just below centre; at the bottom,
-   * room for the floating bar, the scroll cue (~55px tall) and a gap above it
-   */
-  padding: clamp(0px, 6vh, 56px) var(--gutter) calc(var(--float-h) + var(--float-bottom) + 92px);
 }
 
+.hero {
+  position: relative;
+  z-index: 2;
+  /* exactly the first screen under the header; the polaroids peek in at its bottom edge */
+  min-height: calc(100vh - var(--top-space));
+  min-height: calc(100dvh - var(--top-space));
+  display: flex;
+  justify-content: center;
+  /* the content sits centred in the space between the header and the polaroids */
+  align-items: center;
+  padding: clamp(24px, 4vh, 48px) var(--gutter) 150px;
+}
+
+/*
+ * Spacing in three groups: the intro (headline, subline), the search (field, Try chips,
+ * guided link) and the proof points. Tight inside a group, roomier between groups.
+ */
 .stack {
-  width: min(1060px, 100%);
-  /* a grid item: let it shrink below the textarea's built-in width on narrow screens */
+  --gap-group: clamp(36px, 5.5vh, 56px);
+  width: min(820px, 100%);
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
 }
 
-/* two separate helpers: one at each end of the search line */
-.links {
-  /* same width as the search line (SearchLine's .form) */
-  width: min(1060px, 100%);
-  margin-top: 22px;
+.title {
+  /* one line: "Hours of fabric search," in the logo's sans, "done in minutes." in its serif. --headline sets the size
+     both are tuned against. It may run wider than the centred column so it fits on one line. */
+  --headline: clamp(30px, 3.6vw, 54px);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--gutter));
+  margin: 0;
+  font-family: var(--font-headline-sans);
+  font-size: var(--headline);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--text-color);
+}
+
+/* each half stays whole, so on a narrow screen the break falls between them */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Bodoni has a smaller x-height, so it's set larger to read as the same height as the sans around it. */
+.titleSerif {
+  font-family: var(--font-headline-serif);
+  font-style: italic;
+  font-weight: 440;
+  font-size: 1.16em;
+  font-variation-settings: 'opsz' var(--headline-serif-opsz);
+  letter-spacing: -0.005em;
+  color: var(--accent); /* #800020 */
+}
+
+.subline {
+  max-width: 600px;
+  margin: clamp(14px, 2vh, 20px) 0 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.6;
+  text-wrap: balance; /* when it wraps, two even lines rather than a short leftover */
+  color: var(--text-color);
+}
+
+.search {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--gap-group);
+}
+
+.tryRow {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 14px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
 }
 
-.mattersWrap {
-  position: relative;
+.tryLabel {
+  font-size: 13.5px;
+  color: var(--text-color);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 9px 16px;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 13.5px;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  background: rgba(var(--soft-fill-rgb), 0.5);
+  color: var(--accent);
 }
 
 .guided {
-  padding: 6px 2px;
+  margin-top: 16px;
+  padding: 4px 2px;
   border: 0;
   background: none;
-  font-family: var(--font-ui);
   font-size: 13.5px;
-  letter-spacing: 0.02em;
-  color: var(--wine);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  background-image: repeating-linear-gradient(90deg, var(--rose-deep) 0 3px, transparent 3px 6px);
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size 0.45s var(--ease-out);
 }
 
-.guided:hover,
+.chip:focus-visible,
 .guided:focus-visible {
-  background-size: 100% 1px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 999px;
 }
 
-.guided span {
-  display: inline-block;
-  transition: transform 0.3s var(--ease-out);
+.proofs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 40px;
+  margin: var(--gap-group) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-.guided:hover span {
-  transform: translateX(3px);
+.proofs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-color);
 }
 
-/* the sparkle doesn't travel */
-.mattersWrap .guided:hover span {
-  transform: none;
+.proofs svg {
+  color: var(--text-color);
 }
 
-@media (max-width: 520px) {
-  .links {
-    flex-direction: column;
-    align-items: center;
+@media (max-width: 720px) {
+  .hero {
+    padding: 22px var(--gutter) 120px;
+  }
+  .title {
+    --headline: clamp(28px, 8.4vw, 34px);
+    line-height: 1.08;
+  }
+  .subline {
+    margin-top: 14px;
+  }
+  .stack {
+    --gap-group: 32px;
+  }
+  .tryRow {
+    margin-top: 16px;
+    gap: 8px;
+  }
+  .chips {
+    gap: 8px;
+  }
+  .chip {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .proofs {
+    gap: 8px 18px;
+  }
+  .proofs li {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
   }
 }

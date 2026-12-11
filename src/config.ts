@@ -8,6 +8,12 @@ export type BlindStyle = 'straight' | 'mix' | 'roman' | 'festoon'
 export type DrapeMode = 'twoEnded' | 'importance'
 
 export const config = {
+  /**
+   * The opening blind and pull cord on the landing. Off: the welcome swatch tag
+   * (src/welcome/) replaced it. The code is kept; set true (and render Blind,
+   * IntroLabel and PullCord in App.tsx again) to bring it back.
+   */
+  introBlind: false,
   /** 'svg' uses the generated tile; 'photo' uses public/curtain/rosebud.jpg (copied next to the built page). */
   fabricSource: 'svg' as FabricSource,
   /**

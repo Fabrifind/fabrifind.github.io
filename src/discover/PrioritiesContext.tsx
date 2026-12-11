@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { defaultPriorities, type Priorities } from '../ranking'
+import { config } from '../config'
 import { useMode } from '../mode/ModeContext'
+import { useTag, type Care } from '../welcome/tag'
 
 const KEY = 'mf-priorities'
 
@@ -36,6 +38,19 @@ const read = (fallback: Priorities): Stored => {
   return { priorities: fallback, touched: false }
 }
 
+/**
+ * The welcome tag's "What matters most to you?" answers lean on the sliders:
+ * sustainability and price raise theirs, feel and drape asks for a fluid drape.
+ * Made in India and quick delivery have no slider yet, so they change nothing here.
+ */
+export function withCares(p: Priorities, cares: Care[]): Priorities {
+  const out = { ...p }
+  if (cares.includes('sustainability')) out.sustainability = 90
+  if (cares.includes('price')) out.affordability = 90
+  if (cares.includes('drape')) out.drape = config.drapeMode === 'twoEnded' ? -50 : 80
+  return out
+}
+
 export const samePriorities = (a: Priorities, b: Priorities) =>
   (Object.keys(a) as (keyof Priorities)[]).every((k) => Math.round(a[k]) === Math.round(b[k]))
 
@@ -45,16 +60,20 @@ export const samePriorities = (a: Priorities, b: Priorities) =>
  */
 export function PrioritiesProvider({ children }: { children: ReactNode }) {
   const { mode } = useMode()
-  const defaults = useMemo(() => defaultPriorities(mode), [mode])
+  const { cares } = useTag()
+  const caresKey = cares.join(',')
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const defaults = useMemo(() => withCares(defaultPriorities(mode), cares), [mode, caresKey])
   const [state, setState] = useState<Stored>(() => read(defaults))
 
-  // a mode switch moves untouched sliders to the new defaults
-  const lastMode = useRef(mode)
+  // new tag answers set the sliders; a mode switch moves only untouched ones
+  const last = useRef({ mode, caresKey })
   useEffect(() => {
-    if (lastMode.current === mode) return
-    lastMode.current = mode
-    setState((s) => (s.touched ? s : { priorities: defaults, touched: false }))
-  }, [mode, defaults])
+    const caresChanged = last.current.caresKey !== caresKey
+    if (!caresChanged && last.current.mode === mode) return
+    last.current = { mode, caresKey }
+    setState((s) => (s.touched && !caresChanged ? s : { priorities: defaults, touched: false }))
+  }, [mode, caresKey, defaults])
 
   useEffect(() => {
     try {

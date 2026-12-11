@@ -3,7 +3,6 @@ import { useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { useCompare } from '../../compare/CompareContext'
 import { CompareTray } from '../CompareTray/CompareTray'
-import { FloatingBar } from '../FloatingBar/FloatingBar'
 import { DRAG_TYPE } from '../SwatchCard/SwatchCard'
 import styles from './Dock.module.css'
 
@@ -56,9 +55,10 @@ function useTuck(hold: boolean) {
 }
 
 /**
- * One dock along the bottom: the icon bar, and above it the pinned materials
- * once something is pinned. Its height is shared as --dock-h so every page
- * keeps that much room at the bottom and nothing sits underneath it.
+ * The pinned materials along the bottom, once at least one is pinned. (The
+ * floating icon bar that used to sit here is retired: the header covers it.
+ * FloatingBar is kept, just not rendered.) Its height is shared as --dock-h so
+ * every page keeps that much room at the bottom and nothing sits underneath it.
  */
 export function Dock() {
   const { pathname } = useLocation()
@@ -66,9 +66,9 @@ export function Dock() {
   const ref = useRef<HTMLDivElement>(null)
   const [focused, setFocused] = useState(false)
 
-  const dragging = useCardDrag(comparable(pathname))
-  const tray = !['/', '/compare'].includes(pathname) && (ids.length > 0 || dragging)
-  const tucked = useTuck(dragging || focused)
+  // only once something is pinned (the old drag-to-open tray, useCardDrag, is kept but off)
+  const tray = pathname !== '/compare' && ids.length > 0
+  const tucked = useTuck(focused)
 
   // the dock's full height (with its gap from the edge), for the page padding
   useLayoutEffect(() => {
@@ -77,7 +77,7 @@ export function Dock() {
     const root = document.documentElement
     const measure = () => {
       const bottom = parseFloat(getComputedStyle(el).bottom) || 0
-      root.style.setProperty('--dock-h', `${Math.ceil(el.offsetHeight + bottom)}px`)
+      root.style.setProperty('--dock-h', el.offsetHeight ? `${Math.ceil(el.offsetHeight + bottom)}px` : '0px')
     }
     measure()
     const ro = new ResizeObserver(measure)
@@ -100,7 +100,6 @@ export function Dock() {
       }}
     >
       <AnimatePresence initial={false}>{tray && <CompareTray key="tray" />}</AnimatePresence>
-      <FloatingBar />
     </div>
   )
 }

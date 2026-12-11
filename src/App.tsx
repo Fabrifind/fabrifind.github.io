@@ -1,11 +1,13 @@
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { LayoutGroup, MotionConfig, motion } from 'framer-motion'
+// The opening blind, its pull cord and the old top bar (with the student/brand
+// switch) are retired from the page but kept, so they can come back:
+// IntroProvider stays mounted because a few pages read reducedMotion from it.
 import { IntroProvider, useIntro } from './intro/IntroProvider'
-import { Blind } from './components/Blind/Blind'
-import { PullCord } from './components/PullCord/PullCord'
-import { IntroLabel } from './components/FabricLabel/IntroLabel'
-import { Nav } from './components/Nav/Nav'
+import { Header } from './components/Header/Header'
+import { WelcomeProvider, useWelcome } from './welcome/WelcomeContext'
+import { SwatchTag } from './welcome/SwatchTag'
 import { Home } from './pages/Home'
 import { ComingNext } from './pages/ComingNext'
 import { Discover } from './pages/Discover'
@@ -31,10 +33,11 @@ import { CommunityProvider } from './community/CommunityContext'
 import { Chat } from './pages/Chat'
 
 /**
+ * Not used any more (the blind is retired); kept with Blind and PullCord.
  * The blind and its cord belong to the landing only. There it gathers away
  * once you scroll, and comes back at the top of the page.
  */
-function useCurtain(home: boolean) {
+export function useCurtain(home: boolean) {
   const { stage } = useIntro()
   const [scrolled, setScrolled] = useState(false)
 
@@ -71,21 +74,34 @@ function Moved({ to }: { to: string }) {
 function Shell() {
   const { reducedMotion } = useIntro()
   const { pathname } = useLocation()
-  const curtain = useCurtain(pathname === '/')
+  const { phase } = useWelcome()
+  // no blind any more: no room kept for it at the top, on any page
+  useLayoutEffect(() => {
+    document.documentElement.dataset.blind = 'off'
+    document.documentElement.dataset.curtain = 'away'
+  }, [])
+  // the landing is plain white (image 1); other pages keep their dot grid
+  useLayoutEffect(() => {
+    if (pathname === '/') document.documentElement.dataset.plain = 'on'
+    else if (pathname !== '/chat') delete document.documentElement.dataset.plain
+  }, [pathname])
+  // while the welcome tag hangs, the page behind is blurred, faded and out of reach
+  const covered = phase === 'tag' || phase === 'forming'
+  const behind = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    behind.current?.toggleAttribute('inert', covered)
+  }, [covered])
   return (
     <motion.div
       initial={reducedMotion ? { opacity: 0 } : false}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
-      {curtain.shown && (
-        <div className={`curtain ${curtain.away ? 'curtain--away' : ''}`}>
-          <Blind />
-          <IntroLabel />
-          <PullCord />
-        </div>
-      )}
-      <Nav />
+      <MotionConfig reducedMotion="user">
+      <LayoutGroup>
+      <Header />
+      {phase !== 'off' && phase !== 'flying' && <SwatchTag key="tag" />}
+      <div ref={behind} className={`behind ${covered ? 'behind--covered' : ''}`}>
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -111,6 +127,9 @@ function Shell() {
         </Routes>
       </main>
       <Dock />
+      </div>
+      </LayoutGroup>
+      </MotionConfig>
       <ModeToast />
     </motion.div>
   )
@@ -133,6 +152,7 @@ export function App() {
     <Router>
       <IntroProvider>
         <ModeProvider>
+          <WelcomeProvider>
           <PrioritiesProvider>
             <SavedProvider>
               <ProjectsProvider>
@@ -147,6 +167,7 @@ export function App() {
               </ProjectsProvider>
             </SavedProvider>
           </PrioritiesProvider>
+          </WelcomeProvider>
         </ModeProvider>
       </IntroProvider>
     </Router>

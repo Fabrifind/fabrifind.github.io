@@ -1,7 +1,7 @@
 .mark {
   display: block;
-  /* the PNG is 859 × 270 */
-  aspect-ratio: 859 / 270;
+  /* the SVG is 692 × 206 */
+  aspect-ratio: 692 / 206;
   width: auto;
   background-color: var(--logo);
   -webkit-mask-size: 100% 100%;

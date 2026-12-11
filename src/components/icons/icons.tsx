@@ -128,3 +128,62 @@ export const CommunityIcon = ({ size = 22 }: P) => (
     <path d="M15.6 14.3c.3-.1.5-.1.8-.1 2.2 0 3.9 1.5 4.5 4.2" />
   </svg>
 )
+
+/** a heart, for the Wishlist */
+export const HeartIcon = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <path d="M12 19.5s-7.5-4.4-7.5-9.7A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.2c0 5.3-7.5 9.7-7.5 9.7Z" />
+  </svg>
+)
+
+/** four tiles, for My projects (a board of saved things) */
+export const TilesIcon = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <rect x="4" y="4" width="7" height="7" rx="1.2" />
+    <rect x="13" y="4" width="7" height="7" rx="1.2" />
+    <rect x="4" y="13" width="7" height="7" rx="1.2" />
+    <rect x="13" y="13" width="7" height="7" rx="1.2" />
+  </svg>
+)
+
+/** a shopping bag with a handle, for the Sample bag */
+export const BagIcon = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <path d="M5.5 8h13l-.9 11.6a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9Z" />
+    <path d="M9 10V7a3 3 0 0 1 6 0v3" />
+  </svg>
+)
+
+export const MenuIcon = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={1.5}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </svg>
+)
+
+/** a page with lines, for "every fact shows its source" */
+export const SourceIcon = ({ size = 16 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={1.5}>
+    <path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10.5a.5.5 0 0 1-.5-.5V4a.5.5 0 0 1 .5-.5Z" />
+    <path d="M14 3.5V8h4M9.5 12.5h5M9.5 16h5" />
+  </svg>
+)
+
+export const CheckIcon = ({ size = 16 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={1.6}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+)
+
+export const PinIcon = ({ size = 16 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={1.5}>
+    <path d="M12 21s6.5-5.8 6.5-11.2a6.5 6.5 0 0 0-13 0C5.5 15.2 12 21 12 21Z" />
+    <circle cx="12" cy="9.8" r="2.4" />
+  </svg>
+)
+
+export const PersonIcon = ({ size = 18 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={1.6}>
+    <circle cx="12" cy="8.5" r="3.6" />
+    <path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4" />
+  </svg>
+)

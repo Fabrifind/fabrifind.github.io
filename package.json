@@ -13,6 +13,8 @@
     "test:ask": "node --test server/ask/"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
     "framer-motion": "11.11.17",
     "react": "18.3.1",
     "react-dom": "18.3.1",

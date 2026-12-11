@@ -1,0 +1,556 @@
+/* The top bar on every page. */
+
+.header {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* a white backing once the page scrolls beneath it */
+.solid {
+  background: rgba(var(--page-bg-rgb), 0.94);
+  box-shadow: 0 1px 0 rgba(var(--line-color-rgb), 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.row {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 var(--gutter);
+}
+
+.home {
+  flex: none;
+  display: inline-flex;
+  padding: 4px 0;
+  border-radius: 4px;
+}
+
+.home:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.home > .lockup {
+  height: 34px;
+}
+
+.main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pageItem {
+  position: relative;
+}
+
+.pageLink {
+  display: inline-block;
+  padding: 8px 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text-color);
+  text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition: color 0.2s, background-size 0.3s var(--ease-out);
+}
+
+.pageLink:hover,
+.pageLink[aria-current='page'] {
+  color: var(--accent);
+  background-size: 100% 1.5px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pill:hover,
+.pill[aria-current='page'] {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.pageLink:focus-visible,
+.pill:focus-visible,
+.icon:focus-visible,
+.badge:focus-visible,
+.menuBtn:focus-visible,
+.cardLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.pill:focus-visible,
+.badge:focus-visible {
+  border-radius: 999px;
+}
+
+/* ───────── preview cards ───────── */
+
+.card {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  width: 280px;
+  padding: 18px;
+  background: var(--white);
+  border: 1px solid rgba(var(--line-color-rgb), 0.7);
+  border-radius: 16px;
+  box-shadow: 0 22px 40px -18px rgba(var(--text-color-rgb), 0.28);
+}
+
+/* an invisible bridge, so moving the pointer down to the card doesn't close it */
+.card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+}
+
+.cardEnd {
+  left: auto;
+  right: -40px;
+  translate: none;
+}
+
+.preview {
+  height: 112px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+
+.cardText {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+.cardLink {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* library: three fanned swatches */
+.fan {
+  position: relative;
+  width: 160px;
+  height: 90px;
+}
+
+.fanCard {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 64px;
+  height: 78px;
+  margin-left: -32px;
+  padding: 3px;
+  background: var(--white);
+  box-shadow: 0 4px 10px -4px rgba(var(--text-color-rgb), 0.35);
+  transform-origin: 50% 110%;
+}
+
+.fanCard img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* try it on: a dress filled with a fabric photo */
+.dress {
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+/* community: two overlapping post cards */
+.posts {
+  position: relative;
+  width: 210px;
+  height: 92px;
+}
+
+.post {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 170px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--white);
+  border: 1px solid rgba(var(--line-color-rgb), 0.7);
+  border-radius: 8px;
+  box-shadow: 0 6px 12px -8px rgba(var(--text-color-rgb), 0.4);
+  z-index: 2;
+}
+
+.postBack {
+  left: 40px;
+  top: 30px;
+  z-index: 1;
+}
+
+.postMeta {
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--small-text);
+}
+
+.postTitle {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-color);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ask: a question and an answer with source markers */
+.qa {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qaQ {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 6px 10px;
+  border-radius: 12px 12px 3px 12px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.qaA {
+  max-width: 92%;
+  padding: 7px 10px;
+  border-radius: 12px 12px 12px 3px;
+  background: var(--white);
+  border: 1px solid rgba(var(--line-color-rgb), 0.7);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-color);
+}
+
+.qaA sup {
+  display: inline-grid;
+  place-items: center;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--soft-fill);
+  color: var(--accent);
+  font-size: 8.5px;
+  line-height: 1;
+  vertical-align: 2px;
+}
+
+/* ───────── icons ───────── */
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line-color);
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text-color);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.icon:hover,
+.icon[aria-current='page'] {
+  color: var(--accent);
+  background: rgba(var(--soft-fill-rgb), 0.6);
+}
+
+.count {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* each icon's name, on hover or keyboard focus */
+.tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--text-color);
+  color: var(--white);
+  font-size: 11.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0s linear 0.15s;
+}
+
+.icon:hover .tip,
+.icon:focus-visible .tip {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s ease 0.1s, visibility 0s linear 0.1s;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.badgeItem {
+  position: relative;
+  display: flex;
+}
+
+/* "Viewing as" first in the phone menu */
+.sheetView {
+  margin-top: 12px;
+}
+
+.sheetViewBtn {
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.sheetViewChange {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sheetViewBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.sheetViewMenu {
+  margin-top: 6px;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid rgba(var(--line-color-rgb), 0.7);
+  border-radius: 16px;
+}
+
+.menuBtn {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+/* ───────── phones: the lockup and a menu button ───────── */
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow-y: auto;
+  background: var(--page-bg);
+  padding: 0 var(--gutter) 32px;
+}
+
+.sheetTop {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheetPages,
+.sheetIcons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheetPages {
+  margin-top: 8px;
+}
+
+.sheetPage {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(var(--line-color-rgb), 0.5);
+  font-family: var(--font-display);
+  font-size: 26px;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.sheetPage[aria-current='page'] {
+  color: var(--accent);
+}
+
+.sheetIcons {
+  margin-top: 26px;
+  display: grid;
+  gap: 4px;
+}
+
+.sheetIcon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  font-size: 16px;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.sheetGlyph {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  color: var(--accent);
+}
+
+.sheetCount {
+  margin-left: auto;
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 12px;
+  text-align: center;
+}
+
+.sheetPage:focus-visible,
+.sheetIcon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (max-width: 1000px) {
+  .main {
+    display: none;
+  }
+  .menuBtn {
+    display: grid;
+  }
+  .home > .lockup {
+    height: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .pageLink,
+  .pill,
+  .icon,
+  .tip,
+  .icon:hover .tip,
+  .icon:focus-visible .tip {
+    transition: none;
+  }
+}

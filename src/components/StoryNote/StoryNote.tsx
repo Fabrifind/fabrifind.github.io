@@ -5,8 +5,8 @@ import { Expand } from '../Expand/Expand'
 import styles from './StoryNote.module.css'
 
 /** The origin, kept quiet: a folded note that unfolds into a route and a short paragraph. */
-export function StoryNote({ material: m }: { material: Material }) {
-  const [open, setOpen] = useState(false)
+export function StoryNote({ material: m, defaultOpen = false }: { material: Material; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
   const steps = routeSteps(m)
   const process = m.lenses.sustainability?.process
   if (!steps.length && !process) return null

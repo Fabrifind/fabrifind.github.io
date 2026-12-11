@@ -1,0 +1,58 @@
+/* The logo files are masks; these set their colour and keep their proportions. */
+
+.lockup {
+  position: relative;
+  display: block;
+  height: 34px;
+  aspect-ratio: 717.25 / 196;
+  flex: none;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+}
+
+.fill,
+.mark,
+.wordmark {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  user-select: none;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* split between the swirl (left of 31%) and the name (right of it): the gap between them is empty */
+.markHalf {
+  clip-path: inset(0 69% 0 0);
+}
+
+.nameHalf {
+  clip-path: inset(0 0 0 31%);
+}
+
+.accent {
+  background-color: var(--accent);
+}
+
+.white {
+  background-color: var(--white);
+}
+
+.mark {
+  display: block;
+  aspect-ratio: 143 / 137;
+  height: 40px;
+}
+
+.wordmark {
+  display: block;
+  aspect-ratio: 692 / 206;
+  height: 30px;
+}

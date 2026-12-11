@@ -1,10 +1,10 @@
-import wordmark from '../../assets/brand/fabrifind-wordmark.png'
+import wordmark from '../../assets/brand/fabrifind-wordmark.svg'
 import styles from './Wordmark.module.css'
 
 const shape = `url(${wordmark})`
 
 /**
- * The Fabrifind wordmark. The PNG is used only as a shape (a mask); the colour
+ * The Fabrifind name (traced from the name file). The SVG is used only as a shape (a mask); the colour
  * comes from --logo in tokens.css, so changing that token recolours the logo.
  * Size it by setting a height; the width follows.
  */

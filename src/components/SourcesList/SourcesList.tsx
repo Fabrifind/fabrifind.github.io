@@ -6,8 +6,8 @@ import { Expand, MoreButton } from '../Expand/Expand'
 import styles from './SourcesList.module.css'
 
 /** "Where did this information come from?": one calm line, the stamped slips on request. */
-export function SourcesList({ material: m }: { material: Material }) {
-  const [open, setOpen] = useState(false)
+export function SourcesList({ material: m, defaultOpen = false }: { material: Material; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(defaultOpen)
   const n = m.evidence.length
   return (
     <section className={styles.sources} aria-labelledby="sources-title">

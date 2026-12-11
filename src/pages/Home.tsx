@@ -1,89 +1,107 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { HeroQuestion } from '../components/HeroQuestion/HeroQuestion'
-import { SearchLine } from '../components/SearchLine/SearchLine'
-import { ExampleChips } from '../components/ExampleChips/ExampleChips'
+import { AnimatePresence } from 'framer-motion'
+import { SearchPill } from '../components/SearchPill/SearchPill'
 import { GuidedModal } from '../components/GuidedModal/GuidedModal'
 import { DropOverlay } from '../components/DropOverlay/DropOverlay'
-import { ScrollCue } from '../components/ScrollCue/ScrollCue'
 import { LibraryTeaser } from '../components/LibraryTeaser/LibraryTeaser'
-import { PrioritiesPopover } from '../components/PrioritiesPopover/PrioritiesPopover'
-import { useReveal } from '../intro/reveal'
-import { useIntro } from '../intro/IntroProvider'
+import { SwatchFlight } from '../components/SwatchFlight/SwatchFlight'
+import { CheckIcon, PinIcon, SourceIcon } from '../components/icons/icons'
+import { usePriorities } from '../discover/PrioritiesContext'
+import { useMode } from '../mode/ModeContext'
+import { discoverHref } from '../discover/url'
+import { useTag } from '../welcome/tag'
+import { useWelcome } from '../welcome/WelcomeContext'
+import { LANDING_SUBLINE, landingCopy } from '../welcome/personalise'
 import styles from './Home.module.css'
 
+/*
+ * The landing (image 1). Earlier pieces it used (HeroQuestion, SearchLine,
+ * ExampleChips, ScrollCue, PrioritiesPopover) are kept, just not shown here.
+ */
 export function Home() {
-  const reveal = useReveal()
   const [query, setQuery] = useState('')
   const [image, setImage] = useState<string | null>(null)
   const [guided, setGuided] = useState(false)
-  const [matters, setMatters] = useState(false)
-  const input = useRef<HTMLTextAreaElement>(null)
-  const mattersBtn = useRef<HTMLButtonElement>(null)
-  const closeMatters = useCallback(() => setMatters(false), [])
-
+  const input = useRef<HTMLInputElement>(null)
+  const wrap = useRef<HTMLDivElement>(null)
+  const hero = useRef<HTMLElement>(null)
+  const board = useRef<HTMLDivElement>(null)
   const onImage = useCallback((src: string | null) => setImage(src), [])
 
-  // the floating bar's magnifier, from another page: focus the question once it's showing
-  const location = useLocation()
+  const tag = useTag()
+  const { reducedMotion } = useWelcome()
+  const copy = landingCopy(tag.role)
+  const { priorities, defaults } = usePriorities()
+  const { mode } = useMode()
   const navigate = useNavigate()
-  const { contentVisible } = useIntro()
+  const run = (q: string) => navigate(discoverHref({ q }, priorities, defaults, mode))
+
+  // arriving from elsewhere with "search": focus the field
+  const location = useLocation()
   const wantsSearch = (location.state as { focusSearch?: boolean } | null)?.focusSearch
   useEffect(() => {
-    if (!wantsSearch || !contentVisible) return
+    if (!wantsSearch) return
     window.scrollTo(0, 0)
     input.current?.focus({ preventScroll: true })
     navigate('.', { replace: true, state: null })
-  }, [wantsSearch, contentVisible, navigate])
+  }, [wantsSearch, navigate])
+
+  // the polaroids fly only with motion on
+  const flight = !reducedMotion
 
   return (
-    <>
-    <section className={styles.centre} aria-labelledby="question">
-      <div className={styles.stack}>
-        <HeroQuestion id="question" />
-        <SearchLine
-          ref={input}
-          value={query}
-          onChange={setQuery}
-          image={image}
-          onImage={onImage}
-          labelledBy="question"
-        />
-        <motion.div className={styles.links} {...reveal(0.4, { y: 6, duration: 0.35 })}>
-          <button type="button" className={styles.guided} onClick={() => setGuided(true)}>
-            not sure? answer 3 quick questions <span aria-hidden="true">→</span>
-          </button>
-          <span className={styles.mattersWrap}>
-            <button
-              ref={mattersBtn}
-              type="button"
-              className={styles.guided}
-              aria-expanded={matters}
-              aria-controls="what-matters"
-              onClick={() => setMatters((o) => !o)}
-            >
-              set what matters <span aria-hidden="true">✦</span>
-            </button>
-          </span>
-        </motion.div>
-        <ExampleChips
-          baseDelay={0.48}
-          onPick={(v) => {
-            setQuery(v)
-            input.current?.focus()
-          }}
-        />
-      </div>
+    <div ref={wrap} className={styles.landing}>
+      <section ref={hero} className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.stack}>
+          <h1 id="hero-title" className={styles.title}>
+            <span className={styles.nowrap}>Hours of fabric search,</span>{' '}
+            <em className={`${styles.nowrap} ${styles.titleSerif}`}>done in minutes.</em>
+          </h1>
+          <p className={styles.subline}>{LANDING_SUBLINE}</p>
 
-      <DropOverlay onImage={onImage} />
-      <AnimatePresence>{guided && <GuidedModal onClose={() => setGuided(false)} />}</AnimatePresence>
-      <AnimatePresence>
-        {matters && <PrioritiesPopover onClose={closeMatters} anchor={mattersBtn} />}
-      </AnimatePresence>
-      <ScrollCue />
-    </section>
-    <LibraryTeaser />
-    </>
+          <div className={styles.search}>
+            <SearchPill ref={input} value={query} onChange={setQuery} image={image} onImage={onImage} />
+          </div>
+
+          <div className={styles.tryRow}>
+            <span className={styles.tryLabel} id="try-label">
+              Try:
+            </span>
+            <ul className={styles.chips} aria-labelledby="try-label">
+              {copy.chips.map((c) => (
+                <li key={c}>
+                  <button type="button" className={styles.chip} onClick={() => run(c)}>
+                    {c}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <button type="button" className={styles.guided} onClick={() => setGuided(true)}>
+            Not sure where to start? Answer 3 quick questions
+          </button>
+
+          <ul className={styles.proofs}>
+            <li>
+              <CheckIcon size={15} /> Matched to your design
+            </li>
+            <li>
+              <SourceIcon size={15} /> Every fact shows its source
+            </li>
+            <li>
+              <PinIcon size={15} /> Indian sellers, small cuts
+            </li>
+          </ul>
+        </div>
+
+        <DropOverlay onImage={onImage} />
+        <AnimatePresence>{guided && <GuidedModal onClose={() => setGuided(false)} />}</AnimatePresence>
+      </section>
+
+      <LibraryTeaser ref={board} flight={flight} />
+      {flight && <SwatchFlight wrap={wrap} hero={hero} board={board} />}
+    </div>
   )
 }

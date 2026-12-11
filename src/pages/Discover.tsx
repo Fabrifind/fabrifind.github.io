@@ -12,6 +12,8 @@ import { ReadingTags, type ShownTag } from '../components/ReadingTags/ReadingTag
 import { PinBoard } from '../components/PinBoard/PinBoard'
 import { Polaroid } from '../components/Polaroid/Polaroid'
 import { ExampleChips } from '../components/ExampleChips/ExampleChips'
+import { useTag } from '../welcome/tag'
+import { AVAIL_FILTERS, availabilityRank, isAvailFilter, supplies } from '../material/availability'
 import styles from './Discover.module.css'
 
 const GUIDED_KEYS = ['type', 'feel', 'priority'] as const
@@ -75,7 +77,16 @@ export function Discover() {
   const ranked = useMemo(() => rank(reading, removed, priorities, mode), [reading, removed, priorities, mode])
   const hasSearch = !!q || guided.length > 0
   const labels = useMemo(() => contextLabels(ranked, hasSearch, mode), [ranked, hasSearch, mode])
-  const items = ranked.map((r) => ({
+  // how much they need: ?avail= wins, else the welcome tag's answer (Q4)
+  const { qty } = useTag()
+  const availParam = params.get('avail')
+  const avail = isAvailFilter(availParam) ? availParam : (qty ?? 'any')
+  const byAvailability = mode === 'brand' && params.get('sort') === 'avail'
+  const fitting = ranked.filter((r) => supplies(r.material, avail))
+  const shown = byAvailability
+    ? [...fitting].sort((a, b) => availabilityRank(b.material) - availabilityRank(a.material))
+    : fitting
+  const items = shown.map((r) => ({
     material: r.material,
     label: labels.get(r.material.id) ?? r.material.family,
   }))
@@ -188,10 +199,47 @@ export function Discover() {
           </div>
         ) : (
           <>
+            <div className={styles.availRow}>
+              <label className={styles.availField}>
+                <span>Amount</span>
+                <select
+                  value={avail}
+                  onChange={(e) => update((next) => next.set('avail', e.target.value))}
+                >
+                  {AVAIL_FILTERS.map((f) => (
+                    <option key={f.value} value={f.value}>
+                      {f.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {mode === 'brand' && (
+                <label className={styles.availField}>
+                  <span>Sort</span>
+                  <select
+                    value={byAvailability ? 'avail' : 'match'}
+                    onChange={(e) =>
+                      update((next) => (e.target.value === 'avail' ? next.set('sort', 'avail') : next.delete('sort')))
+                    }
+                  >
+                    <option value="match">Best match</option>
+                    <option value="avail">Availability</option>
+                  </select>
+                </label>
+              )}
+            </div>
             <p className={styles.count} aria-live="polite">
-              {items.length} materials, best first
+              {items.length} {items.length === 1 ? 'material' : 'materials'}, {byAvailability ? 'most available first' : 'best first'}
             </p>
-            <PinBoard items={items} label="Matching materials, best first" />
+            {items.length === 0 && avail !== 'any' && (
+              <p className={styles.modeNote}>
+                no seller here supplies that amount yet.{' '}
+                <button type="button" onClick={() => update((next) => next.set('avail', 'any'))}>
+                  Show every amount
+                </button>
+              </p>
+            )}
+            <PinBoard items={items} label={byAvailability ? 'Matching materials, most available first' : 'Matching materials, best first'} />
           </>
         )}
       </section>

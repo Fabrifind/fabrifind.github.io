@@ -19,6 +19,7 @@ import { FabricSwatch } from '../FabricSwatch/FabricSwatch'
 import { EvidenceSummary } from '../EvidenceStamp/EvidenceStamp'
 import { DotsRating } from '../DotsRating/DotsRating'
 import { PearlPin } from '../PearlPin/PearlPin'
+import { availabilityTags } from '../../material/availability'
 import styles from './SwatchCard.module.css'
 
 const HOVER_DELAY = 150
@@ -143,8 +144,15 @@ export function SwatchCard({ material: m, label, as: H = 'h3' }: Props) {
             </H>
             <p className={styles.lead}>{m.leadLine}</p>
             <p className={styles.price}>{priceText(m)}</p>
-            {/* student: smallest cut; brand: bulk MOQ and lead time (config/modes.ts) */}
-            {line.text && line.text !== priceText(m) && <p className={styles.tags}>{line.text}</p>}
+            {/* student: smallest cut; brand: what's available ("bulk available · minimum 100 m") */}
+            {bulk ? (
+              <p className={styles.tags}>
+                <span className="visually-hidden">Availability: </span>
+                {availabilityTags(m).join(' · ')}
+              </p>
+            ) : (
+              line.text && line.text !== priceText(m) && <p className={styles.tags}>{line.text}</p>
+            )}
             <EvidenceSummary counts={evidenceCounts(m)} />
           </div>
         </div>

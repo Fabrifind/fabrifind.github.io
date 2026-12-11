@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
+import { assetUrl } from './assetUrl'
 import './styles/tokens.css'
 import './styles/fonts.css'
 import './styles/global.css'
@@ -16,6 +17,13 @@ try {
 } catch {
   /* storage unavailable */
 }
+
+// The single-file build writes the icon links as ./favicon.ico, which a deep route
+// (/material/linen) would look for in the wrong folder: point them at the site's base.
+document.querySelectorAll<HTMLLinkElement>('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((l) => {
+  const file = l.getAttribute('href')?.split('/').pop()
+  if (file) l.href = assetUrl(file)
+})
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -11,6 +11,7 @@ import {
 import { useCompare } from '../compare/CompareContext'
 import { MODES, type BlockKey } from '../config/modes'
 import { useMode } from '../mode/ModeContext'
+import { useTag } from '../welcome/tag'
 import { useSaved } from '../saved/SavedContext'
 import { useProjects } from '../projects/ProjectsContext'
 import { BookmarkIcon } from '../components/icons/icons'
@@ -49,7 +50,9 @@ function Profile({ material: m }: { material: Material }) {
   const from = (location.state as { from?: string } | null)?.from
   const fromResults = !!from?.startsWith('/discover')
   const { mode } = useMode()
-  const opens = (k: BlockKey) => MODES[mode].openBlocks.includes(k)
+  // design students (from the welcome tag) get the full story: every block, the story and the sources open
+  const student = useTag().role === 'student'
+  const opens = (k: BlockKey) => student || MODES[mode].openBlocks.includes(k)
 
   const b = m.lenses.basic
   const p = m.lenses.practical
@@ -152,8 +155,8 @@ function Profile({ material: m }: { material: Material }) {
       </div>
 
       <div className={styles.sections}>
-        <SourcesList material={m} />
-        <StoryNote material={m} />
+        <SourcesList material={m} defaultOpen={student} />
+        <StoryNote material={m} defaultOpen={student} />
         <WhereToBuy material={m} />
         <StudioNotes materialId={m.id} />
 

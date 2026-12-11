@@ -131,3 +131,23 @@ button:focus-visible,
 html[data-plain='on'] body {
   background-image: none;
 }
+
+/* The page behind the welcome swatch tag: blurred and slightly faded, un-blurring after the hand-off. */
+.behind {
+  transition:
+    filter 0.5s ease,
+    opacity 0.5s ease;
+}
+
+.behind--covered {
+  filter: blur(7px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .behind {
+    transition: none;
+  }
+}

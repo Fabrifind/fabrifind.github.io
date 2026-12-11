@@ -187,10 +187,10 @@
   --gathered: 36px;
   /* room kept at the top for the blind: only the landing has one */
   --blind-space: var(--gathered);
-  --nav-h: 64px;
+  --nav-h: 72px;
   /* where the fixed top bar sits: under the blind, or at the very top once it gathers away */
   --bar-top: var(--blind-space);
-  /* phones give the mode words a row of their own under the top bar */
+  /* the old top bar gave the mode words a row of their own on phones; the new header has none */
   --mode-row: 0px;
   /* everything the fixed top bar takes up */
   --top-space: calc(var(--nav-h) + var(--mode-row));
@@ -206,14 +206,18 @@
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ── Hero headline fonts: closest matches to the two halves of the logo (loaded in fonts.css) ── */
+  --font-headline-sans: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-headline-serif: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', Georgia, serif;
+  --headline-serif-opsz: 11; /* Bodoni Moda's small-text optical size: sturdier thin strokes, closest to the logo's "find" */
 }
 
 @media (max-width: 720px) {
   :root {
     --gathered: 32px;
-    --nav-h: 56px;
+    --nav-h: 60px;
     --cord-inset: 6vw;
-    --mode-row: 30px;
     /* a full-width bar along the bottom edge */
     --float-h: 56px;
     --float-gap: 0px;
