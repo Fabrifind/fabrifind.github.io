@@ -14,10 +14,9 @@ body {
   /* room for the fixed top bar, and the gathered blind above it on the landing */
   padding-top: calc(var(--blind-space) + var(--top-space));
   background-color: var(--cream);
-  /* pattern-drafting paper: a faint dot grid */
-  background-image: radial-gradient(rgba(var(--ink-rgb), 0.07) 1px, transparent 1.3px);
-  background-size: 22px 22px;
-  background-position: 11px 11px;
+  /* a faint woven-fabric feel over the white (seamless tile made from the fabric photo) */
+  background-image: url('../assets/fabric-texture.png');
+  background-size: 96px 480px;
   color: var(--ink);
   font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
@@ -125,11 +124,6 @@ button:focus-visible,
   .curtain--away {
     transform: none;
   }
-}
-
-/* Chat: plain warm cream, no dot grid */
-html[data-plain='on'] body {
-  background-image: none;
 }
 
 /* The page behind the welcome swatch tag: blurred and slightly faded, un-blurring after the hand-off. */

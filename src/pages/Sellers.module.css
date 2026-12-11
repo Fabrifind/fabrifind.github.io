@@ -20,7 +20,7 @@
   pointer-events: none;
 }
 .page::before {
-  background: var(--cream);
+  background: transparent; /* let the fabric background show */
 }
 
 /* ---- breadcrumb (as on the material page) ---- */
