@@ -1,7 +1,7 @@
 import wordmark from '../../assets/brand/fabrifind-wordmark.svg'
 import styles from './Wordmark.module.css'
 
-const shape = `url(${wordmark})`
+const shape = `url("${wordmark}")`
 
 /**
  * The Fabrifind name (traced from the name file). The SVG is used only as a shape (a mask); the colour
