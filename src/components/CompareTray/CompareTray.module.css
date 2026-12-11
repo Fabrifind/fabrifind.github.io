@@ -17,14 +17,6 @@
     0 14px 34px -14px rgba(var(--ink-rgb), 0.35);
 }
 
-/* the rosebud edge along the top */
-.edge {
-  height: 8px;
-  background-color: var(--cream);
-  background-size: 110px auto;
-  border-bottom: 1px solid var(--line-color);
-}
-
 .body {
   display: flex;
   align-items: center;
@@ -156,7 +148,6 @@
     width: calc(100vw - 24px);
     border-radius: 6px;
   }
-  .edge,
   .body {
     display: none;
   }

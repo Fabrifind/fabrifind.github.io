@@ -1,7 +1,6 @@
 import { useState, type DragEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { fabricUrl } from '../../config'
 import { byId } from '../../data/materials'
 import { COMPARE_MAX, useCompare } from '../../compare/CompareContext'
 import { FabricSwatch } from '../FabricSwatch/FabricSwatch'
@@ -51,7 +50,6 @@ export function CompareTray() {
       onDragLeave={() => setOver(false)}
       onDrop={onDrop}
     >
-      <div className={styles.edge} aria-hidden="true" style={{ backgroundImage: `url("${fabricUrl()}")` }} />
       <div className={styles.body} id="compare-slots">
         <p className={styles.hint} aria-live="polite">
           {ids.length === 0
