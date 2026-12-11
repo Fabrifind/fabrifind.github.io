@@ -10,26 +10,6 @@
     0 10px 26px -14px rgba(var(--ink-rgb), 0.26);
 }
 
-/* rosebud print, like the lining of a sewing box */
-.lining {
-  height: 30px;
-  background-color: var(--cream);
-  background-size: 135px auto;
-  opacity: 0.9;
-  border-bottom: 1px solid var(--line-color);
-  position: relative;
-}
-
-.lining::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 4px;
-  height: 1px;
-  background: repeating-linear-gradient(90deg, rgba(var(--rose-deep-rgb), 0.7) 0 4px, transparent 4px 8px);
-}
-
 .inner {
   position: relative;
   padding: 18px 20px 18px;
@@ -38,10 +18,9 @@
 .inner::after {
   content: '';
   position: absolute;
-  inset: 0 6px 6px;
+  inset: 6px;
   border: 1px dashed var(--line-color);
-  border-top: 0;
-  border-radius: 0 0 2px 2px;
+  border-radius: 2px;
   pointer-events: none;
 }
 
@@ -92,14 +71,10 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-.sheet .lining {
-  border-radius: 10px 10px 0 0;
-}
-
 .close {
   position: absolute;
   z-index: 2;
-  top: 38px;
+  top: 10px;
   right: 12px;
   width: 36px;
   height: 36px;

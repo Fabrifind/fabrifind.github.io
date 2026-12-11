@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'framer-motion'
-import { fabricUrl } from '../../config'
 import type { Priorities } from '../../ranking'
 import { PriorityControls } from '../PriorityControls/PriorityControls'
 import { CloseIcon } from '../icons/icons'
@@ -12,11 +11,6 @@ type Props = { value: Priorities; onChange: (p: Priorities) => void; onReset: ()
 function Contents({ value, onChange, onReset, titleId }: Props & { titleId: string }) {
   return (
     <>
-      <div
-        className={styles.lining}
-        aria-hidden="true"
-        style={{ backgroundImage: `url("${fabricUrl()}")` }}
-      />
       <div className={styles.inner}>
         <h2 id={titleId} className={styles.title}>
           what matters to me
