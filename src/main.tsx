@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { assetUrl } from './assetUrl'
+import { seedDemo } from './profile/store'
 import './styles/tokens.css'
 import './styles/fonts.css'
 import './styles/global.css'
@@ -17,6 +18,9 @@ try {
 } catch {
   /* storage unavailable */
 }
+
+// the demo account's example projects, sample requests and posts (once per browser)
+seedDemo()
 
 // The single-file build writes the icon links as ./favicon.ico, which a deep route
 // (/material/linen) would look for in the wrong folder: point them at the site's base.

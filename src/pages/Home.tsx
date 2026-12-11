@@ -31,7 +31,7 @@ export function Home() {
 
   const tag = useTag()
   const { reducedMotion } = useWelcome()
-  const copy = landingCopy(tag.role)
+  const copy = landingCopy(tag.role, tag.qty)
   const { priorities, defaults } = usePriorities()
   const { mode } = useMode()
   const navigate = useNavigate()

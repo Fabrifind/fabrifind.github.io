@@ -12,9 +12,9 @@ import { useCompare } from '../compare/CompareContext'
 import { MODES, type BlockKey } from '../config/modes'
 import { useMode } from '../mode/ModeContext'
 import { useTag } from '../welcome/tag'
-import { useSaved } from '../saved/SavedContext'
 import { useProjects } from '../projects/ProjectsContext'
-import { BookmarkIcon } from '../components/icons/icons'
+import { HeartIcon } from '../components/icons/icons'
+import { useHeart } from '../saved/useHeart'
 import { EVIDENCE_LINKS, type RowKey } from '../material/evidenceLinks'
 import { alternativesFor } from '../material/alternatives'
 import { heroPrice, metrePrice, sellerCount, smallestShort } from '../material/profile'
@@ -28,6 +28,7 @@ import { WhereToBuy } from '../components/WhereToBuy/WhereToBuy'
 import { StudioNotes } from '../components/StudioNotes/StudioNotes'
 import { PinBoard } from '../components/PinBoard/PinBoard'
 import { ComingNext } from './ComingNext'
+import { trackViewed } from '../profile/store'
 import styles from './MaterialPage.module.css'
 
 /** The material profile: everything about one material, short first, more on request. */
@@ -47,6 +48,8 @@ export function MaterialPage() {
 
 function Profile({ material: m }: { material: Material }) {
   const location = useLocation()
+  // "Recently viewed" on the profile
+  useEffect(() => trackViewed(m.id), [m.id])
   const from = (location.state as { from?: string } | null)?.from
   const fromResults = !!from?.startsWith('/discover')
   const { mode } = useMode()
@@ -208,8 +211,7 @@ function Hero({ material: m }: { material: Material }) {
   const inCompare = compare.has(m.id)
   const { openSave, hasMaterial } = useProjects()
   const saved = hasMaterial(m.id)
-  const { inWishlist, toggleWishlist } = useSaved()
-  const wished = inWishlist(m.id)
+  const heart = useHeart(m)
   const small = smallestShort(m)
   const priced = m.lenses.practical.priceINRPerMetre?.min != null
   const subline = [priced && small && `from ${small}`, m.sourcing.length > 0 && sellerCount(m)].filter(Boolean)
@@ -264,11 +266,12 @@ function Hero({ material: m }: { material: Material }) {
         <button
           type="button"
           className={styles.ribbon}
-          aria-pressed={wished}
-          onClick={() => toggleWishlist(m.id)}
+          aria-pressed={heart.saved}
+          aria-label={heart.label}
+          onClick={heart.toggle}
         >
-          <BookmarkIcon size={16} filled={wished} />
-          {wished ? 'in wishlist' : 'wishlist'}
+          <HeartIcon size={16} filled={heart.saved} />
+          {heart.saved ? 'in wishlist' : 'wishlist'}
         </button>
       </div>
     </>

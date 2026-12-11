@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { useMode } from '../../mode/ModeContext'
 import { Modal } from './Modal'
-import { SELF_ROLES, defaultRole, setMe, type Me } from '../me'
+import { SELF_ROLES, defaultRole, getMe, setMe, type Me } from '../me'
 import { ROLE_BADGE, type Role } from '../seed'
 import ui from './ui.module.css'
 import styles from './Form.module.css'
@@ -86,7 +86,7 @@ export function MeCard({ onDone, onCancel }: { onDone: (me: Me) => void; onCance
           setTried(true)
           if (!meDraftOk(draft)) return
           setMe(draft)
-          onDone(draft)
+          onDone(getMe()!)
         }}
       >
         <h2 id="me-title" className={styles.title}>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
   breathabilityScore,
@@ -13,8 +13,8 @@ import {
 import { useCompare } from '../../compare/CompareContext'
 import { MODES, bulkScore, cardLine } from '../../config/modes'
 import { useMode } from '../../mode/ModeContext'
-import { useSaved } from '../../saved/SavedContext'
-import { BookmarkIcon } from '../icons/icons'
+import { useHeart } from '../../saved/useHeart'
+import { HeartIcon } from '../icons/icons'
 import { FabricSwatch } from '../FabricSwatch/FabricSwatch'
 import { EvidenceSummary } from '../EvidenceStamp/EvidenceStamp'
 import { DotsRating } from '../DotsRating/DotsRating'
@@ -31,18 +31,21 @@ type Props = {
   label: string
   /** heading level for the name, so the page outline stays right */
   as?: 'h2' | 'h3'
+  /** Wishlist: a tag hung from the top corner in place of `label` (e.g. "Price dropped") */
+  cornerTag?: ReactNode
+  /** Wishlist: the ₹ / m it cost when saved, shown struck through before today's price */
+  oldPrice?: number
 }
 
 /** The pinned swatch card. Flips on hover (desktop) or Space; a click or Enter opens the material page. */
-export function SwatchCard({ material: m, label, as: H = 'h3' }: Props) {
+export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPrice }: Props) {
   const [flipped, setFlipped] = useState(false)
   const timer = useRef<number>()
   const front = useRef<HTMLDivElement>(null)
   const back = useRef<HTMLDivElement>(null)
   const compare = useCompare()
   const { mode } = useMode()
-  const { inWishlist, toggleWishlist } = useSaved()
-  const saved = inWishlist(m.id)
+  const heart = useHeart(m)
   const line = cardLine(m, mode)
   const bulk = MODES[mode].availability === 'bulk'
   const inCompare = compare.has(m.id)
@@ -122,17 +125,17 @@ export function SwatchCard({ material: m, label, as: H = 'h3' }: Props) {
           : 'Press Enter to open, Space to turn over for details.'}
       </span>
       <PearlPin className={styles.pin} size={15} needle={9} />
-      <span className={styles.label}>{label}</span>
+      {cornerTag ?? <span className={styles.label}>{label}</span>}
       {/* outside the flipping faces, so it stays put while the card turns */}
       <button
         type="button"
         className={styles.ribbon}
-        aria-pressed={saved}
-        aria-label={saved ? `Saved ${m.name} to wishlist` : `Save ${m.name} to wishlist`}
-        title={saved ? 'In your wishlist' : 'Save to wishlist'}
-        onClick={() => toggleWishlist(m.id)}
+        aria-pressed={heart.saved}
+        aria-label={heart.label}
+        title={heart.saved ? 'In your wishlist' : 'Save to wishlist'}
+        onClick={heart.toggle}
       >
-        <BookmarkIcon size={18} filled={saved} />
+        <HeartIcon size={18} filled={heart.saved} />
       </button>
 
       <div className={styles.flipper}>
@@ -143,7 +146,17 @@ export function SwatchCard({ material: m, label, as: H = 'h3' }: Props) {
               {m.name}
             </H>
             <p className={styles.lead}>{m.leadLine}</p>
-            <p className={styles.price}>{priceText(m)}</p>
+            <p className={styles.price}>
+              {oldPrice != null && (
+                <>
+                  <s className={styles.oldPrice}>
+                    <span className="visually-hidden">was </span>₹{oldPrice.toLocaleString('en-IN')}
+                  </s>{' '}
+                  <span className="visually-hidden">now </span>
+                </>
+              )}
+              {priceText(m)}
+            </p>
             {/* student: smallest cut; brand: what's available ("bulk available · minimum 100 m") */}
             {bulk ? (
               <p className={styles.tags}>

@@ -173,13 +173,22 @@
     background-color 0.25s;
 }
 
+/* a 44px tap area around the small circle */
+.ribbon::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
+
 .ribbon:hover {
   color: var(--wine);
   background: var(--paper);
 }
 
 .ribbon[aria-pressed='true'] {
-  color: var(--wine);
+  color: var(--accent);
+  border-style: solid;
+  border-color: rgba(var(--accent-rgb), 0.35);
 }
 
 .ribbon:focus-visible {
@@ -320,4 +329,12 @@
   .flipped .back {
     opacity: 1;
   }
+}
+
+/* Wishlist: the price when it was saved, struck through */
+.oldPrice {
+  margin-right: 4px;
+  font-weight: 400;
+  color: var(--small-text);
+  opacity: 0.75;
 }

@@ -1,4 +1,4 @@
-import type { Role } from './tag'
+import type { Qty, Role } from './tag'
 
 /* What the landing says to each role from the welcome tag. Exploring and skipped share the default.
    The subline is the same for everyone; only the Try chips change by role. */
@@ -20,4 +20,15 @@ const BY_ROLE: Partial<Record<Role, Copy>> = {
   },
 }
 
-export const landingCopy = (role: Role | null): Copy => (role && BY_ROLE[role]) || DEFAULT
+/** "How much fabric you usually need" swaps in the last chip. */
+const BY_QTY: Partial<Record<Qty, string>> = {
+  samples: 'sample cuts under 1 m',
+  medium: 'cotton in 50 m lots',
+  bulk: 'handloom cotton, 500 m',
+}
+
+export const landingCopy = (role: Role | null, qty: Qty | null = null): Copy => {
+  const base = (role && BY_ROLE[role]) || DEFAULT
+  const extra = qty && BY_QTY[qty]
+  return extra && !base.chips.includes(extra) ? { chips: [...base.chips.slice(0, -1), extra] } : base
+}

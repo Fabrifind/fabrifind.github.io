@@ -1,8 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { byId, type Seller } from '../data/materials'
 import { defaultQty } from '../material/profile'
+import { DEMO_WISHLIST, currentPrice } from '../data/demoWishlist'
+import { demoHeldBack } from '../profile/store'
 
 const WISHLIST_KEY = 'mf-wishlist'
+/** 'seeded' once the example wishlist was added, 'cleared' after "Clear example data" */
+const DEMO_KEY = 'mf-wishlist-demo'
 const BAG_KEY = 'mf-sample-bag'
 const SENT_KEY = 'mf-sent-requests'
 
@@ -36,12 +40,53 @@ export type SentRequest = {
   bulk?: { qtyLater: number | null; targetPrice: number | null }
 }
 
+/**
+ * One wishlist save (a material liked but not chosen yet; My projects holds the chosen ones).
+ *
+ *   materialId      the material
+ *   savedAt         ISO date-time it was saved
+ *   priceWhenSaved  lowest ₹ / m on the day it was saved (null: no price published).
+ *                   When today's price is lower, the card shows "Price dropped".
+ *   note            "Why I saved this…", edited in place on /wishlist
+ *   backInStock     set when a seller has it again; the card shows "Back in stock"
+ *   alertSeen       "Got it" was clicked: the price-drop / back-in-stock tag is hidden
+ */
+export type WishEntry = {
+  materialId: string
+  savedAt: string
+  priceWhenSaved: number | null
+  note: string
+  backInStock?: boolean
+  alertSeen?: boolean
+}
+
+export type WishAlert = { kind: 'price'; less: number; was: number } | { kind: 'stock' }
+
+/** The update showing on a saved material, if any. */
+export function alertOf(e: WishEntry): WishAlert | null {
+  if (e.alertSeen) return null
+  const now = currentPrice(e.materialId)
+  if (e.priceWhenSaved != null && now != null && e.priceWhenSaved > now)
+    return { kind: 'price', less: e.priceWhenSaved - now, was: e.priceWhenSaved }
+  if (e.backInStock) return { kind: 'stock' }
+  return null
+}
+
 export type SendDetails = Pick<SentRequest, 'deliverTo' | 'note' | 'bulk'>
 
 type Value = {
+  /** ids of the saved materials, oldest save first */
   wishlist: string[]
+  wishes: WishEntry[]
   inWishlist: (id: string) => boolean
   toggleWishlist: (id: string) => void
+  addWish: (id: string) => void
+  /** removes it and hands back the entry and its place, for "Undo" */
+  removeWish: (id: string) => { entry: WishEntry; at: number } | null
+  restoreWish: (entry: WishEntry, at: number) => void
+  updateWish: (id: string, patch: Partial<Pick<WishEntry, 'note' | 'alertSeen'>>) => void
+  /** empties the wishlist, example saves included, and doesn't add the examples again */
+  clearWishlist: () => void
   bag: BagItem[]
   /** without `product`, true if any listing from that seller is in the bag */
   inBag: (materialId: string, seller: string, product?: string) => boolean
@@ -84,7 +129,46 @@ function useStored<T>(key: string, ok: (v: unknown) => v is T[]) {
   return [list, setList] as const
 }
 
-const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string')
+const newWish = (materialId: string, savedAt = new Date().toISOString()): WishEntry => ({
+  materialId,
+  savedAt,
+  priceWhenSaved: currentPrice(materialId),
+  note: '',
+})
+
+const isWish = (x: unknown): x is WishEntry =>
+  !!x && typeof (x as WishEntry).materialId === 'string' && typeof (x as WishEntry).savedAt === 'string'
+
+/**
+ * The stored wishlist. Lists saved before entries existed were plain ids: they become
+ * entries saved "now". On the first visit an empty list gets the example saves.
+ */
+let firstRead: WishEntry[] | null = null
+function readWishes(): WishEntry[] {
+  // read once per page load (React's strict mode calls this twice; the examples are added once)
+  if (firstRead) return firstRead
+  let list: WishEntry[] = []
+  try {
+    const v: unknown = JSON.parse(window.localStorage.getItem(WISHLIST_KEY) || '[]')
+    if (Array.isArray(v))
+      list = v.flatMap((x) => (typeof x === 'string' ? [newWish(x)] : isWish(x) ? [{ ...x, note: x.note ?? '' }] : []))
+    if (!list.length && !window.localStorage.getItem(DEMO_KEY) && !demoHeldBack()) {
+      const day = 86_400_000
+      list = DEMO_WISHLIST.filter((d) => byId(d.materialId)).map((d) => ({
+        ...newWish(d.materialId, new Date(Date.now() - d.daysAgo * day).toISOString()),
+        ...(d.priceWhenSaved != null && { priceWhenSaved: d.priceWhenSaved }),
+        ...(d.backInStock && { backInStock: true }),
+        note: d.note ?? '',
+      }))
+      window.localStorage.setItem(DEMO_KEY, 'seeded')
+    }
+  } catch {
+    /* storage off: start empty */
+  }
+  firstRead = list.filter((e) => byId(e.materialId))
+  return firstRead
+}
+
 const isBag = (v: unknown): v is BagItem[] =>
   Array.isArray(v) && v.every((x) => x && typeof x.materialId === 'string' && typeof x.seller === 'string')
 const isSent = (v: unknown): v is SentRequest[] =>
@@ -103,14 +187,60 @@ const qtyOf = (item: BagItem) => item.qty ?? defaultQty(sellerOf(item))
 
 /** Quick saves (wishlist), sample requests (sample bag) and sent requests, remembered in this browser. */
 export function SavedProvider({ children }: { children: ReactNode }) {
-  const [wishlist, setWishlist] = useStored(WISHLIST_KEY, isIds)
+  const [wishes, setWishes] = useState<WishEntry[]>(readWishes)
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishes))
+    } catch {
+      /* storage off: kept for this visit only */
+    }
+  }, [wishes])
+  const wishlist = useMemo(() => wishes.map((e) => e.materialId), [wishes])
   const [bag, setBag] = useStored(BAG_KEY, isBag)
   const [sent, setSent] = useStored(SENT_KEY, isSent)
 
-  const toggleWishlist = useCallback(
-    (id: string) => setWishlist((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id])),
-    [setWishlist],
+  const wishRef = useRef(wishes)
+  wishRef.current = wishes
+  const addWish = useCallback(
+    (id: string) => setWishes((cur) => (cur.some((e) => e.materialId === id) ? cur : [...cur, newWish(id)])),
+    [],
   )
+  const removeWish = useCallback((id: string) => {
+    const at = wishRef.current.findIndex((e) => e.materialId === id)
+    if (at < 0) return null
+    const entry = wishRef.current[at]
+    setWishes((cur) => cur.filter((e) => e.materialId !== id))
+    return { entry, at }
+  }, [])
+  const restoreWish = useCallback(
+    (entry: WishEntry, at: number) =>
+      setWishes((cur) => {
+        if (cur.some((e) => e.materialId === entry.materialId)) return cur
+        const next = [...cur]
+        next.splice(Math.min(at, next.length), 0, entry)
+        return next
+      }),
+    [],
+  )
+  const toggleWishlist = useCallback(
+    (id: string) => {
+      if (wishRef.current.some((e) => e.materialId === id)) removeWish(id)
+      else addWish(id)
+    },
+    [addWish, removeWish],
+  )
+  const updateWish = useCallback<Value['updateWish']>(
+    (id, patch) => setWishes((cur) => cur.map((e) => (e.materialId === id ? { ...e, ...patch } : e))),
+    [],
+  )
+  const clearWishlist = useCallback(() => {
+    setWishes([])
+    try {
+      window.localStorage.setItem(DEMO_KEY, 'cleared')
+    } catch {
+      /* storage off */
+    }
+  }, [])
   const addToBag = useCallback(
     (item: BagItem) =>
       setBag((cur) =>
@@ -150,8 +280,14 @@ export function SavedProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       wishlist,
+      wishes,
       inWishlist: (id: string) => wishlist.includes(id),
       toggleWishlist,
+      addWish,
+      removeWish,
+      restoreWish,
+      updateWish,
+      clearWishlist,
       bag,
       inBag: (materialId: string, seller: string, product?: string) =>
         bag.some((x) => same(x, materialId, seller, product)),
@@ -162,7 +298,7 @@ export function SavedProvider({ children }: { children: ReactNode }) {
       sent,
       sendBag,
     }),
-    [wishlist, toggleWishlist, bag, addToBag, removeFromBag, updateQty, sent, sendBag],
+    [wishlist, wishes, toggleWishlist, addWish, removeWish, restoreWish, updateWish, clearWishlist, bag, addToBag, removeFromBag, updateQty, sent, sendBag],
   )
   return <SavedContext.Provider value={value}>{children}</SavedContext.Provider>
 }

@@ -129,9 +129,9 @@ export const CommunityIcon = ({ size = 22 }: P) => (
   </svg>
 )
 
-/** a heart, for the Wishlist */
-export const HeartIcon = ({ size = 22 }: P) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+/** a heart, for the Wishlist; `filled` once saved */
+export const HeartIcon = ({ size = 22, filled = false }: P & { filled?: boolean }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} fill={filled ? 'currentColor' : 'none'}>
     <path d="M12 19.5s-7.5-4.4-7.5-9.7A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.2c0 5.3-7.5 9.7-7.5 9.7Z" />
   </svg>
 )

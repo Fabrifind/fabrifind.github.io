@@ -1,79 +1,121 @@
-/* The quiet hang tag in the bottom-right corner (desktop only). */
+/*
+ * The burgundy hang tag fixed to the bottom-right corner of every page.
+ * The link is a little bigger than the tag you see (PAD all round), so it's
+ * always easy to tap; the visible tag sits EDGE from the screen's edges.
+ */
 
 .wrap {
+  --edge: 24px;
+  --pad: 4px;
+  --rest: calc(var(--edge) - var(--pad) + env(safe-area-inset-bottom));
   position: fixed;
-  right: 24px;
-  bottom: calc(24px + env(safe-area-inset-bottom));
-  z-index: 19; /* just under the compare dock */
+  right: calc(var(--edge) - var(--pad));
+  /* the usual corner, or higher when something sits there (set from the component) */
+  bottom: max(var(--rest), var(--lift, 0px));
+  z-index: 19; /* just under the compare dock, which it never overlaps */
+  transition: bottom 0.35s var(--ease-out);
 }
 
-.tag {
-  position: relative;
+.link {
   display: block;
-  width: 96px;
-  height: 38px;
-  rotate: -5deg;
-  color: var(--accent);
+  padding: var(--pad);
+  min-width: 44px;
+  min-height: 44px;
   text-decoration: none;
-  border-radius: 6px;
-  filter: drop-shadow(0 6px 10px rgba(var(--text-color-rgb), 0.14));
-  transition: rotate 0.25s var(--ease-out), translate 0.25s var(--ease-out);
+  border-radius: 8px;
+  /* a very soft lift off the page (drop-shadow follows the notched shape) */
+  filter: drop-shadow(0 3px 6px rgba(var(--text-color-rgb), 0.16));
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s ease-out;
 }
 
-.tag:hover {
-  rotate: -1deg;
-  translate: 0 -2px;
-}
-
-.tag:focus-visible {
+.link:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 
-.shape {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.card {
-  fill: var(--white);
-  stroke: var(--line-color);
-  stroke-width: 1.2;
-  transition: stroke 0.2s;
-}
-
-.tag:hover .card,
-.tag:focus-visible .card {
-  stroke: var(--accent);
-}
-
-.word {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 26px;
-  right: 6px;
-  display: grid;
-  place-items: center;
+/* the tag itself: notched left end, a punched hole near it */
+.tag {
+  --hole: 13px; /* the hole's centre, from the left */
+  display: flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 14px 0 24px;
+  background: var(--accent);
+  color: var(--white);
   font-family: var(--font-headline-sans);
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 0 4px 4px 0;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  -webkit-mask: radial-gradient(circle at var(--hole) 50%, transparent 2.6px, #000 3.2px);
+  mask: radial-gradient(circle at var(--hole) 50%, transparent 2.6px, #000 3.2px);
+  /* it swings from the hole */
+  transform-origin: var(--hole) 50%;
+  transition:
+    transform 0.25s var(--ease-out),
+    background-color 0.2s,
+    color 0.2s;
 }
 
-/* phones and tablets: About lives in the menu instead */
-@media (max-width: 1000px) {
+.link:hover .tag,
+.link:focus-visible .tag {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+/* near the footer (which has its own About link): fades out and can't be clicked or tabbed to */
+.away .link {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease-out,
+    visibility 0s linear 0.2s;
+}
+
+.short {
+  display: none;
+}
+
+/* phones: smaller, just "About", closer to the edge */
+@media (max-width: 720px) {
   .wrap {
+    --edge: 16px;
+    --pad: 6px;
+  }
+
+  .tag {
+    --hole: 11px;
+    height: 32px;
+    padding: 0 12px 0 21px;
+    font-size: 12.5px;
+    clip-path: polygon(9px 0, 100% 0, 100% 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+  }
+
+  .long {
     display: none;
+  }
+
+  .short {
+    display: inline;
   }
 }
 
+/* no tilt or lift: just a slight colour change */
 @media (prefers-reduced-motion: reduce) {
-  .tag,
-  .card {
+  .wrap,
+  .link,
+  .away .link,
+  .tag {
     transition: none;
+  }
+
+  .link:hover .tag,
+  .link:focus-visible .tag {
+    transform: none;
+    background: var(--text-color);
   }
 }

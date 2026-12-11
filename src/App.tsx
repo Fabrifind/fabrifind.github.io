@@ -24,7 +24,7 @@ import { Footer } from './components/Footer/Footer'
 import { ModeToast } from './components/ModeToast/ModeToast'
 import { ModeProvider } from './mode/ModeContext'
 import { SavedProvider } from './saved/SavedContext'
-import { WishlistPage } from './pages/Saved'
+import { WishlistPage } from './pages/Wishlist'
 import { SampleBagPage } from './pages/SampleBag'
 import { SellersPage } from './pages/Sellers'
 import { AskProvider } from './ask/AskContext'
@@ -34,6 +34,8 @@ import { ProjectsProvider } from './projects/ProjectsContext'
 import { Community } from './pages/Community'
 import { CommunityProvider } from './community/CommunityContext'
 import { Chat } from './pages/Chat'
+import { Profile } from './pages/Profile'
+import { SignInGate } from './profile/Parts'
 
 /**
  * Not used any more (the blind is retired); kept with Blind and PullCord.
@@ -85,7 +87,7 @@ function Shell() {
   }, [])
   // the landing is plain white (image 1); other pages keep their dot grid
   useLayoutEffect(() => {
-    if (pathname === '/' || pathname === '/about') document.documentElement.dataset.plain = 'on'
+    if (pathname === '/' || pathname === '/about' || pathname === '/profile') document.documentElement.dataset.plain = 'on'
     else if (pathname !== '/chat') delete document.documentElement.dataset.plain
   }, [pathname])
   // while the welcome tag hangs, the page behind is blurred, faded and out of reach
@@ -110,15 +112,15 @@ function Shell() {
           <Route path="/" element={<Home />} />
           <Route path="/library" element={<Library />} />
           <Route path="/try-on" element={<TryOn />} />
-          <Route path="/projects" element={<Projects />} />
+          <Route path="/projects" element={<SignInGate what="projects"><Projects /></SignInGate>} />
           <Route path="/chat" element={<Chat />} />
           <Route path="/community" element={<Community />}>
             <Route path="post/:id" element={null} />
           </Route>
-          <Route path="/wishlist" element={<WishlistPage />} />
-          <Route path="/sample-bag" element={<SampleBagPage />} />
+          <Route path="/wishlist" element={<SignInGate what="wishlist"><WishlistPage /></SignInGate>} />
+          <Route path="/sample-bag" element={<SignInGate what="sample bag"><SampleBagPage /></SignInGate>} />
           <Route path="/about" element={<About />} />
-          <Route path="/profile" element={<ComingNext title="Profile" />} />
+          <Route path="/profile" element={<SignInGate what="profile"><Profile /></SignInGate>} />
           <Route path="/fitting-room" element={<Moved to="/try-on" />} />
           <Route path="/try-it-on" element={<Moved to="/try-on" />} />
           <Route path="/scrapbook" element={<Moved to="/projects" />} />
@@ -131,10 +133,11 @@ function Shell() {
       </main>
       <Footer />
       <Dock />
-      <AboutTag />
       </div>
       </LayoutGroup>
       </MotionConfig>
+      {/* outside the page layer, so the welcome tag's blur never moves it */}
+      <AboutTag />
       <ModeToast />
     </motion.div>
   )

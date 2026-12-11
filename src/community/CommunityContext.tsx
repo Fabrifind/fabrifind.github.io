@@ -78,6 +78,9 @@ type Toast = { id: number; text: string }
 
 type Value = {
   posts: (Post | MyPost)[]
+  /** your own posts and replies, newest post first (the profile's Activity tab) */
+  myPosts: MyPost[]
+  myReplies: MyReply[]
   repliesFor: (postId: string) => (Reply | MyReply)[]
   replyCount: (postId: string) => number
   authorOf: (item: Post | Reply) => Author
@@ -171,6 +174,8 @@ export function CommunityProvider({ children }: { children: ReactNode }) {
 
     return {
       posts,
+      myPosts: store.posts,
+      myReplies: store.replies,
       repliesFor: (postId) => replies.filter((r) => r.postId === postId),
       replyCount: (postId) => replies.filter((r) => r.postId === postId).length,
       authorOf,

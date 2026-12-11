@@ -259,6 +259,7 @@ export function AskFabrifind() {
       <motion.div className={styles.dock} {...reveal(0.18, { y: 10 })}>
         <form
           className={styles.composer}
+          data-corner-control /* the About corner tag steps up above it */
           onSubmit={(e) => {
             e.preventDefault()
             submit()

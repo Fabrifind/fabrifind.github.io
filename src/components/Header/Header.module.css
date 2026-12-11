@@ -494,6 +494,12 @@
 }
 
 .sheetIcon {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -511,6 +517,11 @@
   border-radius: 50%;
   background: var(--card-bg);
   color: var(--accent);
+}
+
+.sheetGear {
+  font-size: 19px;
+  line-height: 1;
 }
 
 .sheetCount {

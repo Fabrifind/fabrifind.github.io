@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { getMe, setMe } from '../../community/me'
 import { useWelcome } from '../../welcome/WelcomeContext'
 import { getTag, saveTag, useTag, type Role } from '../../welcome/tag'
 import { CheckIcon } from '../icons/icons'
@@ -11,9 +10,9 @@ import styles from './ViewSwitch.module.css'
  * mode, so Results, availability tags and material stories follow straight away.
  */
 
-type View = 'student' | 'brand'
+export type View = 'student' | 'brand'
 
-const VIEWS: { value: View; title: string; note: string }[] = [
+export const VIEWS: { value: View; title: string; note: string }[] = [
   { value: 'student', title: 'Design student', note: 'Full material story: how it’s made, how it behaves, all the data.' },
   { value: 'brand', title: 'Brand or designer', note: 'Bulk and small-cut availability, minimum orders, lead times.' },
 ]
@@ -30,14 +29,13 @@ export function useViewLabel() {
   }
 }
 
-function chooseView(v: View) {
+/** Also used by Profile › Preferences; the profile role follows through WelcomeContext. */
+export function chooseView(v: View) {
   const t = getTag()
   if (t.role !== v) {
     // the "working on" answers belong to the old role
     saveTag({ ...t, role: v, working: null, done: true, skipped: false })
   }
-  const me = getMe()
-  if (me) setMe({ ...me, role: v === 'student' ? 'student' : me.role === 'designer' ? 'designer' : 'brand' })
 }
 
 /** The heading, the two views and "Edit my answers". Arrow keys move between them. */

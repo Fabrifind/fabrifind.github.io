@@ -3,7 +3,9 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Lockup } from '../Brand/Logo'
 import { useSaved } from '../../saved/SavedContext'
-import { initialOf, useMe } from '../../community/me'
+import { signIn, signOut, useSignedIn } from '../../community/me'
+import { useProjects } from '../../projects/ProjectsContext'
+import { ProfileMenu } from './ProfileMenu'
 import { useWelcome } from '../../welcome/WelcomeContext'
 import { BagIcon, CloseIcon, HeartIcon, InfoIcon, MenuIcon, PersonIcon, TilesIcon } from '../icons/icons'
 import { AskPreview, CommunityPreview, LibraryPreview, TryOnPreview } from './Previews'
@@ -110,7 +112,11 @@ function PageItem({ page, fade }: { page: PageLink; fade: object }) {
 }
 
 function useIcons() {
-  const { wishlist, bag } = useSaved()
+  const saved = useSaved()
+  // signed out: no personal counts on the icons
+  const signedIn = useSignedIn()
+  const wishlist = signedIn ? saved.wishlist : []
+  const bag = signedIn ? saved.bag : []
   const count = (n: number) => (n > 0 ? `, ${n} ${n === 1 ? 'item' : 'items'}` : '')
   return [
     { to: '/wishlist', label: 'Wishlist', icon: <HeartIcon size={20} />, n: wishlist.length, aria: `Wishlist${count(wishlist.length)}` },
@@ -119,14 +125,6 @@ function useIcons() {
   ]
 }
 
-function ProfileBadge({ className }: { className: string }) {
-  const me = useMe()
-  return (
-    <NavLink to="/profile" className={className} aria-label={me ? `Profile, ${me.name}` : 'Profile'}>
-      {me ? <span aria-hidden="true">{initialOf(me.name)}</span> : <PersonIcon size={17} />}
-    </NavLink>
-  )
-}
 
 /**
  * The top bar on every page: the lockup (home) on the left; Library, Try It On,
@@ -138,6 +136,8 @@ export function Header() {
   const { short } = useViewLabel()
   const [viewOpen, setViewOpen] = useState(false)
   const icons = useIcons()
+  const signedIn = useSignedIn()
+  const { toast } = useProjects()
   const [solid, setSolid] = useState(false)
   const [menu, setMenu] = useState(false)
   const { pathname } = useLocation()
@@ -218,7 +218,7 @@ export function Header() {
               </li>
             ))}
             <li className={styles.badgeItem}>
-              <ProfileBadge className={styles.badge} />
+              <ProfileMenu />
               <ViewSwitch />
             </li>
           </motion.ul>
@@ -313,14 +313,59 @@ export function Header() {
                   </NavLink>
                 </li>
               ))}
-              <li>
-                <NavLink to="/profile" className={styles.sheetIcon}>
-                  <span className={styles.sheetGlyph} aria-hidden="true">
-                    <PersonIcon size={20} />
-                  </span>
-                  Profile
-                </NavLink>
-              </li>
+              {signedIn ? (
+                <>
+                  <li>
+                    <NavLink to="/profile" end className={styles.sheetIcon}>
+                      <span className={styles.sheetGlyph} aria-hidden="true">
+                        <PersonIcon size={20} />
+                      </span>
+                      Profile
+                    </NavLink>
+                  </li>
+                  <li>
+                    <Link to="/profile?tab=settings" className={styles.sheetIcon}>
+                      <span className={styles.sheetGlyph} aria-hidden="true">
+                        <span className={styles.sheetGear}>⚙</span>
+                      </span>
+                      Settings
+                    </Link>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      className={styles.sheetIcon}
+                      onClick={() => {
+                        setMenu(false)
+                        signOut()
+                        toast({ text: 'Signed out' })
+                      }}
+                    >
+                      <span className={styles.sheetGlyph} aria-hidden="true">
+                        <PersonIcon size={20} />
+                      </span>
+                      Sign out
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <li>
+                  <button
+                    type="button"
+                    className={styles.sheetIcon}
+                    onClick={() => {
+                      setMenu(false)
+                      signIn()
+                      toast({ text: 'Signed in as the demo account' })
+                    }}
+                  >
+                    <span className={styles.sheetGlyph} aria-hidden="true">
+                      <PersonIcon size={20} />
+                    </span>
+                    Sign in
+                  </button>
+                </li>
+              )}
               <li>
                 <NavLink to="/about" className={styles.sheetIcon}>
                   <span className={styles.sheetGlyph} aria-hidden="true">

@@ -1,0 +1,136 @@
+/* Avatar, the white dialog and the signed-out message: the landing's look. */
+
+.avatar {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--font-headline-sans);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ───────── dialog ───────── */
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: rgba(var(--text-color-rgb), 0.32);
+}
+
+.dialog {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  background: var(--white);
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -28px rgba(var(--text-color-rgb), 0.5);
+  font-family: var(--font-headline-sans);
+  color: var(--text-color);
+}
+
+.small {
+  width: min(440px, 100%);
+}
+
+@media (max-width: 720px) {
+  .scrim {
+    padding: 0;
+  }
+  .dialog:not(.small) {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-radius: 0;
+  }
+}
+
+/* ───────── signed out ───────── */
+
+.gate {
+  width: min(560px, 100%);
+  margin: 0 auto;
+  padding: clamp(64px, 14vh, 140px) var(--gutter) 120px;
+  text-align: center;
+  font-family: var(--font-headline-sans);
+  color: var(--text-color);
+}
+
+.gateIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  color: var(--accent);
+}
+
+.gateTitle {
+  margin: 22px 0 0;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 450;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.serif {
+  font-family: var(--font-headline-serif);
+  font-style: italic;
+  font-weight: 440;
+  font-size: 1.16em;
+  font-variation-settings: 'opsz' var(--headline-serif-opsz);
+  color: var(--accent);
+}
+
+.gateText {
+  margin: 14px 0 28px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.gateNote {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--small-text);
+}
+
+.solidBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 28px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.solidBtn:hover {
+  background: var(--text-color);
+  border-color: var(--text-color);
+}
+
+.solidBtn:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+}

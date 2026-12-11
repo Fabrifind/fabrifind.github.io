@@ -1,0 +1,117 @@
+/* The profile badge's menu, and "Sign in" when signed out. */
+
+.wrap {
+  position: relative;
+  margin-left: 8px;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.badge:hover,
+.badge[aria-expanded='true'] {
+  box-shadow: 0 0 0 3px rgba(var(--soft-fill-rgb), 1);
+}
+
+.badge:focus-visible,
+.item:focus-visible,
+.signIn:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* right edge lines up with the badge; sits below the "Viewing as" caption */
+.menu {
+  position: absolute;
+  top: calc(100% + 26px);
+  right: -6px;
+  z-index: 7;
+  width: 220px;
+  padding: 8px;
+  background: var(--white);
+  border: 1px solid rgba(var(--line-color-rgb), 0.7);
+  border-radius: 16px;
+  box-shadow: 0 22px 40px -18px rgba(var(--text-color-rgb), 0.28);
+  font-family: var(--font-headline-sans);
+}
+
+.who {
+  margin: 4px 10px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--small-text);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--card-bg);
+  color: var(--accent);
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  margin: 6px 4px;
+  background: rgba(var(--line-color-rgb), 0.6);
+}
+
+.signIn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  margin-left: 8px;
+  padding: 0 14px 0 4px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--white);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.signIn:hover {
+  background: var(--card-bg);
+}
+
+.signInIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--soft-fill);
+}

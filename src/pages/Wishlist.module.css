@@ -1,0 +1,724 @@
+/* /wishlist: the landing's look. White, burgundy accent, Manrope throughout, Bodoni Moda italic
+   only for the accent word of the heading. */
+
+.page {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: clamp(40px, 7vh, 80px) var(--gutter) 150px; /* room for the compare tray */
+  font-family: var(--font-headline-sans);
+  color: var(--text-color);
+}
+
+/* ───────── top ───────── */
+
+.top {
+  text-align: center;
+}
+
+.label {
+  margin: 0 0 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--small-text);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-headline-sans);
+  font-size: clamp(30px, 3.6vw, 54px);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+}
+
+/* Bodoni sits larger to match the sans's height (as on the landing) */
+.serif {
+  font-family: var(--font-headline-serif);
+  font-style: italic;
+  font-weight: 440;
+  font-size: 1.16em;
+  font-variation-settings: 'opsz' var(--headline-serif-opsz);
+  letter-spacing: -0.005em;
+  color: var(--accent);
+}
+
+.meta {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--small-text);
+}
+
+/* "2 updates since your last visit" */
+.updates {
+  width: min(640px, 100%);
+  margin: clamp(26px, 4vh, 36px) auto 0;
+  padding: 16px 22px 12px;
+  background: var(--card-bg);
+  border: 1px solid rgba(var(--line-color-rgb), 0.6);
+  border-radius: 6px;
+  text-align: left;
+}
+
+.updatesTitle {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.updateList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.update {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px dashed rgba(var(--line-color-rgb), 0.6);
+  background: none;
+  font: inherit;
+  font-size: 14.5px;
+  text-align: left;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.updateList li:last-child .update {
+  border-bottom: 0;
+}
+
+.updateText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.update strong {
+  font-weight: 650;
+}
+
+.update:hover {
+  color: var(--accent);
+}
+
+.updateDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ───────── toolbar ───────── */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-top: clamp(36px, 6vh, 56px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(var(--line-color-rgb), 0.5);
+}
+
+.filter {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+
+/* the shared tabs centre themselves; here they line up on the left, and are 44px to tap */
+.filter > div {
+  justify-content: flex-start;
+}
+
+.filter [role='tab'] {
+  min-height: 44px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.sortLabel {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--small-text);
+}
+
+.sort select {
+  min-height: 44px;
+  padding: 0 34px 0 14px;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
+  background: var(--page-bg)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23800020' stroke-width='1.4'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+  appearance: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.compareBtn,
+.solid,
+.smallSolid {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--white);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.compareBtn:disabled {
+  border-color: var(--line-color);
+  background: var(--page-bg);
+  color: var(--small-text);
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.sort select:focus-visible,
+.compareBtn:focus-visible,
+.solid:focus-visible,
+.smallSolid:focus-visible,
+.smallLine:focus-visible,
+.action:focus-visible,
+.textBtn:focus-visible,
+.update:focus-visible,
+.pickerItem:focus-visible,
+.gotIt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ───────── the grid ───────── */
+
+.grid {
+  list-style: none;
+  margin: clamp(36px, 5vh, 48px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(36px, 4vw, 52px) clamp(20px, 2.4vw, 32px);
+}
+
+.slot {
+  min-width: 0;
+  outline: none;
+  scroll-margin-top: calc(var(--top-space) + 16px);
+}
+
+/* an open "Move to project" picker sits above the next row of cards */
+.slot:has(.picker) {
+  position: relative;
+  z-index: 10;
+}
+
+.slot:focus-visible {
+  outline: 2px dashed var(--accent);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+.wish {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* cards in a row grow to the same height, so the extras under them line up */
+.wish > article {
+  flex: 1 1 auto;
+  height: auto;
+}
+
+.extra {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 0 2px;
+}
+
+.ago {
+  margin: 0;
+  font-size: 12px;
+  color: var(--small-text);
+}
+
+.noteWrap {
+  position: relative;
+}
+
+.note {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px dashed var(--line-color);
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-color);
+  resize: vertical;
+}
+
+.note::placeholder {
+  color: rgba(var(--accent-rgb), 0.55);
+}
+
+.note:hover {
+  border-color: var(--accent);
+}
+
+.note:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--card-bg);
+}
+
+.noteSaved {
+  position: absolute;
+  right: 8px;
+  bottom: -17px;
+  font-size: 11px;
+  color: var(--small-text);
+}
+
+.avail {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-color);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
+  background: var(--page-bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.action:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(var(--soft-fill-rgb), 0.5);
+}
+
+.actionMain {
+  border-color: var(--accent);
+}
+
+.action:disabled {
+  border-style: dashed;
+  color: var(--small-text);
+  cursor: default;
+}
+
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  min-height: 44px;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.pick input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.pick:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ───────── the alert tag hung from the card's top corner ───────── */
+
+.tag {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  left: -10px;
+  max-width: calc(100% - 44px);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding: 6px 12px 6px 24px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  /* the notched end on the left, like a swing tag */
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+  filter: drop-shadow(0 2px 3px rgba(var(--text-color-rgb), 0.2));
+  cursor: default;
+}
+
+/* the punched hole */
+.tagHole {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--page-bg);
+  box-shadow: inset 0 0 0 1px rgba(var(--text-color-rgb), 0.25);
+}
+
+.gotIt {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(var(--white-rgb), 0.7);
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--white);
+  cursor: pointer;
+}
+
+/* a 44px tap area around the small link */
+.gotIt::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+
+.gotIt:focus-visible {
+  outline-color: var(--white);
+}
+
+/* ───────── move to project ───────── */
+
+.move {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+}
+
+.move > .action {
+  flex: 1 1 auto;
+}
+
+.picker {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(280px, 86vw);
+  padding: 14px;
+  background: var(--page-bg);
+  border: 1px solid var(--line-color);
+  border-radius: 8px;
+  box-shadow: 0 16px 34px -16px rgba(var(--text-color-rgb), 0.4);
+}
+
+.pickerTitle {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--small-text);
+}
+
+.pickerAsk {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.pickerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.pickerItem {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.pickerItem:hover {
+  background: rgba(var(--soft-fill-rgb), 0.6);
+}
+
+.pickerNew {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pickerForm {
+  margin: 0;
+}
+
+.pickerInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-color);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.pickerInput:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.pickerRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.smallSolid {
+  padding: 0 18px;
+}
+
+.smallSolid:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.smallLine {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--page-bg);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* ───────── links, empty states ───────── */
+
+.textBtn {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.noneHere {
+  margin: clamp(48px, 8vh, 80px) 0;
+  text-align: center;
+  font-size: 16px;
+}
+
+.noneHere p {
+  margin: 0 0 4px;
+}
+
+.clear {
+  margin: clamp(56px, 8vh, 80px) 0 0;
+  text-align: center;
+}
+
+.clear .textBtn {
+  font-size: 12.5px;
+  color: var(--small-text);
+}
+
+.empty {
+  margin: clamp(48px, 8vh, 80px) auto 0;
+  text-align: center;
+}
+
+/* a few soft swatch outlines */
+.outlines {
+  position: relative;
+  width: 180px;
+  height: 120px;
+  margin: 0 auto 28px;
+}
+
+.outlines span {
+  position: absolute;
+  top: 14px;
+  width: 78px;
+  height: 92px;
+  border: 1.5px dashed var(--line-color);
+  border-radius: 4px;
+  background: rgba(var(--soft-fill-rgb), 0.25);
+}
+
+.outlines span:nth-child(1) {
+  left: 8px;
+  transform: rotate(-9deg);
+}
+
+.outlines span:nth-child(2) {
+  left: 51px;
+  top: 4px;
+  z-index: 1;
+  background: var(--card-bg);
+}
+
+.outlines span:nth-child(3) {
+  right: 8px;
+  transform: rotate(8deg);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.emptyText {
+  margin: 10px 0 26px;
+  font-size: 15px;
+  color: var(--small-text);
+}
+
+.solid {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 28px;
+  text-decoration: none;
+}
+
+.solid:hover {
+  opacity: 0.9;
+}
+
+/* ───────── narrower screens ───────── */
+
+@media (max-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* phones: filter on its own row, sort and compare below */
+@media (max-width: 720px) {
+  .toolbar {
+    flex-direction: column;
+    flex-wrap: nowrap; /* a wrapping column would grow as wide as all the tabs */
+    align-items: stretch;
+  }
+  .filter {
+    flex: none;
+  }
+  .tools {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .sort {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .sort select {
+    width: 100%;
+    padding: 0 30px 0 12px;
+    background-position: right 12px center;
+    font-size: 13px;
+  }
+  .compareBtn {
+    flex: 1 1 auto;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .sortLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}

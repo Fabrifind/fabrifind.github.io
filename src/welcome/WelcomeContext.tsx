@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { useReducedMotion } from 'framer-motion'
 import { useMode } from '../mode/ModeContext'
 import { getTag, saveTag, useTag, type Tag } from './tag'
+import { syncRoleToView } from '../community/me'
 
 /**
  * The welcome swatch tag and the logo hand-off after it.
@@ -57,9 +58,13 @@ export function WelcomeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
-  // the role picks the browsing mode for Results and material pages
+  // the role picks the browsing mode for Results and material pages, and the profile role
   useEffect(() => {
-    if (tag.role === 'student' || tag.role === 'brand') setMode(tag.role, { quiet: true })
+    if (tag.role === 'student' || tag.role === 'brand') {
+      setMode(tag.role, { quiet: true })
+      // "Viewing as" and the profile role are one setting
+      syncRoleToView(tag.role)
+    }
   }, [tag.role, setMode])
 
   const openTag = useCallback((step = 1) => {
