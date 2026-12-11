@@ -32,6 +32,14 @@ main {
   padding-bottom: var(--float-space);
 }
 
+/* /chat fills the screen under the header; only its message lists scroll */
+:root[data-chat='on'] main {
+  padding-bottom: 0;
+}
+:root[data-chat='on'] body {
+  overflow: hidden;
+}
+
 button,
 input {
   font: inherit;

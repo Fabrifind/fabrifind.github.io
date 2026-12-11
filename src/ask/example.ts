@@ -108,7 +108,7 @@ Prices were last checked on 3 November 2026, so confirm with the seller before y
 
 const ERI: ExampleTurn[] = [
   {
-    question: 'I’m making a festive kurta and want a silk that isn’t shiny. Any ideas?',
+    question: 'I want a silk for a kurta that isn’t shiny.',
     answer: `Eri silk is worth a look: it’s the matte, textured silk in the Fabrifind library, rather than a glossy one.
 
 - **The look:** matte, slubby, soft and warm to the touch. It’s spun like wool instead of reeled, which gives it that texture [Material Data] [1][3]
@@ -208,5 +208,4 @@ export const EXAMPLES: Example[] = [
   { id: 'eri', title: 'A festive kurta in eri silk', turns: ERI },
 ]
 
-export const EXAMPLE_FREE_TEXT_REPLY =
-  'This is the example conversation, so I can only answer the prepared questions for now. Once Ask Fabrifind is connected to its AI service, you can ask me anything about materials.'
+export const EXAMPLE_FREE_TEXT_REPLY = 'I can only answer the prepared questions in this demo for now. Try one of these:'

@@ -1,19 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, type KeyboardEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { useReveal } from '../intro/reveal'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useAsk } from '../ask/AskContext'
-import { AnswerBody } from '../ask/AnswerBody'
+import { AnswerActions, AnswerBody } from '../ask/AnswerBody'
+import { EXAMPLE_FREE_TEXT_REPLY } from '../ask/example'
 import type { Stage } from '../ask/api'
-import { EnterIcon } from '../components/icons/icons'
+import { Wordmark } from '../components/Wordmark/Wordmark'
+import { ChatComposer } from '../components/ChatComposer/ChatComposer'
+import markSvg from '../assets/brand/fabrifind-mark.svg'
 import styles from './AskFabrifind.module.css'
-
-const SUGGESTIONS = [
-  'Compare hemp and cotton for a relaxed summer shirt',
-  'Is Tencel actually more sustainable than viscose?',
-  'What GSM linen works for tailored trousers?',
-  'Where can I source eri silk in India in small quantities?',
-]
 
 const STAGE_TEXT: Record<Stage, string> = {
   library: 'Checking the Fabrifind library…',
@@ -22,269 +15,161 @@ const STAGE_TEXT: Record<Stage, string> = {
   web: 'Searching the web for more evidence…',
 }
 
+const GREETING =
+  'Hello! Tell me what you’re designing, or ask about any fabric: its feel and drape, GSM, how it’s made, its environmental trade-offs, or where to buy it in India.'
+
+const mask = { WebkitMaskImage: `url("${markSvg}")`, maskImage: `url("${markSvg}")` }
+
+/** The swirl beside each Fabrifind message. */
+const Avatar = () => <span className={styles.avatar} style={mask} aria-hidden="true" />
+
 /**
- * /chat: Ask Fabrifind, reached from the envelope in the top bar. The conversation
- * lives in AskProvider (and on the server), so leaving and coming back keeps it.
+ * The Ask Fabrifind side of /chat: the spinning swirl and "Ask Fabrifind" (large on a new
+ * conversation, smaller once it has started), the conversation, quick replies, and the input.
+ * Conversations live in AskProvider, so leaving and coming back keeps them.
  */
 export function AskFabrifind() {
-  const reveal = useReveal()
-  const navigate = useNavigate()
-  const {
-    status,
-    statusError,
-    messages,
-    pending,
-    error,
-    draft,
-    setDraft,
-    send,
-    retry,
-    dismissError,
-    newConversation,
-    exampleMode,
-    nextExample,
-    exampleChoices,
-    startExample,
-  } = useAsk()
+  const { messages, pending, busy, error, draft, setDraft, send, retry, dismissError, activeId, quickReplies } = useAsk()
   const input = useRef<HTMLTextAreaElement>(null)
-  const end = useRef<HTMLDivElement>(null)
+  const scroller = useRef<HTMLDivElement>(null)
   const started = messages.length > 0 || pending !== null || error !== null
 
-  // the plain cream page (no dot grid) is set by pages/Chat.tsx for both tabs
-
-  // ("Ask for a quote" links, ?material=…&seller=…, now open the Messages tab instead: see pages/Chat.tsx)
   useEffect(() => {
-    input.current?.focus({ preventScroll: true })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    if (window.matchMedia('(pointer: fine)').matches) input.current?.focus({ preventScroll: true })
+  }, [activeId])
 
+  // a different conversation opens at its latest message
   useLayoutEffect(() => {
-    if (started) end.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
-  }, [messages.length, pending?.text, error, started])
+    const el = scroller.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [activeId])
 
+  // new messages glide into view
   useLayoutEffect(() => {
-    const el = input.current
-    if (!el) return
-    el.style.height = 'auto'
-    el.style.height = `${Math.min(el.scrollHeight, 160)}px`
-  }, [draft])
-
-  const offline = statusError ?? (status && !status.configured ? { code: 'not_configured', message: '' } : null)
+    const el = scroller.current
+    if (el && started) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
+  }, [messages.length, pending?.text, pending?.stage, error, started])
 
   const submit = () => {
-    if (!draft.trim() || pending) return
+    if (!draft.trim() || busy) return
     send(draft)
-    input.current?.focus()
   }
-  const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-      e.preventDefault()
-      submit()
-    }
-  }
-  const back = () => {
-    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0
-    if (idx > 0) navigate(-1)
-    else navigate('/')
-  }
+
+  /** the question each answer replies to, for saving it with the answer */
+  const questionFor = (i: number) => (i > 0 && messages[i - 1].role === 'user' ? messages[i - 1].text : undefined)
 
   return (
     <section className={styles.page} aria-labelledby="ask-title">
-      <motion.div className={styles.top} {...reveal(0, { y: 6 })}>
-        <button type="button" className={styles.textBtn} onClick={back}>
-          ← back
-        </button>
-        {started && (
-          <button type="button" className={styles.textBtn} onClick={newConversation}>
-            + new conversation
-          </button>
-        )}
-      </motion.div>
+      <div ref={scroller} className={styles.scroll}>
+        <header className={`${styles.hero} ${started ? styles.heroSmall : ''}`}>
+          <span className={styles.spin} style={mask} aria-hidden="true" />
+          <h1 id="ask-title" className={styles.title} aria-label="Ask Fabrifind">
+            <span className={styles.ask} aria-hidden="true">
+              Ask
+            </span>
+            <Wordmark className={styles.word} />
+          </h1>
+        </header>
 
-      <motion.header className={`${styles.head} ${started ? styles.headSmall : ''}`} {...reveal(0.05, { y: 10 })}>
-        <h1 id="ask-title" className={styles.title}>
-          Ask <em>Fabrifind</em>
-        </h1>
-        {!started && (
-          <p className={styles.lede}>
-            A material knowledge companion for designers. Answers draw on the Fabrifind library first, then curated
-            research, then live web research when needed, and every source is shown.
-          </p>
-        )}
-      </motion.header>
+        <div className={styles.thread} role="log" aria-live="polite" aria-label="Conversation">
+          <div className={`${styles.row} ${styles.bot}`}>
+            <Avatar />
+            <div className={styles.bubble}>
+              <p>{GREETING}</p>
+            </div>
+          </div>
 
-      {exampleMode && (
-        <div className={styles.notice} role="status">
-          <strong>Example conversation.</strong> Ask Fabrifind isn’t connected to its AI service yet, so this shows a
-          prepared conversation. Every answer was written in advance from the Fabrifind library and the sources it cites.
-          Follow the suggested questions to see how it works.
-        </div>
-      )}
+          {messages.map((m, i) =>
+            m.role === 'user' ? (
+              <div key={m.id} className={`${styles.row} ${styles.user}`}>
+                <p className={styles.bubble}>{m.text}</p>
+              </div>
+            ) : (
+              <div key={m.id} className={`${styles.row} ${styles.bot}`}>
+                <Avatar />
+                <div className={styles.botCol}>
+                  <div className={styles.bubble}>
+                    <AnswerBody msg={m} />
+                  </div>
+                  {m.text !== EXAMPLE_FREE_TEXT_REPLY && <AnswerActions msg={m} question={questionFor(i)} />}
+                </div>
+              </div>
+            ),
+          )}
 
-      {offline && !exampleMode && (
-        <div className={styles.notice} role="status">
-          {offline.code === 'not_configured' ? (
-            <>
-              <strong>Ask Fabrifind isn’t connected to its AI service yet.</strong> Add <code>ANTHROPIC_API_KEY</code> to
-              the <code>.env</code> file next to <code>package.json</code>, then restart the server.
-            </>
-          ) : (
-            <>{offline.message}</>
+          {(pending || error) && (
+            <div className={`${styles.row} ${styles.user}`}>
+              <p className={styles.bubble}>{pending?.text ?? error?.text}</p>
+            </div>
+          )}
+
+          {pending && (
+            <div className={`${styles.row} ${styles.bot}`}>
+              <Avatar />
+              <div className={`${styles.bubble} ${styles.loading}`} role="status">
+                <span className={styles.dots} aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                {STAGE_TEXT[pending.stage]}
+              </div>
+            </div>
+          )}
+
+          {error && !pending && (
+            <div className={`${styles.row} ${styles.bot}`}>
+              <Avatar />
+              <div className={styles.botCol}>
+                <div className={styles.bubble} role="alert">
+                  <p>{error.message}</p>
+                </div>
+                <div className={styles.actions}>
+                  <button type="button" className={styles.action} onClick={retry}>
+                    Try again
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.action}
+                    onClick={() => {
+                      setDraft(error.text)
+                      dismissError()
+                      input.current?.focus()
+                    }}
+                  >
+                    Edit question
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {!busy && !error && quickReplies.length > 0 && (
+            <ul className={styles.quick} aria-label="Suggested questions">
+              {quickReplies.map((q) => (
+                <li key={q}>
+                  <button type="button" className={styles.reply} onClick={() => send(q)}>
+                    {q}
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
-      )}
-
-      <div className={styles.thread} role="log" aria-live="polite" aria-label="Conversation">
-        {!started && (
-          <motion.div className={`${styles.msg} ${styles.bot}`} {...reveal(0.1, { y: 10 })}>
-            <span className={styles.who}>Fabrifind</span>
-            <div className={styles.card}>
-              <p>
-                Hello! Tell me what you’re designing, or ask about any fabric: its feel and drape, GSM, how it’s
-                made, its environmental trade-offs, or where to buy it in India.
-              </p>
-            </div>
-          </motion.div>
-        )}
-
-        {messages.map((m) =>
-          m.role === 'user' ? (
-            <div key={m.id} className={`${styles.msg} ${styles.user}`}>
-              <span className={styles.who}>You</span>
-              <p className={styles.bubble}>{m.text}</p>
-            </div>
-          ) : (
-            <div key={m.id} className={`${styles.msg} ${styles.bot}`}>
-              <span className={styles.who}>
-                Fabrifind{m.example && <span className={styles.exampleTag}>example</span>}
-              </span>
-              <div className={styles.card}>
-                <AnswerBody msg={m} />
-              </div>
-            </div>
-          ),
-        )}
-
-        {(pending || error) && (
-          <div className={`${styles.msg} ${styles.user}`}>
-            <span className={styles.who}>You</span>
-            <p className={styles.bubble}>{pending?.text ?? error?.text}</p>
-          </div>
-        )}
-
-        {pending && (
-          <div className={`${styles.msg} ${styles.bot}`}>
-            <span className={styles.who}>Fabrifind</span>
-            <div className={`${styles.card} ${styles.loading}`}>
-              <span className={styles.dots} aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </span>
-              {STAGE_TEXT[pending.stage]}
-            </div>
-          </div>
-        )}
-
-        {error && !pending && (
-          <div className={`${styles.msg} ${styles.bot}`}>
-            <span className={styles.who}>Fabrifind</span>
-            <div className={`${styles.card} ${styles.errorCard}`} role="alert">
-              <p>{error.message}</p>
-              <div className={styles.errorActions}>
-                <button type="button" className={styles.textBtn} onClick={retry}>
-                  try again
-                </button>
-                <button
-                  type="button"
-                  className={styles.textBtn}
-                  onClick={() => {
-                    setDraft(error.text)
-                    dismissError()
-                    input.current?.focus()
-                  }}
-                >
-                  edit question
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {exampleMode && !pending && (
-          <div className={styles.next}>
-            {nextExample && (
-              <>
-                <span className={styles.nextLabel}>Next question</span>
-                <button type="button" className={styles.suggestion} onClick={() => send(nextExample)}>
-                  {nextExample}
-                </button>
-              </>
-            )}
-            {exampleChoices.length > 0 && (
-              <>
-                <span className={styles.nextLabel}>
-                  {started ? 'That’s the end of this example. Try another' : 'Choose an example'}
-                </span>
-                {exampleChoices.map((c) => (
-                  <button key={c.id} type="button" className={styles.suggestion} onClick={() => startExample(c.id)}>
-                    <span className={styles.exampleTitle}>{c.title}</span>
-                    {c.question}
-                  </button>
-                ))}
-              </>
-            )}
-            {started && !nextExample && (
-              <button type="button" className={styles.textBtn} onClick={newConversation}>
-                back to the start
-              </button>
-            )}
-          </div>
-        )}
-
-        {!started && !exampleMode && (
-          <motion.ul className={styles.suggestions} aria-label="Suggested questions" {...reveal(0.14, { y: 10 })}>
-            {SUGGESTIONS.map((q) => (
-              <li key={q}>
-                <button type="button" className={styles.suggestion} onClick={() => send(q)}>
-                  {q}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-        <div ref={end} className={styles.end} />
       </div>
 
-      <motion.div className={styles.dock} {...reveal(0.18, { y: 10 })}>
-        <form
-          className={styles.composer}
-          data-corner-control /* the About corner tag steps up above it */
-          onSubmit={(e) => {
-            e.preventDefault()
-            submit()
-          }}
-        >
-          <label htmlFor="ask-input" className={styles.srOnly}>
-            Ask Fabrifind a question
-          </label>
-          <textarea
-            id="ask-input"
-            ref={input}
-            rows={1}
-            value={draft}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={onKey}
-            placeholder="Ask about any material..."
-            className={styles.input}
-            maxLength={2000}
-          />
-          <button type="submit" className={styles.send} disabled={!draft.trim() || !!pending} aria-label="Send">
-            <EnterIcon />
-          </button>
-        </form>
-        <p className={styles.fine}>Enter to send · Shift + Enter for a new line · check samples with sellers before ordering</p>
-      </motion.div>
+      <ChatComposer
+        ref={input}
+        id="ask-input"
+        label="Ask Fabrifind a question"
+        value={draft}
+        onChange={setDraft}
+        onSubmit={submit}
+        placeholder="Message Fabrifind…"
+        busy={busy}
+        note="Every answer shows its sources · check samples with sellers before ordering"
+        photo
+      />
     </section>
   )
 }

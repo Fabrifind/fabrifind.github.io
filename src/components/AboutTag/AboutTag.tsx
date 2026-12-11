@@ -97,7 +97,7 @@ export function AboutTag() {
 
   const trayOpen = pathname !== '/compare' && ids.length > 0
   const welcome = phase === 'tag' || phase === 'forming'
-  const shown = !welcome && pathname !== '/about'
+  const shown = !welcome && pathname !== '/about' && pathname !== '/chat'
   const { lift, footer } = usePlace(el, trayOpen, pathname)
 
   return (

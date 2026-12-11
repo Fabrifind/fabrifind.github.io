@@ -131,8 +131,9 @@ function Shell() {
           <Route path="*" element={<ComingNext title="Lost a thread" />} />
         </Routes>
       </main>
-      <Footer />
-      <Dock />
+      {/* the chat fills the screen: no footer or pinned tray under it */}
+      {pathname !== '/chat' && <Footer />}
+      {pathname !== '/chat' && <Dock />}
       </div>
       </LayoutGroup>
       </MotionConfig>
