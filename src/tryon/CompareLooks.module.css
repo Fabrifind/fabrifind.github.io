@@ -56,10 +56,10 @@
 .title {
   margin: 0;
   text-align: center;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: clamp(28px, 3.4vw, 40px);
-  letter-spacing: var(--display-tracking);
+  letter-spacing: var(--brand-tracking);
 }
 
 /* two magazine pages with a stitched gutter between them */
@@ -100,9 +100,8 @@
 .number {
   display: block;
   margin-bottom: 6px;
-  font-family: var(--font-display-italic);
-  font-weight: var(--display-weight);
-  font-style: italic;
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 18px;
   color: var(--wine);
   text-align: center;

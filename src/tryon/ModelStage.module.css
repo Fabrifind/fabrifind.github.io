@@ -83,8 +83,8 @@
   border: 1px dashed var(--line-color);
   border-radius: 50%;
   background: rgba(var(--paper-rgb), 0.82);
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-ui);
+  font-weight: 400;
   font-size: 22px;
   line-height: 1;
   color: var(--ink);

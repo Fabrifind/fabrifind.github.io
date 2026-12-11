@@ -16,7 +16,7 @@
 
 .note {
   margin: 14px 0 0;
-  font-family: var(--font-note);
+  font-family: var(--font-ui);
   font-size: 16px;
   color: var(--wine);
 }
@@ -71,17 +71,17 @@
 
 .title {
   margin: 6px 0 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: clamp(36px, 5vw, 58px);
   line-height: 1.08;
-  letter-spacing: var(--display-tracking);
+  letter-spacing: var(--brand-tracking);
 }
 
 .lead {
   margin: 12px 0 0;
   max-width: 36ch;
-  font-family: var(--font-note);
+  font-family: var(--font-ui);
   font-size: 15.5px;
   line-height: 1.45;
   color: var(--ink);

@@ -5,7 +5,7 @@
   width: min(1280px, 100%);
   margin: 0 auto;
   padding: clamp(40px, 7vh, 80px) var(--gutter) 150px; /* room for the compare tray */
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
   color: var(--text-color);
 }
 
@@ -26,17 +26,17 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-brand);
   font-size: clamp(30px, 3.6vw, 54px);
-  font-weight: 450;
+  font-weight: var(--brand-light);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--brand-tracking);
   color: var(--text-color);
 }
 
 /* Bodoni sits larger to match the sans's height (as on the landing) */
 .serif {
-  font-family: var(--font-headline-serif);
+  font-family: var(--font-accent);
   font-style: italic;
   font-weight: 440;
   font-size: 1.16em;

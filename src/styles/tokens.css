@@ -214,9 +214,15 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* ── Hero headline fonts: closest matches to the two halves of the logo (loaded in fonts.css) ── */
-  --font-headline-sans: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
-  --font-headline-serif: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', Georgia, serif;
+  /* ── Type: exactly four fonts, each with one job (loaded in fonts.css) ── */
+  --font-brand: 'Manrope Variable', 'Helvetica Neue', Arial, sans-serif; /* landing hero; page headings 28px+ */
+  --font-accent: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', Georgia, serif; /* italic accents only */
+  --font-ui: 'DM Sans Variable', 'Helvetica Neue', Arial, sans-serif; /* everything people read and use */
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive; /* handwritten asides, 6 words or fewer */
+  --brand-light: 300; /* Manrope Light: page headings */
+  --brand-small: 450; /* a touch bolder, for small Manrope text: swatch-card names, material-page block titles, and every price */
+  --brand-tracking: -0.015em;
+  --script-scale: 1.25;
   --headline-serif-opsz: 11; /* Bodoni Moda's small-text optical size: sturdier thin strokes, closest to the logo's "find" */
 }
 

@@ -20,8 +20,8 @@
   margin: 0;
   padding: 0 24px;
   text-align: center;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-ui);
+  font-weight: 700;
   font-size: clamp(26px, 4vw, 44px);
   color: var(--ink);
 }

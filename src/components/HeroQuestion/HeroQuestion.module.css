@@ -1,8 +1,8 @@
 .question {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--display-tracking);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
+  letter-spacing: var(--brand-tracking);
   font-size: clamp(30px, 3.8vw, 52px);
   line-height: 1.1;
   text-align: center;
@@ -18,7 +18,9 @@
 }
 
 .question em {
-  font-family: var(--font-display-italic);
+  font-family: var(--font-accent);
+  font-variation-settings: 'opsz' var(--headline-serif-opsz);
+  font-weight: 400;
   font-style: italic;
   color: var(--wine);
   padding-right: 0.04em;

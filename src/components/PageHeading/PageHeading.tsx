@@ -3,7 +3,7 @@ import styles from './PageHeading.module.css'
 
 type Props = { script: string; title: ReactNode; id?: string; as?: 'h1' | 'h2'; align?: 'left' | 'centre' }
 
-/** A small script line over a serif title, as on the landing. */
+/** A small script line over a page title (Manrope Light). */
 export function PageHeading({ script, title, id, as: H = 'h2', align = 'centre' }: Props) {
   return (
     <header className={`${styles.heading} ${align === 'left' ? styles.left : ''}`}>

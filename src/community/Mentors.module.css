@@ -25,8 +25,9 @@
 .rowLabel {
   flex: none;
   width: 74px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--small-text);
@@ -61,9 +62,9 @@
   padding: 2px 9px;
   border: 1px dashed var(--sage-deep);
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   color: var(--sage-text);
 }
 
@@ -97,8 +98,8 @@
 }
 .name {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 22px;
 }
 .name button {
@@ -160,9 +161,9 @@
   margin: 12px 0 0;
   padding: 6px 10px;
   background: rgba(var(--sage-rgb), 0.55);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 12px;
-  letter-spacing: 0.04em;
   color: var(--ink);
 }
 
@@ -181,7 +182,8 @@
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 12.5px;
 }
 .mono:disabled {

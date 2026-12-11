@@ -43,8 +43,8 @@
   border: 0;
   background: transparent;
   padding: 12px 0 12px 2px;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-ui);
+  font-weight: 400;
   font-size: clamp(19px, 2vw, 24px);
   color: var(--ink);
   outline: none;
@@ -194,7 +194,7 @@ textarea.input {
 
 .polaroid figcaption {
   margin-top: 5px;
-  font-family: var(--font-note);
+  font-family: var(--font-ui);
   font-size: 10px;
   line-height: 1.15;
   text-align: center;

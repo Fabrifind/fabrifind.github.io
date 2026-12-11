@@ -16,9 +16,9 @@
 
 .title {
   margin: 2px 0 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: clamp(32px, 4.2vw, 52px);
   line-height: 1.08;
-  letter-spacing: var(--display-tracking);
+  letter-spacing: var(--brand-tracking);
 }

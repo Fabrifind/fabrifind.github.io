@@ -8,7 +8,7 @@
   border-radius: 50%;
   background: var(--accent);
   color: var(--white);
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
   font-weight: 600;
   line-height: 1;
 }
@@ -38,7 +38,7 @@
   background: var(--white);
   border-radius: 18px;
   box-shadow: 0 30px 60px -28px rgba(var(--text-color-rgb), 0.5);
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
   color: var(--text-color);
 }
 
@@ -65,7 +65,7 @@
   margin: 0 auto;
   padding: clamp(64px, 14vh, 140px) var(--gutter) 120px;
   text-align: center;
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
   color: var(--text-color);
 }
 
@@ -81,14 +81,15 @@
 
 .gateTitle {
   margin: 22px 0 0;
+  font-family: var(--font-brand);
   font-size: clamp(28px, 3.2vw, 44px);
-  font-weight: 450;
+  font-weight: var(--brand-light);
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--brand-tracking);
 }
 
 .serif {
-  font-family: var(--font-headline-serif);
+  font-family: var(--font-accent);
   font-style: italic;
   font-weight: 440;
   font-size: 1.16em;

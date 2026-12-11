@@ -6,7 +6,7 @@
 }
 
 .lead {
-  font-family: var(--font-note);
+  font-family: var(--font-ui);
   font-size: 14.5px;
   line-height: 1;
   color: var(--small-text);

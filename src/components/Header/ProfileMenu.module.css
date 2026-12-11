@@ -43,7 +43,7 @@
   border: 1px solid rgba(var(--line-color-rgb), 0.7);
   border-radius: 16px;
   box-shadow: 0 22px 40px -18px rgba(var(--text-color-rgb), 0.28);
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
 }
 
 .who {

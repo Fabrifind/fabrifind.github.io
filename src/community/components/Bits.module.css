@@ -3,7 +3,8 @@
   display: inline-grid;
   place-items: center;
   border-radius: 50%;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
+  font-weight: 500;
   color: var(--ink);
   line-height: 1;
 }
@@ -38,8 +39,9 @@
   align-items: center;
   padding: 2px 8px;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   line-height: 1.4;
   letter-spacing: 0.1em;
   text-transform: uppercase;

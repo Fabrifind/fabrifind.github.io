@@ -37,11 +37,11 @@
   align-items: baseline;
   gap: 4px 24px;
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: clamp(38px, 4.4vw, 56px);
   line-height: 1.05;
-  letter-spacing: var(--display-tracking);
+  letter-spacing: var(--brand-tracking);
   color: var(--ink);
 }
 
@@ -114,8 +114,9 @@
 
 .kicker {
   margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--small-text);
@@ -195,8 +196,8 @@
 
 .boxTitle {
   margin: 0 0 14px;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 20px;
   color: var(--ink);
 }

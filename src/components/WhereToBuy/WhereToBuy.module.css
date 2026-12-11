@@ -8,9 +8,10 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: clamp(26px, 3vw, 34px);
+  font-family: var(--font-brand);
+  letter-spacing: var(--brand-tracking);
+  font-weight: var(--brand-light);
+  font-size: clamp(28px, 3vw, 34px);
   line-height: 1.1;
 }
 
@@ -62,8 +63,8 @@
 
 .seller {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 19px;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -71,8 +72,9 @@
 
 .where {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--small-text);
@@ -86,7 +88,8 @@
 
 .details {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 12px;
   line-height: 1.5;
   color: var(--small-text);
@@ -94,6 +97,8 @@
 
 .price {
   margin: 6px 0 0;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-small);
   font-size: 14px;
 }
 

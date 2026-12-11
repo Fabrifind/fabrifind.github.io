@@ -38,7 +38,7 @@
   width: max-content;
   max-width: calc(100vw - 2 * var(--gutter));
   margin: 0;
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-brand);
   font-size: var(--headline);
   font-weight: 450;
   line-height: 1.12;
@@ -54,7 +54,7 @@
 
 /* Bodoni has a smaller x-height, so it's set larger to read as the same height as the sans around it. */
 .titleSerif {
-  font-family: var(--font-headline-serif);
+  font-family: var(--font-accent);
   font-style: italic;
   font-weight: 440;
   font-size: 1.16em;

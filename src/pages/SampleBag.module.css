@@ -27,9 +27,9 @@
 }
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  letter-spacing: var(--display-tracking);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
+  letter-spacing: var(--brand-tracking);
   font-size: clamp(32px, 4.4vw, 48px);
   line-height: 1.08;
 }
@@ -142,7 +142,8 @@
 }
 .cardName {
   margin: 4cqw 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 5cqw;
   line-height: 1.1;
   white-space: nowrap;
@@ -227,8 +228,8 @@
 
 .slipTitle {
   margin: 0 0 14px;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 26px;
 }
 
@@ -249,6 +250,8 @@
 }
 .linePrice {
   flex: none;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-small);
   white-space: nowrap;
 }
 .lineControls {
@@ -261,7 +264,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 12.5px;
 }
 .stepper span {
@@ -289,7 +293,8 @@
   cursor: default;
 }
 .pack {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 12px;
   color: var(--small-text);
 }
@@ -323,13 +328,13 @@
   font-weight: 500;
 }
 .totalNum {
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-small);
   font-size: 24px;
   text-align: right;
 }
 .totalNum small {
-  font-family: var(--font-ui);
+  font-family: var(--font-brand);
   font-size: 12px;
   color: var(--small-text);
 }
@@ -347,8 +352,9 @@
 }
 .field span {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--small-text);

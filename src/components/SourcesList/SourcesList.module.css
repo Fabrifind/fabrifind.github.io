@@ -13,8 +13,8 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: clamp(20px, 2.2vw, 24px);
   line-height: 1.2;
 }
@@ -93,26 +93,26 @@
 
 .claim {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-ui);
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.4;
 }
 
 .meta {
   margin: 5px 0 0;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   line-height: 1.5;
-  letter-spacing: 0.02em;
   color: var(--small-text);
   overflow-wrap: anywhere;
 }
 
 .link {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 12px;
-  letter-spacing: 0.08em;
   color: var(--wine);
   text-decoration: none;
   white-space: nowrap;

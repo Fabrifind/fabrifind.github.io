@@ -27,7 +27,7 @@
 .hint {
   margin: 0;
   flex: 0 1 140px;
-  font-family: var(--font-note);
+  font-family: var(--font-ui);
   font-size: 13.5px;
   line-height: 1.15;
   color: var(--wine);

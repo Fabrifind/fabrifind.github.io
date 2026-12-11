@@ -85,16 +85,18 @@ button:focus-visible,
 
 /* Shared wordmark so the fabric label and nav logo match exactly. */
 .wordmark {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  letter-spacing: 0.02em;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
+  letter-spacing: var(--brand-tracking);
   white-space: nowrap;
   line-height: 1;
   color: var(--ink);
 }
 
 .wordmark em {
-  font-family: var(--font-display-italic);
+  font-family: var(--font-accent);
+  font-variation-settings: 'opsz' var(--headline-serif-opsz);
+  font-weight: 400;
   font-style: italic;
 }
 

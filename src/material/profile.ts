@@ -15,6 +15,20 @@ export function metrePrice(m: Material) {
 /** The hero price: the metre range, otherwise the full smallest-buy text. */
 export const heroPrice = (m: Material) => metrePrice(m) ?? orMissing(m.lenses.practical.smallestBuy)
 
+/**
+ * For a material with no metre price but a smallest-buy note: that note in sentence case,
+ * "Finished pieces only (scarves ₹18,000+)" → "Available as finished pieces only (scarves from ₹18,000)".
+ * Null when it has a metre price or nothing published.
+ */
+export function notByMetreDetail(m: Material) {
+  if (metrePrice(m)) return null
+  const s = orMissing(m.lenses.practical.smallestBuy)
+  if (s === NOT_PUBLISHED) return null
+  const text = s.trim().replace(/₹([\d,]+)\+/g, 'from ₹$1')
+  if (/^finished/i.test(text)) return `Available as ${text.charAt(0).toLowerCase()}${text.slice(1)}`
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}
+
 /** "1 m (retail sellers)" → "1 m". */
 export function smallestShort(m: Material) {
   const s = m.lenses.practical.smallestBuy

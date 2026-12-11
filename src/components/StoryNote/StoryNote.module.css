@@ -58,9 +58,9 @@
 }
 
 .cue {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 12px;
-  letter-spacing: 0.1em;
   color: var(--small-text);
 }
 
@@ -76,7 +76,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 13px;
   line-height: 1.6;
   color: var(--ink);
@@ -90,7 +91,7 @@
 
 .text {
   margin: 14px 0 0;
-  font-family: var(--font-note);
+  font-family: var(--font-ui);
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--ink);

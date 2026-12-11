@@ -6,9 +6,8 @@
 
 .title {
   margin: 0 0 4px;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 26px;
   line-height: 1.15;
   color: var(--ink);
@@ -58,7 +57,8 @@
 }
 .meLegend {
   padding: 0 6px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 17px;
   color: var(--ink);
 }

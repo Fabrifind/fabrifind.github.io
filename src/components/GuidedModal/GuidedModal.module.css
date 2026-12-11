@@ -52,8 +52,8 @@
 
 .q {
   margin: 0 0 22px;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-ui);
+  font-weight: 700;
   font-size: clamp(26px, 4vw, 34px);
   line-height: 1.15;
 }

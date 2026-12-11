@@ -6,7 +6,7 @@
   z-index: 1;
   background: var(--accent);
   color: var(--white);
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
   /* keeps the last row clear of the pinned compare tray (--dock-h is 0px when there is none) */
   padding: 72px var(--gutter) calc(40px + var(--dock-h, 0px));
 }
@@ -50,7 +50,7 @@
 }
 
 .accent {
-  font-family: var(--font-headline-serif);
+  font-family: var(--font-accent);
   font-style: italic;
   font-weight: 400;
   font-variation-settings: 'opsz' var(--headline-serif-opsz);

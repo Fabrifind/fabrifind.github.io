@@ -93,16 +93,18 @@ export const orMissing = (v: string | null | undefined) =>
 
 const inr = (n: number) => n.toLocaleString('en-IN')
 
-/** "₹370–480 / m", or the smallest-buy text when there is no metre price. */
+/** Shown in place of a price when a material isn't sold by the metre (e.g. finished pieces only). */
+export const NOT_BY_METRE = 'Not sold by the metre'
+
+/** "₹370–480 / m", or "Not sold by the metre" when there's no metre price but a smallest-buy note. */
 export function priceText(m: Material) {
   const p = m.lenses.practical.priceINRPerMetre
   if (p?.min != null && p?.max != null) {
     return p.min === p.max ? `₹${inr(p.min)} / m` : `₹${inr(p.min)}–${inr(p.max)} / m`
   }
   if (p?.min != null) return `from ₹${inr(p.min)} / m`
-  const small = m.lenses.practical.smallestBuy
-  // the card has room for "finished pieces only"; the detail lives on the profile page
-  return small ? lowerFirst(small.replace(/\s*\(.*?\)\s*/g, ' ').trim()) : NOT_PUBLISHED
+  // the detail ("finished pieces only …") lives on the profile page
+  return orMissing(m.lenses.practical.smallestBuy) !== NOT_PUBLISHED ? NOT_BY_METRE : NOT_PUBLISHED
 }
 
 export const gsmText = (m: Material) => {
@@ -168,8 +170,4 @@ export function searchTerms(m: Material) {
         .toLowerCase(),
     )
     .filter((p) => p.length > 2)
-}
-
-function lowerFirst(s: string) {
-  return s.charAt(0).toLowerCase() + s.slice(1)
 }

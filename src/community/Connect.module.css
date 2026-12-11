@@ -48,8 +48,8 @@
 
 .name {
   margin: 12px 0 0;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 21px;
 }
 .name button {

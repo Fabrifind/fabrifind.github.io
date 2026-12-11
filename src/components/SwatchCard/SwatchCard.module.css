@@ -7,7 +7,7 @@
   height: 100%;
   perspective: 1400px;
   cursor: pointer;
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.3s var(--ease-out);
 }
@@ -95,11 +95,12 @@
 
 .name {
   margin: 0;
-  font-family: inherit;
-  font-weight: 700;
+  /* the material name: Manrope, a touch bolder than the page headings */
+  font-family: var(--font-brand);
+  font-weight: var(--brand-small);
   font-size: 17.5px;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--brand-tracking);
   color: var(--ink);
 }
 
@@ -162,15 +163,16 @@
 }
 
 .price {
+  font-family: var(--font-brand);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--brand-small);
   letter-spacing: 0.01em;
   color: var(--ink);
 }
 
 .oldPrice {
   margin-right: 4px;
-  font-weight: 400;
+  font-weight: var(--brand-light);
   color: var(--small-text);
   opacity: 0.75;
 }
@@ -306,7 +308,9 @@
 
 .backName {
   margin: 0;
-  font-weight: 700;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-small);
+  letter-spacing: var(--brand-tracking);
   font-size: 17px;
   line-height: 1.2;
   color: var(--ink);

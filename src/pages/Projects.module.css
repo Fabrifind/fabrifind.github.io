@@ -19,11 +19,11 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: clamp(38px, 4.4vw, 52px);
   line-height: 1.05;
-  letter-spacing: var(--display-tracking);
+  letter-spacing: var(--brand-tracking);
   color: var(--ink);
 }
 
@@ -105,15 +105,16 @@
 
 .hint {
   margin: 14px 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
+  font-weight: 400;
   font-size: 20px;
   color: var(--small-text);
 }
 
 .confirmTitle {
   margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-weight: 400;
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 22px;
   line-height: 1.25;
   color: var(--ink);

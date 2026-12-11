@@ -1,9 +1,7 @@
-import rosebudSvg from './assets/rosebud.svg'
 import { assetUrl } from './assetUrl'
 
 // One place for the knobs you're likely to change while designing.
 
-export type FabricSource = 'svg' | 'photo'
 export type BlindStyle = 'straight' | 'mix' | 'roman' | 'festoon'
 export type DrapeMode = 'twoEnded' | 'importance'
 
@@ -14,8 +12,6 @@ export const config = {
    * IntroLabel and PullCord in App.tsx again) to bring it back.
    */
   introBlind: false,
-  /** 'svg' uses the generated tile; 'photo' uses public/curtain/rosebud.jpg (copied next to the built page). */
-  fabricSource: 'svg' as FabricSource,
   /**
    * 'straight' – a dead-straight hem, no scallops or wobble
    * 'roman'   – neat rounded pleats, near-straight hand-hemmed edge
@@ -58,6 +54,3 @@ export const config = {
  */
 export const curtainPhoto = { file: 'maroon-linen.jpg', w: 1800, h: 1200 }
 export const curtainUrl = () => assetUrl(`curtain/${curtainPhoto.file}`)
-
-export const fabricUrl = () =>
-  config.fabricSource === 'photo' ? assetUrl('curtain/rosebud.jpg') : rosebudSvg

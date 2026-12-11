@@ -2,7 +2,7 @@
    only for the accent half of each big heading. */
 
 .page {
-  font-family: var(--font-headline-sans);
+  font-family: var(--font-ui);
   color: var(--text-color);
 }
 
@@ -29,10 +29,10 @@
 .title,
 .heading {
   margin: 0;
-  font-family: var(--font-headline-sans);
-  font-weight: 450;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   line-height: 1.12;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--brand-tracking);
   color: var(--text-color);
   text-wrap: balance;
 }
@@ -53,7 +53,7 @@
 
 /* Bodoni sits larger to match the sans's height (as on the landing) */
 .serif {
-  font-family: var(--font-headline-serif);
+  font-family: var(--font-accent);
   font-style: italic;
   font-weight: 440;
   font-size: 1.16em;
@@ -490,7 +490,7 @@
     line-height: 1.08;
   }
   .heading {
-    font-size: clamp(26px, 7.4vw, 32px);
+    font-size: clamp(28px, 7.4vw, 32px);
   }
   .point {
     padding: 22px 4px 24px;

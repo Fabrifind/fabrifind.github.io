@@ -109,11 +109,11 @@
 
 .frontTitle {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: 36px;
   line-height: 1.12;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--brand-tracking);
   outline: none;
 }
 
@@ -259,7 +259,7 @@
 
 .qTitle {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 500;
   font-size: 26px;
   line-height: 1.2;

@@ -33,15 +33,18 @@
 
 .title {
   margin: 4px 0 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: clamp(38px, 5vw, 64px);
   line-height: 1.08;
-  letter-spacing: var(--display-tracking);
+  letter-spacing: var(--brand-tracking);
 }
 
 .title em {
-  font-family: var(--font-display-italic);
+  font-family: var(--font-accent);
+  font-variation-settings: 'opsz' var(--headline-serif-opsz);
+  font-weight: 400;
+  font-style: italic;
   color: var(--wine);
 }
 

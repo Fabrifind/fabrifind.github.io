@@ -100,7 +100,7 @@ function Landmarks() {
       {debugPoints(WOMAN).map(({ name, p }) => (
         <g key={name}>
           <circle cx={p[0]} cy={p[1]} r="4.5" fill="var(--debug-dot)" stroke="var(--white)" strokeWidth="1.5" />
-          <text x={p[0] + 7} y={p[1] + 3} fontSize="10" fill="var(--debug-label)" fontFamily="monospace">
+          <text x={p[0] + 7} y={p[1] + 3} fontSize="10" fill="var(--debug-label)" fontFamily="var(--font-ui)">
             {name}
           </text>
         </g>

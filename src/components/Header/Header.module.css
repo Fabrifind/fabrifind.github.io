@@ -477,7 +477,8 @@
   display: block;
   padding: 14px 0;
   border-bottom: 1px solid rgba(var(--line-color-rgb), 0.5);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
+  font-weight: 500;
   font-size: 26px;
   color: var(--text-color);
   text-decoration: none;

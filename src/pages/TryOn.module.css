@@ -16,11 +16,11 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-family: var(--font-brand);
+  font-weight: var(--brand-light);
   font-size: clamp(34px, 4.2vw, 52px);
   line-height: 1.05;
-  letter-spacing: var(--display-tracking);
+  letter-spacing: var(--brand-tracking);
 }
 
 .script {
@@ -121,8 +121,9 @@
 
 .dyeLabel {
   margin-right: 2px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--small-text);

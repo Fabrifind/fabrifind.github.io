@@ -234,7 +234,7 @@ export function WaxSeal() {
         fill="url(#mf-seal)"
       />
       <circle cx="32" cy="32" r="19" fill="none" stroke="rgba(var(--paper-rgb), 0.35)" strokeWidth="1.2" />
-      <text x="32" y="41" textAnchor="middle" fontFamily="var(--font-display)" fontSize="26" fill="rgba(var(--paper-rgb), 0.92)">
+      <text x="32" y="41" textAnchor="middle" fontFamily="var(--font-ui)" fontWeight="500" fontSize="26" fill="rgba(var(--paper-rgb), 0.92)">
         E
       </text>
     </svg>
