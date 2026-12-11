@@ -1,0 +1,151 @@
+/* The burgundy band at the foot of every page. White text on --accent is about 10.6:1;
+   the 0.82 white used for the quieter lines still blends to about 7:1. */
+
+.footer {
+  position: relative;
+  z-index: 1;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--font-headline-sans);
+  /* keeps the last row clear of the pinned compare tray (--dock-h is 0px when there is none) */
+  padding: 72px var(--gutter) calc(40px + var(--dock-h, 0px));
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.brand {
+  max-width: 460px;
+}
+
+.home {
+  display: inline-flex;
+  border-radius: 4px;
+}
+
+.home:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 6px;
+}
+
+.lockup {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.promise {
+  margin: 22px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.accent {
+  font-family: var(--font-headline-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: 'opsz' var(--headline-serif-opsz);
+  font-size: 1.08em;
+}
+
+.line {
+  margin: 10px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(var(--white-rgb), 0.82);
+}
+
+.columns {
+  display: flex;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.heading {
+  margin: 0 0 16px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--white-rgb), 0.82);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 11px;
+}
+
+.link {
+  color: var(--white);
+  font-size: 14.5px;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  border-radius: 2px;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 1.5px solid var(--white);
+  outline-offset: 4px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(var(--white-rgb), 0.35);
+}
+
+.copy {
+  margin: 0;
+  font-size: 13.5px;
+  color: rgba(var(--white-rgb), 0.82);
+}
+
+/* phones and narrow tablets: everything stacks */
+@media (max-width: 900px) {
+  .top {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer {
+    padding-top: 52px;
+    padding-bottom: calc(32px + var(--dock-h, 0px));
+  }
+  .lockup {
+    height: 34px;
+  }
+  .promise {
+    font-size: 18px;
+  }
+  .bottom {
+    margin-top: 40px;
+  }
+}

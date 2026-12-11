@@ -18,6 +18,7 @@ import { CompareProvider } from './compare/CompareContext'
 import { PrioritiesProvider } from './discover/PrioritiesContext'
 import { StampDefs } from './components/EvidenceStamp/EvidenceStamp'
 import { Dock } from './components/Dock/Dock'
+import { Footer } from './components/Footer/Footer'
 import { ModeToast } from './components/ModeToast/ModeToast'
 import { ModeProvider } from './mode/ModeContext'
 import { SavedProvider } from './saved/SavedContext'
@@ -126,6 +127,7 @@ function Shell() {
           <Route path="*" element={<ComingNext title="Lost a thread" />} />
         </Routes>
       </main>
+      <Footer />
       <Dock />
       </div>
       </LayoutGroup>
