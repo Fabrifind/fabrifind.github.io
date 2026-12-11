@@ -124,12 +124,26 @@ export function breathabilityScore(m: Material): number | null {
 
 export const madeInIndia = (m: Material) => m.lenses.practical.availableInIndia === 'Made here'
 
-/** The first sentence or clause of whereMade, for the one-line summary on the card back. */
+/** The first sentence or clause, never cut inside brackets or after "e.g." / "i.e.". */
+function firstClause(text: string) {
+  let depth = 0
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (c === '(') depth++
+    else if (c === ')') depth = Math.max(0, depth - 1)
+    else if (depth === 0 && c === ';') return text.slice(0, i).trim()
+    else if (depth === 0 && c === '.' && /\s/.test(text[i + 1] ?? '') && !/\b(e\.g|i\.e|etc)$/i.test(text.slice(0, i)))
+      return text.slice(0, i).trim()
+  }
+  return text.replace(/\.$/, '').trim()
+}
+
+/** The first sentence or clause of whereMade, for the summary on the card back (it wraps to two lines). */
 export function whereShort(m: Material) {
   const w = m.lenses.practical.whereMade
   if (!w) return NOT_PUBLISHED
-  const first = w.split(/(?<=\.)\s|;\s/)[0].replace(/\.$/, '')
-  return first.length > 70 ? first.slice(0, 68).replace(/[\s,]+\S*$/, '') + '…' : first
+  const first = firstClause(w)
+  return first.length > 110 ? first.slice(0, 108).replace(/[\s,]+\S*$/, '') + '…' : first
 }
 
 export function evidenceCounts(m: Material) {

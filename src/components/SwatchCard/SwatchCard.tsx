@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import {
+  NOT_PUBLISHED,
   breathabilityScore,
   drapeText,
-  evidenceCounts,
   gsmText,
+  madeInIndia,
   orMissing,
   priceText,
   whereShort,
@@ -16,33 +17,75 @@ import { useMode } from '../../mode/ModeContext'
 import { useHeart } from '../../saved/useHeart'
 import { HeartIcon } from '../icons/icons'
 import { FabricSwatch } from '../FabricSwatch/FabricSwatch'
-import { EvidenceSummary } from '../EvidenceStamp/EvidenceStamp'
 import { DotsRating } from '../DotsRating/DotsRating'
-import { PearlPin } from '../PearlPin/PearlPin'
 import { availabilityTags } from '../../material/availability'
 import styles from './SwatchCard.module.css'
 
 const HOVER_DELAY = 150
 export const DRAG_TYPE = 'application/x-mf-material'
 
+/* the one-time "cards turn over" hint: the first card on screen half-turns once, ever */
+const HINT_KEY = 'fabrifind:flip-hint-seen'
+let hintOwner: object | null = null
+
+const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** "Made in India", or the region when it's short; null when there's nothing short and true to say. */
+function originShort(m: Material) {
+  if (madeInIndia(m)) return 'Made in India'
+  const w = whereShort(m)
+  return w !== NOT_PUBLISHED && w.length <= 30 ? w : null
+}
+
+/** The small circular arrow beside "See reverse" and "Front". */
+function TurnIcon() {
+  return (
+    <svg
+      className={styles.turnIcon}
+      viewBox="0 0 16 16"
+      width="13"
+      height="13"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M13.2 8.6A5.2 5.2 0 1 1 11.7 4.2" />
+      <path d="M12.4 1.8v2.9H9.5" />
+    </svg>
+  )
+}
+
 type Props = {
   material: Material
-  /** the small tag pinned at the top-left: family name, or why it's in the results */
+  /** why the card is here ("closest match"); when it isn't just the family name it shows after the family */
   label: string
   /** heading level for the name, so the page outline stays right */
   as?: 'h2' | 'h3'
-  /** Wishlist: a tag hung from the top corner in place of `label` (e.g. "Price dropped") */
+  /** Wishlist: a tag hung from the top corner (e.g. "Price dropped") */
   cornerTag?: ReactNode
   /** Wishlist: the ₹ / m it cost when saved, shown struck through before today's price */
   oldPrice?: number
 }
 
-/** The pinned swatch card. Flips on hover (desktop) or Space; a click or Enter opens the material page. */
+/**
+ * The swatch-book card, hanging from a binder ring. Mouse: hover turns it over, a click anywhere opens
+ * the material page. Touch: the "See reverse" button turns it. Keyboard: the name is the link, the
+ * flip button turns it with Enter or Space.
+ */
 export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPrice }: Props) {
   const [flipped, setFlipped] = useState(false)
+  const [hinting, setHinting] = useState(false)
   const timer = useRef<number>()
+  const card = useRef<HTMLElement>(null)
   const front = useRef<HTMLDivElement>(null)
   const back = useRef<HTMLDivElement>(null)
+  const flipBtn = useRef<HTMLButtonElement>(null)
+  const frontBtn = useRef<HTMLButtonElement>(null)
+  const focusAfter = useRef<'back' | 'front' | null>(null)
   const compare = useCompare()
   const { mode } = useMode()
   const heart = useHeart(m)
@@ -58,53 +101,94 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
     (location.state as { from?: string } | null)?.from ??
     (location.pathname === '/discover' ? location.pathname + location.search : undefined)
 
+  const price = priceText(m)
+  const minOrder = bulk ? availabilityTags(m).join(' · ') : line.text
+  const gsm = orMissing(m.lenses.basic.gsm) === NOT_PUBLISHED ? null : gsmText(m)
+  const origin = originShort(m)
+  const showMin = !!minOrder && minOrder !== price
+  const reason = label && label !== m.family ? label : null
+  const familyText = reason ? `${m.family} · ${reason}` : m.family
+
   // the face you can't see is out of the tab order and the accessibility tree
   useEffect(() => {
     front.current?.toggleAttribute('inert', flipped)
     back.current?.toggleAttribute('inert', !flipped)
+    const target = focusAfter.current === 'back' ? frontBtn.current : focusAfter.current === 'front' ? flipBtn.current : null
+    focusAfter.current = null
+    target?.focus({ preventScroll: true })
   }, [flipped])
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
+  // first visit: once the first card is well on screen, wait a second, then half-turn it and back
+  useEffect(() => {
+    const el = card.current
+    if (!el || hintOwner || reducedMotion()) return
+    try {
+      if (localStorage.getItem(HINT_KEY)) return
+    } catch {
+      return
+    }
+    const me = {}
+    hintOwner = me
+    let played = false
+    let wait: number | undefined
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        io.disconnect()
+        wait = window.setTimeout(() => {
+          played = true
+          try {
+            localStorage.setItem(HINT_KEY, '1')
+          } catch {
+            /* private mode: it may play again next visit */
+          }
+          setHinting(true)
+        }, 1000)
+      },
+      { threshold: 0.6 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      clearTimeout(wait)
+      if (hintOwner === me && !played) hintOwner = null
+    }
+  }, [])
+
   const onEnter = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return
+    if (e.pointerType === 'touch' || !canHover()) return
+    setHinting(false)
     clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setFlipped(true), HOVER_DELAY)
   }
   const onLeave = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return
+    if (e.pointerType === 'touch' || !canHover()) return
     clearTimeout(timer.current)
     timer.current = window.setTimeout(() => setFlipped(false), HOVER_DELAY)
   }
   const open = () => navigate(`/material/${m.id}`, { state: { from } })
   const onClick = (e: React.MouseEvent) => {
-    // the buttons and links on the back keep their own jobs
+    // the heart, compare, flip and links keep their own jobs
     if ((e.target as HTMLElement).closest('a, button')) return
     open()
   }
+  const turn = (to: boolean) => {
+    clearTimeout(timer.current)
+    setHinting(false)
+    focusAfter.current = to ? 'back' : 'front'
+    setFlipped(to)
+  }
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
-    if (e.target !== e.currentTarget) {
-      if (e.key === 'Escape') {
-        setFlipped(false)
-        ;(e.currentTarget as HTMLElement).focus()
-      }
-      return
-    }
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      open()
-    } else if (e.key === ' ') {
-      e.preventDefault()
-      setFlipped((f) => !f)
-    } else if (e.key === 'Escape') setFlipped(false)
+    if (e.key === 'Escape' && flipped) turn(false)
   }
 
   return (
     <article
-      className={`${styles.card} ${flipped ? styles.flipped : ''}`}
-      tabIndex={0}
+      ref={card}
+      className={`${styles.card} ${flipped ? styles.flipped : ''} ${hinting ? styles.hint : ''}`}
       aria-labelledby={nameId}
-      aria-describedby={`${nameId}-hint`}
       draggable
       onDragStart={(e) => {
         e.dataTransfer.setData(DRAG_TYPE, m.id)
@@ -116,17 +200,12 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
       onClick={onClick}
       onKeyDown={onKeyDown}
       onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) setFlipped(false)
+        // focus left the card (and the mouse isn't holding it turned): show the front again
+        if (!e.currentTarget.contains(e.relatedTarget as Node) && !e.currentTarget.matches(':hover')) setFlipped(false)
       }}
     >
-      <span id={`${nameId}-hint`} className="visually-hidden">
-        {flipped
-          ? 'Showing details. Press Enter to open, Escape to turn back.'
-          : 'Press Enter to open, Space to turn over for details.'}
-      </span>
-      <PearlPin className={styles.pin} size={15} needle={9} />
-      {cornerTag ?? <span className={styles.label}>{label}</span>}
-      {/* outside the flipping faces, so it stays put while the card turns */}
+      {cornerTag}
+      {/* outside the turning faces, so the heart stays in the photo's corner and can be clicked on either side */}
       <button
         type="button"
         className={styles.ribbon}
@@ -138,42 +217,88 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
         <HeartIcon size={18} filled={heart.saved} />
       </button>
 
-      <div className={styles.flipper}>
+      <div className={styles.flipper} onAnimationEnd={() => setHinting(false)}>
         <div ref={front} className={`${styles.face} ${styles.front}`}>
-          <FabricSwatch id={m.id} className={styles.cloth} />
+          <div className={styles.photo}>
+            <FabricSwatch id={m.id} pinked={false} className={styles.cloth} />
+            {/* the fibre family, top-left on the photo, level with the heart */}
+            <p className={styles.family} title={familyText}>
+              {familyText}
+            </p>
+          </div>
           <div className={styles.body}>
             <H id={nameId} className={styles.name}>
-              {m.name}
+              <Link className={styles.nameLink} to={`/material/${m.id}`} state={{ from }} draggable={false}>
+                {m.name}
+              </Link>
             </H>
             <p className={styles.lead}>{m.leadLine}</p>
-            <p className={styles.price}>
-              {oldPrice != null && (
-                <>
-                  <s className={styles.oldPrice}>
-                    <span className="visually-hidden">was </span>₹{oldPrice.toLocaleString('en-IN')}
-                  </s>{' '}
-                  <span className="visually-hidden">now </span>
-                </>
+            <div className={styles.details}>
+              {price !== NOT_PUBLISHED && (
+                <p className={styles.price}>
+                  {oldPrice != null && (
+                    <>
+                      <s className={styles.oldPrice}>
+                        <span className="visually-hidden">was </span>₹{oldPrice.toLocaleString('en-IN')}
+                      </s>{' '}
+                      <span className="visually-hidden">now </span>
+                    </>
+                  )}
+                  {price}
+                </p>
               )}
-              {priceText(m)}
-            </p>
-            {/* student: smallest cut; brand: what's available ("bulk available · minimum 100 m") */}
-            {bulk ? (
-              <p className={styles.tags}>
-                <span className="visually-hidden">Availability: </span>
-                {availabilityTags(m).join(' · ')}
-              </p>
-            ) : (
-              line.text && line.text !== priceText(m) && <p className={styles.tags}>{line.text}</p>
-            )}
-            <EvidenceSummary counts={evidenceCounts(m)} />
+              {/* the bottom: minimum order · weight · origin, then "See reverse" on its own line at the right */}
+              <div className={styles.foot}>
+                {/* student: the smallest cut ("from 1 m"); brand: what's available ("bulk available · minimum 100 m"); then weight and origin */}
+                {/* kept even when empty, so this card's price lines up with its neighbours' */}
+                {!(showMin || gsm || origin) && <p className={styles.line} aria-hidden="true">&nbsp;</p>}
+                {(showMin || gsm || origin) && (
+                  <p className={styles.line}>
+                    {showMin && (
+                      <span className={styles.minOrder}>
+                        <span className="visually-hidden">{bulk ? 'Availability: ' : 'Smallest cut: '}</span>
+                        {minOrder}
+                      </span>
+                    )}
+                    {[gsm, origin].filter(Boolean).map((t, i) => (
+                      <span key={i}>
+                        {(showMin || i > 0) && <span aria-hidden="true"> · </span>}
+                        {t}
+                      </span>
+                    ))}
+                  </p>
+                )}
+                <button
+                  ref={flipBtn}
+                  type="button"
+                  className={styles.flip}
+                  aria-label={`See details of ${m.name}`}
+                  onClick={() => turn(true)}
+                >
+                  <span aria-hidden="true">See reverse</span>
+                  <TurnIcon />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
         <div ref={back} className={`${styles.face} ${styles.back}`}>
-          <p className={styles.backName} aria-hidden="true">
-            {m.name}
-          </p>
+          <div className={styles.backHead}>
+            <p className={styles.backName} aria-hidden="true">
+              {m.name}
+            </p>
+            <button
+              ref={frontBtn}
+              type="button"
+              className={styles.toFront}
+              aria-label={`Turn ${m.name} back to the front`}
+              onClick={() => turn(false)}
+            >
+              <TurnIcon />
+              <span aria-hidden="true">Front</span>
+            </button>
+          </div>
           <dl className={styles.ratings}>
             <DotsRating label="breathability" value={breathabilityScore(m)} />
             {/* fluidDrape 5 = most fluid, so it sits at the fluid end */}
@@ -196,7 +321,7 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
             {line.full !== line.text && line.full && <span className={styles.full}>{line.full}</span>}
           </p>
           <p className={styles.where}>
-            <span>{whereShort(m)}</span>
+            <span className={styles.whereText}>{whereShort(m)}</span>
             <span className={styles.india}>{orMissing(m.lenses.practical.availableInIndia)}</span>
           </p>
           {!!m.lenses.basic.handFeel?.length && (

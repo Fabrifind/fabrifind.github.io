@@ -117,6 +117,13 @@
   --pearl-dot: #D9C7C1;
   --pearl-edge: #CDB8B3;
 
+  /* ── Screw pin on the swatch cards (the white binding screw of a fan deck) ── */
+  --screw-light: #FFFFFF;
+  --screw-mid: #FAF7F4;
+  --screw-dark: #F4EFEA;
+  --screw-edge: #E2DCD8;
+  --screw-slot: #CFC7C3;
+
   /* ── Page curls, backdrops, Try It On ── */
   --curl-cream: var(--soft-fill);
   --curl-light: #F0E2E6;

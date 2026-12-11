@@ -4,7 +4,6 @@
   justify-content: space-between;
   gap: 10px;
   padding: 5px 0;
-  border-bottom: 1px dashed var(--line-color);
 }
 
 .label {
@@ -23,21 +22,20 @@
 .dots {
   margin: 0;
   display: inline-flex;
-  gap: 4px;
+  gap: 2px;
   flex: none;
 }
 
+/* five short segments: filled ones burgundy, empty ones pale pink-grey */
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: 1px solid var(--line-color);
-  background: transparent;
+  width: 11px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--soft-fill);
 }
 
 .on {
-  border-color: var(--rose-deep);
-  background: var(--rose);
+  background: var(--accent);
 }
 
 .missing {

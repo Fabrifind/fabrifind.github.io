@@ -5,7 +5,7 @@ type Props = {
   label: string
   /** 1–5, or null when the data doesn't have it */
   value: number | null
-  /** 'fill' fills dots up to the value; 'scale' marks one position between two ends */
+  /** 'fill' fills segments up to the value; 'scale' marks one position between two ends */
   mode?: 'fill' | 'scale'
   ends?: [string, string]
 }

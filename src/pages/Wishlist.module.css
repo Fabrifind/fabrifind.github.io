@@ -235,6 +235,11 @@
   min-width: 0;
   outline: none;
   scroll-margin-top: calc(var(--top-space) + 16px);
+  /* two rows of the grid: the card, then the extras under it, so every card in a row lines up */
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 }
 
 /* an open "Move to project" picker sits above the next row of cards */
@@ -250,15 +255,16 @@
 }
 
 .wish {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
 }
 
-/* cards in a row grow to the same height, so the extras under them line up */
+/* cards in a row share one height (the card row of the grid), whatever the extras under them hold */
 .wish > article {
-  flex: 1 1 auto;
-  height: auto;
+  height: 100%;
 }
 
 .extra {
