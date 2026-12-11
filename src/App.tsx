@@ -10,6 +10,8 @@ import { WelcomeProvider, useWelcome } from './welcome/WelcomeContext'
 import { SwatchTag } from './welcome/SwatchTag'
 import { Home } from './pages/Home'
 import { ComingNext } from './pages/ComingNext'
+import { About } from './pages/About'
+import { AboutTag } from './components/AboutTag/AboutTag'
 import { Discover } from './pages/Discover'
 import { Library } from './pages/Library'
 import { Compare } from './pages/Compare'
@@ -83,7 +85,7 @@ function Shell() {
   }, [])
   // the landing is plain white (image 1); other pages keep their dot grid
   useLayoutEffect(() => {
-    if (pathname === '/') document.documentElement.dataset.plain = 'on'
+    if (pathname === '/' || pathname === '/about') document.documentElement.dataset.plain = 'on'
     else if (pathname !== '/chat') delete document.documentElement.dataset.plain
   }, [pathname])
   // while the welcome tag hangs, the page behind is blurred, faded and out of reach
@@ -115,7 +117,7 @@ function Shell() {
           </Route>
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/sample-bag" element={<SampleBagPage />} />
-          <Route path="/about" element={<ComingNext title="About us" />} />
+          <Route path="/about" element={<About />} />
           <Route path="/profile" element={<ComingNext title="Profile" />} />
           <Route path="/fitting-room" element={<Moved to="/try-on" />} />
           <Route path="/try-it-on" element={<Moved to="/try-on" />} />
@@ -129,6 +131,7 @@ function Shell() {
       </main>
       <Footer />
       <Dock />
+      <AboutTag />
       </div>
       </LayoutGroup>
       </MotionConfig>

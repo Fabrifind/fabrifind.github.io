@@ -1,0 +1,79 @@
+/* The quiet hang tag in the bottom-right corner (desktop only). */
+
+.wrap {
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 19; /* just under the compare dock */
+}
+
+.tag {
+  position: relative;
+  display: block;
+  width: 96px;
+  height: 38px;
+  rotate: -5deg;
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 6px;
+  filter: drop-shadow(0 6px 10px rgba(var(--text-color-rgb), 0.14));
+  transition: rotate 0.25s var(--ease-out), translate 0.25s var(--ease-out);
+}
+
+.tag:hover {
+  rotate: -1deg;
+  translate: 0 -2px;
+}
+
+.tag:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.card {
+  fill: var(--white);
+  stroke: var(--line-color);
+  stroke-width: 1.2;
+  transition: stroke 0.2s;
+}
+
+.tag:hover .card,
+.tag:focus-visible .card {
+  stroke: var(--accent);
+}
+
+.word {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-headline-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* phones and tablets: About lives in the menu instead */
+@media (max-width: 1000px) {
+  .wrap {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag,
+  .card {
+    transition: none;
+  }
+}

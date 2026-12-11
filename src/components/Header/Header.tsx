@@ -5,7 +5,7 @@ import { Lockup } from '../Brand/Logo'
 import { useSaved } from '../../saved/SavedContext'
 import { initialOf, useMe } from '../../community/me'
 import { useWelcome } from '../../welcome/WelcomeContext'
-import { BagIcon, CloseIcon, HeartIcon, MenuIcon, PersonIcon, TilesIcon } from '../icons/icons'
+import { BagIcon, CloseIcon, HeartIcon, InfoIcon, MenuIcon, PersonIcon, TilesIcon } from '../icons/icons'
 import { AskPreview, CommunityPreview, LibraryPreview, TryOnPreview } from './Previews'
 import { ViewChoices, ViewSwitch, useViewLabel } from './ViewSwitch'
 import styles from './Header.module.css'
@@ -319,6 +319,14 @@ export function Header() {
                     <PersonIcon size={20} />
                   </span>
                   Profile
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/about" className={styles.sheetIcon}>
+                  <span className={styles.sheetGlyph} aria-hidden="true">
+                    <InfoIcon size={20} />
+                  </span>
+                  About Fabrifind
                 </NavLink>
               </li>
             </ul>
