@@ -1,0 +1,12 @@
+{
+  "_note": "Manual crops (photo pixels) where the automatic flattest-window pick caught a fold, prop, floor or watermark. Optional 'flatten' = lighting blur in photo pixels (default size/12); smaller removes more fold shading, for smooth fabrics whose weave is only a few pixels fine. Optional 'matchPhoto': false keeps the crop's own average colour instead of the photo's lit-fabric colour.",
+  "tencel": { "x": 880, "y": 40, "size": 260, "flatten": 8 },
+  "hemp": { "x": 225, "y": 355, "size": 150 },
+  "linen": { "x": 250, "y": 790, "size": 190 },
+  "banana": { "x": 260, "y": 60, "size": 110 },
+  "cupro": { "x": 380, "y": 1000, "size": 180, "flatten": 5 },
+  "eri-silk": { "x": 760, "y": 760, "size": 280, "flatten": 10 },
+  "handloom-cotton": { "x": 150, "y": 600, "size": 180 },
+  "modal": { "x": 262, "y": 10, "size": 175, "flatten": 6 },
+  "lotus": { "x": 300, "y": 10, "size": 180, "flatten": 8 }
+}

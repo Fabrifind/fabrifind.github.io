@@ -1,0 +1,185 @@
+{
+  "tileSize": 768,
+  "materials": {
+    "tencel": {
+      "file": "tencel.jpg",
+      "name": "Tencel lyocell",
+      "photo": "materials/tencel_hero.jpg",
+      "photoSize": [
+        1200,
+        1200
+      ],
+      "crop": {
+        "x": 880,
+        "y": 40,
+        "size": 260,
+        "manual": true
+      },
+      "color": "#d2d4d1",
+      "sheen": 0.35,
+      "tileScale": 0.8
+    },
+    "hemp": {
+      "file": "hemp.jpg",
+      "name": "Hemp",
+      "photo": "materials/hemp_hero.jpg",
+      "photoSize": [
+        386,
+        518
+      ],
+      "crop": {
+        "x": 225,
+        "y": 355,
+        "size": 150,
+        "manual": true
+      },
+      "color": "#c0b6a3",
+      "sheen": 0.0,
+      "tileScale": 1.3
+    },
+    "linen": {
+      "file": "linen.jpg",
+      "name": "Linen",
+      "photo": "materials/linen_hero.jpg",
+      "photoSize": [
+        778,
+        1000
+      ],
+      "crop": {
+        "x": 250,
+        "y": 790,
+        "size": 190,
+        "manual": true
+      },
+      "color": "#c7b9a4",
+      "sheen": 0.0,
+      "tileScale": 1.0
+    },
+    "organic-cotton": {
+      "file": "organic-cotton.jpg",
+      "name": "Organic cotton",
+      "photo": "materials/organic-cotton_hero.jpg",
+      "photoSize": [
+        804,
+        1002
+      ],
+      "crop": {
+        "x": 230,
+        "y": 48,
+        "size": 321,
+        "manual": false
+      },
+      "color": "#cbae96",
+      "sheen": 0.05,
+      "tileScale": 1.0
+    },
+    "banana": {
+      "file": "banana.jpg",
+      "name": "Banana fibre",
+      "photo": "materials/banana_hero.jpg",
+      "photoSize": [
+        570,
+        760
+      ],
+      "crop": {
+        "x": 260,
+        "y": 60,
+        "size": 110,
+        "manual": true
+      },
+      "color": "#d8c9bd",
+      "sheen": 0.3,
+      "tileScale": 1.2
+    },
+    "cupro": {
+      "file": "cupro.jpg",
+      "name": "Cupro (Bemberg\u2122)",
+      "photo": "materials/cupro_hero.jpg",
+      "photoSize": [
+        941,
+        1200
+      ],
+      "crop": {
+        "x": 380,
+        "y": 1000,
+        "size": 180,
+        "manual": true
+      },
+      "color": "#e3e4da",
+      "sheen": 0.5,
+      "tileScale": 0.8
+    },
+    "eri-silk": {
+      "file": "eri-silk.jpg",
+      "name": "Eri silk",
+      "photo": "materials/eri-silk_hero.jpg",
+      "photoSize": [
+        1078,
+        1072
+      ],
+      "crop": {
+        "x": 760,
+        "y": 760,
+        "size": 280,
+        "manual": true
+      },
+      "color": "#cec6b9",
+      "sheen": 0.05,
+      "tileScale": 1.0
+    },
+    "handloom-cotton": {
+      "file": "handloom-cotton.jpg",
+      "name": "Handloom cotton / khadi",
+      "photo": "materials/handloom-cotton_hero.jpg",
+      "photoSize": [
+        800,
+        800
+      ],
+      "crop": {
+        "x": 150,
+        "y": 600,
+        "size": 180,
+        "manual": true
+      },
+      "color": "#e8e5dd",
+      "sheen": 0.03,
+      "tileScale": 1.25
+    },
+    "modal": {
+      "file": "modal.jpg",
+      "name": "Modal",
+      "photo": "materials/modal_hero.jpg",
+      "photoSize": [
+        447,
+        447
+      ],
+      "crop": {
+        "x": 262,
+        "y": 10,
+        "size": 175,
+        "manual": true
+      },
+      "color": "#ac8567",
+      "sheen": 0.4,
+      "tileScale": 0.8
+    },
+    "lotus": {
+      "file": "lotus.jpg",
+      "name": "Lotus fibre",
+      "photo": "materials/lotus_hero.jpg",
+      "photoSize": [
+        802,
+        935
+      ],
+      "crop": {
+        "x": 300,
+        "y": 10,
+        "size": 180,
+        "manual": true
+      },
+      "color": "#c6cccd",
+      "sheen": 0.03,
+      "tileScale": 1.2
+    }
+  }
+}

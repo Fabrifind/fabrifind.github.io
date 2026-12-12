@@ -11,6 +11,17 @@ Reads the original photos in Tryon_assets/ (never changed) and writes to public/
   <id>-outline.png  garments only: line drawing for the picker
   tryon.json        files, sizes, crop offsets and fit anchors
 and a preview sheet scripts/tryon/_check.png.
+
+It also builds one seamless fabric tile per material from that material's own photo
+(public/materials/<id>_hero.jpg, the photo the material page shows):
+  fabric/<id>.jpg   768x768 tile: flattest part of the photo, lighting flattened, seamless
+  fabric/fabric.json average colour, sheen, tile scale and the crop used (for the loupe)
+and a preview sheet scripts/tryon/_fabric_check.png. A wrong automatic crop can be
+overridden in scripts/tryon/fabric-crops.json: { "<id>": { "x": .., "y": .., "size": .. } }.
+
+    prepare.py            everything
+    prepare.py garments   garments and form only
+    prepare.py fabrics    fabric tiles only
 """
 from __future__ import annotations
 
@@ -312,7 +323,181 @@ def check_sheet(manifest: dict) -> None:
     sheet.save(HERE / "_check.png")
 
 
-def main() -> None:
+# ── fabric tiles ─────────────────────────────────────────────────────────────
+
+MATERIALS_JSON = ROOT / "data" / "materials.json"
+PHOTOS = ROOT / "public" / "materials"
+FABRIC_OUT = OUT / "fabric"
+TILE = 768
+WINDOW = 0.40  # crop side as a share of the photo's shorter side
+MARGIN = 0.06  # keep away from the photo's edges (watermarks, vignetting)
+
+# Sheen 0-0.6: lustrous/fluid fabrics shine, matte ones do not. Taken from the brief,
+# then from the drape field in materials.json for anything the brief does not name.
+SHEEN = {
+    "tencel": 0.35, "cupro": 0.5, "modal": 0.4, "viscose": 0.35, "mulberry-silk": 0.55,
+    "banana": 0.3,
+    "linen": 0.0, "hemp": 0.0, "handloom-cotton": 0.03, "khadi": 0.03, "eri-silk": 0.05, "lotus": 0.03,
+}
+SHEEN_BY_DRAPE = {"fluid": 0.35, "soft": 0.08, "medium": 0.05, "crisp": 0.0, "structured": 0.0}
+# Tile size multiplier on screen: coarse weaves a bit larger, fine smooth fabrics a bit smaller.
+TILE_SCALE = {
+    "handloom-cotton": 1.25, "khadi": 1.25, "hemp": 1.3, "banana": 1.2, "lotus": 1.2,
+    "tencel": 0.8, "cupro": 0.8, "modal": 0.8, "viscose": 0.8, "mulberry-silk": 0.75,
+}
+
+
+def flattest_window(rgb: np.ndarray) -> dict:
+    """Square window (WINDOW of the shorter side) with the fewest folds, edges, shadows and props.
+
+    Folds show up as brightness change at every scale above the weave, so the score is the
+    spread of a lightly blurred brightness (weave removed, folds kept) inside the window,
+    plus how far the window's colour is from the photo's typical fabric colour (floors,
+    spools and hands are a different colour)."""
+    h, w = rgb.shape[:2]
+    size = int(min(h, w) * WINDOW)
+    weave = max(2.0, min(h, w) / 250)
+    lum = ndi.gaussian_filter(luminance(rgb), weave)
+    chroma = rgb / np.maximum(rgb.sum(-1, keepdims=True), 1)
+    med = np.median(chroma.reshape(-1, 3), 0)
+    cdist = np.linalg.norm(chroma - med, axis=-1)
+
+    def integ(a):
+        return np.pad(a, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
+
+    I1, I2, IC = integ(lum), integ(lum * lum), integ(cdist)
+    m = int(min(h, w) * MARGIN)
+    best = None
+    step = max(2, size // 24)
+    n = size * size
+    for y in range(m, h - m - size + 1, step):
+        for x in range(m, w - m - size + 1, step):
+            def box(I):
+                return I[y + size, x + size] - I[y, x + size] - I[y + size, x] + I[y, x]
+            mean = box(I1) / n
+            var = max(box(I2) / n - mean * mean, 0)
+            score = np.sqrt(var) / max(mean, 0.05) + 3 * box(IC) / n
+            if best is None or score < best[0]:
+                best = (score, x, y)
+    return {"x": int(best[1]), "y": int(best[2]), "size": size}
+
+
+def flatten_lighting(crop: np.ndarray, sigma: float | None = None, avg: np.ndarray | None = None) -> np.ndarray:
+    """Divide out the photo's own shading so only weave, colour and fibre texture remain.
+    Default blur radius is 1/6 of the crop (sigma = size/12)."""
+    sigma = sigma or crop.shape[0] / 6 / 2
+    blur = np.stack([ndi.gaussian_filter(crop[..., c], sigma, mode="reflect") for c in range(3)], -1)
+    if avg is None:
+        avg = crop.reshape(-1, 3).mean(0)
+    return np.clip(crop / np.maximum(blur, 1) * avg, 0, 255)
+
+
+def make_seamless(t: np.ndarray) -> np.ndarray:
+    """Half-offset copies blended with sin^2/cos^2 weights: every copy has zero weight at its
+    own seam, so the result wraps with no seam and no mirror pattern. Blending lowers local
+    contrast, so the detail is scaled back up by 1/sqrt(sum of squared weights)."""
+    n = t.shape[0]
+    a = np.sin(np.pi * (np.arange(n) + 0.5) / n) ** 2
+    wx, wy = a[None, :], a[:, None]
+    mean = t.reshape(-1, 3).mean(0)
+    d = t - mean
+    h = n // 2
+    parts = [
+        (d, wy * wx),
+        (np.roll(d, h, 1), wy * (1 - wx)),
+        (np.roll(d, h, 0), (1 - wy) * wx),
+        (np.roll(np.roll(d, h, 0), h, 1), (1 - wy) * (1 - wx)),
+    ]
+    acc = sum(p * w[..., None] for p, w in parts)
+    norm = np.sqrt(sum(w ** 2 for _, w in parts))[..., None]
+    return np.clip(mean + acc / norm, 0, 255)
+
+
+def build_fabrics() -> None:
+    FABRIC_OUT.mkdir(parents=True, exist_ok=True)
+    crops_file = HERE / "fabric-crops.json"
+    overrides = json.loads(crops_file.read_text()) if crops_file.exists() else {}
+    overrides = {k: v for k, v in overrides.items() if not k.startswith("_")}
+    mats = json.loads(MATERIALS_JSON.read_text())["materials"]
+    out: dict = {}
+    skipped: list[str] = []
+    sheet_rows = []
+    for m in mats:
+        mid = m["id"]
+        photo = PHOTOS / f"{mid}_hero.jpg"
+        if not photo.exists():
+            skipped.append(mid)
+            continue
+        im = Image.open(photo).convert("RGB")
+        rgb = np.asarray(im, dtype=np.float32)
+        crop_box = overrides.get(mid) or flattest_window(rgb)
+        x, y, size = crop_box["x"], crop_box["y"], crop_box["size"]
+        crop = rgb[y : y + size, x : x + size]
+        avg = crop.reshape(-1, 3).mean(0)
+        if crop_box.get("matchPhoto", True):
+            # Flat patches usually sit in shade, so the crop's own average reads greyer and
+            # darker than the fabric looks in its photo. Use the photo's lit-fabric colour
+            # (pixels between its 50th and 90th brightness percentile) so the tile matches it.
+            hh, ww = rgb.shape[:2]
+            mg = int(min(hh, ww) * MARGIN)
+            px = rgb[mg:hh - mg, mg:ww - mg].reshape(-1, 3)
+            lum = luminance(px)
+            lo, hi = np.percentile(lum, [50, 90])  # lit fabric, not shadows or highlights
+            avg = px[(lum >= lo) & (lum <= hi)].mean(0)
+        flat = flatten_lighting(crop, crop_box.get("flatten"), avg)
+        tile = make_seamless(flat)
+        tile_im = Image.fromarray(tile.astype(np.uint8)).resize((TILE, TILE), Image.LANCZOS)
+        tile_im.save(FABRIC_OUT / f"{mid}.jpg", quality=88, optimize=True)
+        drape = (m.get("lenses", {}).get("basic", {}).get("drape") or "").lower()
+        sheen = SHEEN.get(mid)
+        if sheen is None:
+            sheen = next((v for k, v in SHEEN_BY_DRAPE.items() if k in drape), 0.05)
+        out[mid] = {
+            "file": f"{mid}.jpg",
+            "name": m["name"],
+            "photo": f"materials/{mid}_hero.jpg",
+            "photoSize": [im.width, im.height],
+            "crop": {"x": x, "y": y, "size": size, "manual": mid in overrides},
+            "color": "#%02x%02x%02x" % tuple(int(round(c)) for c in avg),
+            "sheen": sheen,
+            "tileScale": TILE_SCALE.get(mid, 1.0),
+        }
+        sheet_rows.append((mid, im, crop_box, Image.fromarray(crop.astype(np.uint8)), tile_im))
+        print("fabric", mid, crop_box, "upscale x%.1f" % (TILE / size))
+    (FABRIC_OUT / "fabric.json").write_text(json.dumps({"tileSize": TILE, "materials": out}, indent=2) + "\n")
+    fabric_sheet(sheet_rows)
+    if skipped:
+        print("SKIPPED (no photo):", ", ".join(skipped))
+
+
+def fabric_sheet(rows) -> None:
+    H = 300
+    lines = []
+    for mid, im, box, crop, tile in rows:
+        sc = H / im.height
+        ph = im.resize((round(im.width * sc), H), Image.LANCZOS)
+        d = ImageDraw.Draw(ph)
+        d.rectangle([box["x"] * sc, box["y"] * sc, (box["x"] + box["size"]) * sc, (box["y"] + box["size"]) * sc], outline=(255, 0, 60), width=3)
+        d.text((6, 6), mid, fill=(255, 0, 60))
+        c = crop.resize((H, H), Image.LANCZOS)
+        t = tile.resize((H // 3 + 1, H // 3 + 1), Image.LANCZOS)
+        tiled = Image.new("RGB", (H, H))
+        for i in range(3):
+            for j in range(3):
+                tiled.paste(t, (i * (H // 3), j * (H // 3)))
+        big = tile.resize((H, H), Image.LANCZOS)
+        row = Image.new("RGB", (ph.width + 3 * H + 30, H), "white")
+        row.paste(ph, (0, 0)); row.paste(c, (ph.width + 10, 0)); row.paste(big, (ph.width + H + 20, 0))
+        row.paste(tiled, (ph.width + 2 * H + 30, 0))
+        lines.append(row)
+    W = max(r.width for r in lines)
+    sheet = Image.new("RGB", (W * 2 + 20, ((len(lines) + 1) // 2) * (H + 10)), "white")
+    for i, r in enumerate(lines):
+        sheet.paste(r, ((i % 2) * (W + 20), (i // 2) * (H + 10)))
+    sheet.save(HERE / "_fabric_check.png")
+
+
+def build_garments() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     form = process(FORM, garment=False)
     garments = [process(g, garment=True) for g in GARMENTS]
@@ -331,6 +516,16 @@ def main() -> None:
     existing.write_text(json.dumps(manifest, indent=2) + "\n")
     check_sheet(manifest)
     print("wrote", existing)
+
+
+def main() -> None:
+    import sys
+
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what in ("all", "garments"):
+        build_garments()
+    if what in ("all", "fabrics"):
+        build_fabrics()
 
 
 if __name__ == "__main__":
