@@ -1,5 +1,6 @@
+import type { CSSProperties } from 'react'
 import { tryonUrl } from './assets'
-import type { GarmentDef } from './garments'
+import type { GarmentDef, GarmentKind } from './garments'
 import styles from './GarmentRail.module.css'
 
 type Props = {
@@ -7,58 +8,59 @@ type Props = {
   /** the garments being worn */
   active: string[]
   onPick: (id: string) => void
-  /** the current project, if there is one: its name and garments come first */
-  project?: { name: string; garments: GarmentDef[] } | null
 }
 
-function Tile({ g, active, onPick }: { g: GarmentDef; active: boolean; onPick: (id: string) => void }) {
+const GROUPS: { kind: GarmentKind; label: string }[] = [
+  { kind: 'dress', label: 'Dresses' },
+  { kind: 'top', label: 'Tops' },
+  { kind: 'skirt', label: 'Skirts' },
+]
+
+function Card({ g, active, onPick }: { g: GarmentDef; active: boolean; onPick: (id: string) => void }) {
+  // the garment's own line drawing, used as a mask so it can turn burgundy when worn
+  const drawing = { '--drawing': `url("${tryonUrl(`${g.id}-outline.png`)}")` } as CSSProperties
   return (
     <li>
       <button
         type="button"
-        className={`${styles.tile} ${active ? styles.active : ''}`}
+        className={`${styles.card} ${active ? styles.active : ''}`}
         aria-pressed={active}
         onClick={() => onPick(g.id)}
       >
-        {g.kind ? (
-          <img className={styles.icon} src={tryonUrl(`${g.id}-outline.png`)} alt="" aria-hidden="true" />
-        ) : (
-          <svg viewBox="0 0 48 48" className={styles.icon} aria-hidden="true">
-            <path d={g.icon} />
-          </svg>
-        )}
+        <span className={styles.drawing} style={drawing} aria-hidden="true" />
         <span className={styles.name}>{g.name}</span>
       </button>
     </li>
   )
 }
 
-/** The garment rail: the project's garments first (if any), then all of them. */
-export function GarmentRail({ garments, active, onPick, project }: Props) {
+/** The garment picker: dresses, tops and skirts, each a line drawing of the garment. */
+export function GarmentRail({ garments, active, onPick }: Props) {
+  if (!garments.length) {
+    return (
+      <section className={styles.rail} aria-label="Garments">
+        <p className={styles.empty}>menswear garments arrive with the menswear model</p>
+      </section>
+    )
+  }
   return (
     <section className={styles.rail} aria-label="Garments">
-      {project && project.garments.length > 0 && (
-        <div className={styles.row}>
-          <p className={styles.project}>{project.name}</p>
-          <ul className={styles.tiles}>
-            {project.garments.map((g) => (
-              <Tile key={g.id} g={g} active={active.includes(g.id)} onPick={onPick} />
-            ))}
-          </ul>
-        </div>
-      )}
-      <div className={styles.row}>
-        <p className={styles.heading}>All garments</p>
-        {garments.length ? (
-          <ul className={styles.tiles}>
-            {garments.map((g) => (
-              <Tile key={g.id} g={g} active={active.includes(g.id)} onPick={onPick} />
-            ))}
-          </ul>
-        ) : (
-          <p className={styles.empty}>menswear garments arrive with the menswear model</p>
-        )}
-      </div>
+      {GROUPS.map(({ kind, label }) => {
+        const list = garments.filter((g) => g.kind === kind)
+        if (!list.length) return null
+        return (
+          <div key={kind} className={styles.group} role="group" aria-labelledby={`garments-${kind}`}>
+            <p id={`garments-${kind}`} className={styles.label}>
+              {label}
+            </p>
+            <ul className={styles.cards}>
+              {list.map((g) => (
+                <Card key={g.id} g={g} active={active.includes(g.id)} onPick={onPick} />
+              ))}
+            </ul>
+          </div>
+        )
+      })}
     </section>
   )
 }

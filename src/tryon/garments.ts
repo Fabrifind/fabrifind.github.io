@@ -1,4 +1,4 @@
-// Every garment on the try-on rail. Womenswear garments are real white garment
+// The seven garments on the try-on rail, in rail order. They are real white garment
 // photos (public/tryon/, made by scripts/tryon/prepare.py) worn on a dress form;
 // how each one sits on the form lives in public/tryon/tryon.json.
 //
@@ -18,8 +18,8 @@ export type GarmentDef = {
   name: string
   model: ModelId
   covers: 'top' | 'bottom' | 'both'
-  /** womenswear only: how it combines with others on the form */
-  kind?: GarmentKind
+  /** how it combines with others on the form, and its group on the rail */
+  kind: GarmentKind
   /** where it ends, in words */
   length: string
   tags: GarmentTag[]
@@ -27,8 +27,6 @@ export type GarmentDef = {
   match: string[]
   /** list items with these words are about another garment ("slip dresses" isn't an A-line dress) */
   unless?: string[]
-  /** a small line drawing, 48 × 48 (menswear placeholders) */
-  icon?: string
 }
 
 /* ───────────────────────── womenswear ───────────────────────── */
@@ -111,29 +109,8 @@ const W: GarmentDef[] = [
   },
 ]
 
-/* ───────────────────────── menswear (listed until the model exists) ───────────────────────── */
-
-const M = (
-  id: string,
-  name: string,
-  covers: GarmentDef['covers'],
-  tags: GarmentTag[],
-  match: string[],
-  icon: string,
-): GarmentDef => ({ id: `m-${id}`, name, model: 'man', covers, length: '', tags, match, icon })
-
-const MEN: GarmentDef[] = [
-  M('tshirt', 'T-shirt', 'top', ['everyday'], ['t-shirt', 'tee', 'basics'], 'M18 8c2 3 10 3 12 0l8 4-3 7-4-2v23H17V17l-4 2-3-7z'),
-  M('tank', 'Tank', 'top', ['everyday'], ['tank', 'basics'], 'M19 6c1 6 9 6 10 0l3 2v32H16V8z'),
-  M('shirt', 'Shirt', 'top', ['everyday', 'structured'], ['shirt'], 'M20 7l4 5 4-5 7 3 3 25h-5l-2-18v24H17V17l-2 18h-5l3-25z M24 12v29'),
-  M('overshirt', 'Overshirt', 'top', ['structured'], ['overshirt', 'shirt', 'layers', 'jacket'], 'M19 6l5 5 5-5 8 3 3 27h-6l-1-18v22H15V18l-1 18H8l3-27z M24 11v31 M17 18h5v5h-5z M26 18h5v5h-5z'),
-  M('kurta', 'Kurta', 'both', ['everyday', 'yardage'], ['kurta', 'tunic'], 'M21 6h6l1 3 7 3 3 14h-5l-1-7 2 24H13l2-24-1 7H9l3-14 7-3z M24 9v8'),
-  M('trousers', 'Trousers', 'bottom', ['tailored', 'yardage'], ['trouser', 'pants'], 'M17 7h14l3 34h-8l-2-22-2 22h-8z'),
-  M('shorts', 'Shorts', 'bottom', ['everyday'], ['shorts'], 'M17 10h14l3 18h-8l-2-8-2 8h-8z'),
-  M('jacket', 'Jacket', 'top', ['structured', 'tailored'], ['jacket', 'layers'], 'M19 6l5 14 5-14 7 3 3 27h-5l-1-18v22H15V18l-1 18H9l3-27z M24 20v22'),
-]
-
-export const GARMENTS: GarmentDef[] = [...W, ...MEN]
+// Menswear has no garments until its model exists.
+export const GARMENTS: GarmentDef[] = W
 
 /* ───────────────────────── outfits ───────────────────────── */
 
@@ -194,6 +171,7 @@ export function garmentById(id: string | null | undefined): GarmentDef | undefin
     name: `${parts[1].name} + ${parts[0].name.toLowerCase()}`,
     model: 'woman',
     covers: 'both',
+    kind: parts[1].kind,
     length: parts[0].length,
     tags: parts[0].tags.filter((t) => parts[1].tags.includes(t)),
     match: [...parts[0].match, ...parts[1].match],

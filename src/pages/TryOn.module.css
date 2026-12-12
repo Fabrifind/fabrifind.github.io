@@ -170,13 +170,6 @@
   background: radial-gradient(circle at 35% 32%, var(--paper), var(--pearl-mid) 60%, var(--pearl-deep));
 }
 
-.status {
-  min-height: 18px;
-  margin: 8px 0 0;
-  font-size: 12.5px;
-  color: var(--small-text);
-}
-
 /* tablets and phones: model first, then fabrics, rail, fit note and sketch */
 @media (max-width: 1023px) {
   .grid {

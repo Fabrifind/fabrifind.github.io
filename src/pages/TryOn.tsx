@@ -300,7 +300,7 @@ export function TryOn() {
         </motion.div>
 
         <motion.div className={styles.rail} {...reveal(2, { y: 8 })}>
-          <GarmentRail garments={garmentsFor(model)} active={parts} onPick={pickGarment} project={null} />
+          <GarmentRail garments={garmentsFor(model)} active={parts} onPick={pickGarment} />
           {pins.length > 0 && (
             <PinnedLooks
               pins={pins}
@@ -326,7 +326,7 @@ export function TryOn() {
             motionNote={motionNote}
             dyeName={dye ? dyeName(dye) : null}
           />
-          <SketchPad fabric={fabric} />
+          <SketchPad />
         </motion.aside>
       </div>
 
