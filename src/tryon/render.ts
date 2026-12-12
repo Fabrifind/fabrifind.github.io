@@ -240,7 +240,45 @@ export function layoutOf(scene: Pick<Scene, 'form' | 'camera'> & { items: { asse
   }
 }
 
-export function drawScene(ctx: CanvasRenderingContext2D, scene: Scene, W: number, H: number, dpr: number): Layout {
+/** A fabric being revealed on a garment: the old dressing, and how far (0…1, eased) the new one has come down. */
+export type Reveal = { prev: Dressing; t: number }
+
+export const sameDress = (a: Dressing, b: Dressing) => a.fabric?.file === b.fabric?.file && a.dye === b.dye
+
+/** How soft the wipe's leading edge is, as a share of the garment's height. */
+const WIPE_FEATHER = 0.14
+let wipeCanvas: HTMLCanvasElement | null = null
+
+/** The new layer, shown from its top down to `t` of the way to the hem, with a feathered edge. */
+function wipedLayer(layer: HTMLCanvasElement, t: number): HTMLCanvasElement {
+  const c = (wipeCanvas ??= document.createElement('canvas'))
+  if (c.width !== layer.width) c.width = layer.width
+  if (c.height !== layer.height) c.height = layer.height
+  const x = c.getContext('2d')!
+  x.globalCompositeOperation = 'copy'
+  x.drawImage(layer, 0, 0)
+  const h = layer.height
+  const f = h * WIPE_FEATHER
+  // the edge travels from just above the top (nothing shown) to a feather below the hem (all shown)
+  const edge = -f + t * (h + 2 * f)
+  const g = x.createLinearGradient(0, edge - f, 0, edge)
+  g.addColorStop(0, 'rgba(0,0,0,1)')
+  g.addColorStop(1, 'rgba(0,0,0,0)')
+  x.globalCompositeOperation = 'destination-in'
+  x.fillStyle = g
+  x.fillRect(0, 0, c.width, h)
+  x.globalCompositeOperation = 'source-over'
+  return c
+}
+
+export function drawScene(
+  ctx: CanvasRenderingContext2D,
+  scene: Scene,
+  W: number,
+  H: number,
+  dpr: number,
+  reveals?: Map<string, Reveal>,
+): Layout {
   const L = layoutOf(scene, W, H)
   ctx.setTransform(1, 0, 0, 1, 0, 0)
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
@@ -252,7 +290,12 @@ export function drawScene(ctx: CanvasRenderingContext2D, scene: Scene, W: number
   scene.items.forEach((it, i) => {
     const p = L.garments[i].placed
     const tilePx = L.tilePx * (it.dress.fabric?.tileScale ?? 1)
+    const reveal = reveals?.get(it.asset.id)
     const layer = garmentLayer(it.asset, it.res, it.dress, p, f, tilePx, dpr)
+    // mid-reveal: the old fabric underneath until the new one has covered it
+    const under = reveal && reveal.t < 1
+      ? garmentLayer(it.asset, it.res, reveal.prev, p, f, L.tilePx * (reveal.prev.fabric?.tileScale ?? 1), dpr)
+      : null
     const gw = it.res.w * p.s
     const gh = it.res.h * p.s
     ctx.save()
@@ -262,7 +305,12 @@ export function drawScene(ctx: CanvasRenderingContext2D, scene: Scene, W: number
       ctx.transform(1, 0, scene.sway / Math.max(gh, 1), 1, 0, 0)
       ctx.translate(-(p.x + gw / 2), -p.y)
     }
-    ctx.drawImage(layer, p.x, p.y, gw, gh)
+    if (under && reveal) {
+      ctx.drawImage(under, p.x, p.y, gw, gh)
+      ctx.drawImage(wipedLayer(layer, reveal.t), p.x, p.y, gw, gh)
+    } else {
+      ctx.drawImage(layer, p.x, p.y, gw, gh)
+    }
     ctx.restore()
   })
   return L
@@ -279,4 +327,33 @@ export function garmentAt(scene: Scene, L: Layout, px: number, py: number): stri
     if (it.res.alpha[v * it.res.w + u] > 100) return it.asset.id
   }
   return null
+}
+
+/**
+ * The fabric under a stage point, and where in the material's photo that bit of cloth
+ * came from (photo pixels), for the loupe.
+ */
+export function fabricAt(scene: Scene, L: Layout, px: number, py: number) {
+  const id = garmentAt(scene, L, px, py)
+  const it = id ? scene.items.find((i) => i.asset.id === id) : null
+  const fabric = it?.dress.fabric
+  if (!fabric) return null
+  const tp = L.tilePx * fabric.tileScale
+  const frac = (n: number) => n - Math.floor(n)
+  // the pattern starts at the form's top-left corner (see garmentLayer)
+  const u = frac((px - L.form.x) / tp)
+  const v = frac((py - L.form.y) / tp)
+  const { x, y, size, rotate = 0 } = fabric.crop
+  const cx = x + size / 2
+  const cy = y + size / 2
+  const dx = (u - 0.5) * size
+  const dy = (v - 0.5) * size
+  // a straightened crop: undo its turn to find the spot in the original photo
+  const a = (rotate * Math.PI) / 180
+  return {
+    garment: id!,
+    fabric,
+    photoX: cx + Math.cos(a) * dx - Math.sin(a) * dy,
+    photoY: cy + Math.sin(a) * dx + Math.cos(a) * dy,
+  }
 }

@@ -55,6 +55,28 @@
   justify-items: center;
 }
 
+/* what is on the form, right under it */
+.caption {
+  margin: 12px 0 0;
+  max-width: 100%;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.captionLink {
+  color: var(--wine);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.captionLink:hover {
+  text-decoration-thickness: 2px;
+}
+
 .rail {
   grid-area: rail;
   min-width: 0;

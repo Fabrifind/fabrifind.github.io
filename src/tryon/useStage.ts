@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { byId } from '../data/materials'
 import {
   garmentAsset,
@@ -10,7 +10,7 @@ import {
   useTryonData,
 } from './assets'
 import { dyeColor } from './looks'
-import { drawScene, type Camera, type Layout, type Scene } from './render'
+import { drawScene, sameDress, type Camera, type Dressing, type Layout, type Reveal, type Scene } from './render'
 
 /** What to put on the form: garment ids (skirt first), the fabric on each, and one dye. */
 export type Outfit = { parts: string[]; fabrics: Record<string, string | null>; dye: string | null }
@@ -59,13 +59,24 @@ export function useScene(outfit: Outfit, camera?: Camera): Scene | null {
   return scene
 }
 
+/** How long a fabric takes to sweep from the shoulders (or the skirt's waist) to the hem. */
+const REVEAL_MS = 650
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3)
+
 /**
  * Keeps a canvas the size of its box at the screen's pixel density and draws the
  * scene into it. Returns the last layout (where the form and garments are) in a ref.
+ * With `animate`, a garment whose fabric (or dye) changes shows the new one sweeping
+ * down over the old; without it the new one simply replaces the old.
  */
-export function useStageCanvas(canvas: RefObject<HTMLCanvasElement>, scene: Scene | null, sway = 0) {
+export function useStageCanvas(canvas: RefObject<HTMLCanvasElement>, scene: Scene | null, sway = 0, animate = false) {
   const layout = useRef<Layout | null>(null)
   const [size, setSize] = useState({ w: 0, h: 0, dpr: 1 })
+  const latest = useRef({ scene, sway, size })
+  latest.current = { scene, sway, size }
+  const reveals = useRef(new Map<string, { prev: Dressing; start: number }>())
+  const shown = useRef<Scene | null>(null)
+  const raf = useRef(0)
 
   useLayoutEffect(() => {
     const el = canvas.current
@@ -90,23 +101,60 @@ export function useStageCanvas(canvas: RefObject<HTMLCanvasElement>, scene: Scen
     }
   }, [canvas])
 
-  useLayoutEffect(() => {
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
+  /** Draws the latest scene; true while a reveal is still running. */
+  const paint = useCallback(() => {
     const el = canvas.current
-    if (!el || !size.w || !size.h) return
+    const { scene, sway, size } = latest.current
+    if (!el || !size.w || !size.h) return false
     const dpr = Math.min(size.dpr, 3)
     const W = Math.round(size.w * dpr)
     const H = Math.round(size.h * dpr)
     if (el.width !== W) el.width = W
     if (el.height !== H) el.height = H
     const ctx = el.getContext('2d')
-    if (!ctx) return
+    if (!ctx) return false
     if (!scene) {
       ctx.clearRect(0, 0, W, H)
       layout.current = null
-      return
+      return false
     }
-    layout.current = drawScene(ctx, { ...scene, sway }, size.w, size.h, dpr)
-  }, [canvas, scene, size, sway])
+    const now = performance.now()
+    const live = new Map<string, Reveal>()
+    reveals.current.forEach((r, id) => {
+      const t = (now - r.start) / REVEAL_MS
+      if (t >= 1) reveals.current.delete(id)
+      else live.set(id, { prev: r.prev, t: easeOut(Math.max(0, t)) })
+    })
+    layout.current = drawScene(ctx, { ...scene, sway }, size.w, size.h, dpr, live)
+    return reveals.current.size > 0
+  }, [canvas])
+
+  useLayoutEffect(() => {
+    // a garment still on the form whose dressing changed: sweep the new fabric over the old
+    const before = shown.current
+    if (scene !== before) {
+      if (!animate || !scene) reveals.current.clear()
+      else if (before) {
+        const now = performance.now()
+        scene.items.forEach((it) => {
+          const old = before.items.find((o) => o.asset.id === it.asset.id)
+          if (old && !sameDress(old.dress, it.dress)) reveals.current.set(it.asset.id, { prev: old.dress, start: now })
+        })
+        // garments taken off stop revealing
+        reveals.current.forEach((_, id) => !scene.items.some((i) => i.asset.id === id) && reveals.current.delete(id))
+      }
+      shown.current = scene
+    }
+    cancelAnimationFrame(raf.current)
+    if (paint()) {
+      const step = () => {
+        if (paint()) raf.current = requestAnimationFrame(step)
+      }
+      raf.current = requestAnimationFrame(step)
+    }
+  }, [scene, size, sway, animate, paint])
 
   return { layout, size }
 }

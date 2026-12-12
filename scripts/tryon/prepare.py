@@ -471,7 +471,7 @@ def build_fabrics() -> None:
             "name": m["name"],
             "photo": f"materials/{mid}_hero.jpg",
             "photoSize": [im.width, im.height],
-            "crop": {"x": x, "y": y, "size": size, "manual": mid in overrides},
+            "crop": {"x": x, "y": y, "size": size, "manual": mid in overrides, **({"rotate": crop_box["rotate"]} if crop_box.get("rotate") else {})},
             "color": "#%02x%02x%02x" % tuple(int(round(c)) for c in avg),
             "sheen": sheen,
             "tileScale": TILE_SCALE.get(mid, TILE_SCALE_DEFAULT),

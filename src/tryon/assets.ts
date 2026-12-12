@@ -31,7 +31,8 @@ export type FabricAsset = {
   name: string
   photo: string
   photoSize: Pt
-  crop: { x: number; y: number; size: number }
+  /** where the tile was cut from the photo; rotate: degrees counter-clockwise it was straightened by */
+  crop: { x: number; y: number; size: number; rotate?: number }
   color: string
   sheen: number
   tileScale: number

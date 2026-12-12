@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useCompare } from '../compare/CompareContext'
 import { byId, materials } from '../data/materials'
@@ -35,6 +35,33 @@ function suitedGarment(fabricId: string | null) {
   const m = fabricId ? byId(fabricId) : null
   if (!m) return 'slip-dress'
   return garmentsFor('woman').find((g) => verdict(g, m).kind === 'good')?.id ?? 'slip-dress'
+}
+
+/**
+ * "Hemp on Ruched cami top · Modal on Midi skirt", top to bottom; each material name
+ * opens its page. A garment still in plain white is named on its own.
+ */
+function StageCaption({ parts, fabrics }: { parts: string[]; fabrics: Record<string, string | null> }) {
+  const lines = [...parts].reverse().map((p) => ({ g: garmentById(p), m: fabrics[p] ? byId(fabrics[p]!) : undefined }))
+  return (
+    <p className={styles.caption}>
+      {lines.map(({ g, m }, i) => (
+        <span key={g?.id ?? i}>
+          {i > 0 && <span aria-hidden="true"> · </span>}
+          {m ? (
+            <>
+              <Link to={`/material/${m.id}`} className={styles.captionLink}>
+                {m.name}
+              </Link>{' '}
+              on {g?.name}
+            </>
+          ) : (
+            <>{g?.name} in plain white</>
+          )}
+        </span>
+      ))}
+    </p>
+  )
 }
 
 /** /try-on: pick a garment, drop a fabric on the dress form, see it worn. */
@@ -222,6 +249,7 @@ export function TryOn() {
                 : 'Bare dress form'
             }
           />
+          {ready && parts.length > 0 && <StageCaption parts={parts} fabrics={outfitFabrics} />}
           {fit && ready && (
             <FitPanel
               garments={parts}

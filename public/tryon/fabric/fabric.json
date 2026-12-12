@@ -139,7 +139,8 @@
         "x": 150,
         "y": 600,
         "size": 180,
-        "manual": true
+        "manual": true,
+        "rotate": 45
       },
       "color": "#e8e5dd",
       "sheen": 0.03,
