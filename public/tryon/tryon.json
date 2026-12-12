@@ -1,0 +1,358 @@
+{
+  "form": {
+    "file": "dress-form.png",
+    "size": [
+      236,
+      940
+    ],
+    "crop": {
+      "x": 201,
+      "y": 18,
+      "sourceSize": [
+        670,
+        1000
+      ]
+    },
+    "anchors": {
+      "neck": [
+        117,
+        109
+      ],
+      "shoulderL": [
+        4,
+        158
+      ],
+      "shoulderR": [
+        230,
+        158
+      ],
+      "waistL": [
+        47,
+        318
+      ],
+      "waistR": [
+        189,
+        318
+      ]
+    }
+  },
+  "garments": [
+    {
+      "id": "a-line-dress",
+      "name": "A-line dress",
+      "type": "dress",
+      "file": "a-line-dress.png",
+      "size": [
+        898,
+        1388
+      ],
+      "crop": {
+        "x": 148,
+        "y": 231,
+        "sourceSize": [
+          1200,
+          1800
+        ]
+      },
+      "shade": "a-line-dress-shade.png",
+      "outline": "a-line-dress-outline.png",
+      "anchors": {
+        "neck": [
+          450,
+          31
+        ],
+        "shoulderL": [
+          226,
+          28
+        ],
+        "shoulderR": [
+          675,
+          34
+        ],
+        "waistL": [
+          227,
+          625
+        ],
+        "waistR": [
+          670,
+          625
+        ]
+      },
+      "nudge": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "flowy-maxi-dress",
+      "name": "Flowy maxi dress",
+      "type": "dress",
+      "file": "flowy-maxi-dress.png",
+      "size": [
+        505,
+        1347
+      ],
+      "crop": {
+        "x": 340,
+        "y": 142,
+        "sourceSize": [
+          1200,
+          1598
+        ]
+      },
+      "shade": "flowy-maxi-dress-shade.png",
+      "outline": "flowy-maxi-dress-outline.png",
+      "anchors": {
+        "neck": [
+          258,
+          14
+        ],
+        "shoulderL": [
+          126,
+          7
+        ],
+        "shoulderR": [
+          391,
+          20
+        ],
+        "waistL": [
+          136,
+          418
+        ],
+        "waistR": [
+          383,
+          418
+        ]
+      },
+      "nudge": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "slip-dress",
+      "name": "Slip dress",
+      "type": "dress",
+      "file": "slip-dress.png",
+      "size": [
+        377,
+        932
+      ],
+      "crop": {
+        "x": 335,
+        "y": 196,
+        "sourceSize": [
+          1050,
+          1400
+        ]
+      },
+      "shade": "slip-dress-shade.png",
+      "outline": "slip-dress-outline.png",
+      "anchors": {
+        "neck": [
+          187,
+          66
+        ],
+        "shoulderL": [
+          28,
+          68
+        ],
+        "shoulderR": [
+          346,
+          64
+        ],
+        "waistL": [
+          54,
+          359
+        ],
+        "waistR": [
+          321,
+          359
+        ]
+      },
+      "nudge": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "top-1",
+      "name": "Ruched cami top",
+      "type": "top",
+      "file": "top-1.png",
+      "size": [
+        456,
+        752
+      ],
+      "crop": {
+        "x": 141,
+        "y": 10,
+        "sourceSize": [
+          735,
+          773
+        ]
+      },
+      "shade": "top-1-shade.png",
+      "outline": "top-1-outline.png",
+      "anchors": {
+        "neck": [
+          226,
+          51
+        ],
+        "shoulderL": [
+          3,
+          40
+        ],
+        "shoulderR": [
+          450,
+          62
+        ],
+        "waistL": [
+          27,
+          238
+        ],
+        "waistR": [
+          428,
+          238
+        ]
+      },
+      "nudge": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "top-2",
+      "name": "Bandeau top",
+      "type": "top",
+      "file": "top-2.png",
+      "size": [
+        437,
+        513
+      ],
+      "crop": {
+        "x": 151,
+        "y": 235,
+        "sourceSize": [
+          736,
+          981
+        ]
+      },
+      "shade": "top-2-shade.png",
+      "outline": "top-2-outline.png",
+      "anchors": {
+        "neck": [
+          218,
+          37
+        ],
+        "shoulderL": [
+          32,
+          29
+        ],
+        "shoulderR": [
+          403,
+          45
+        ],
+        "waistL": [
+          34,
+          176
+        ],
+        "waistR": [
+          400,
+          176
+        ]
+      },
+      "nudge": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "top-3",
+      "name": "Corset top",
+      "type": "top",
+      "file": "top-3.png",
+      "size": [
+        453,
+        630
+      ],
+      "crop": {
+        "x": 141,
+        "y": 237,
+        "sourceSize": [
+          736,
+          1104
+        ]
+      },
+      "shade": "top-3-shade.png",
+      "outline": "top-3-outline.png",
+      "anchors": {
+        "neck": [
+          226,
+          52
+        ],
+        "shoulderL": [
+          6,
+          51
+        ],
+        "shoulderR": [
+          446,
+          53
+        ],
+        "waistL": [
+          57,
+          287
+        ],
+        "waistR": [
+          395,
+          287
+        ]
+      },
+      "nudge": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    },
+    {
+      "id": "midi-skirt",
+      "name": "Midi skirt",
+      "type": "skirt",
+      "file": "midi-skirt.png",
+      "size": [
+        927,
+        1387
+      ],
+      "crop": {
+        "x": 140,
+        "y": 110,
+        "sourceSize": [
+          1200,
+          1598
+        ]
+      },
+      "shade": "midi-skirt-shade.png",
+      "outline": "midi-skirt-outline.png",
+      "anchors": {
+        "waistL": [
+          256,
+          42
+        ],
+        "waistR": [
+          672,
+          45
+        ]
+      },
+      "nudge": {
+        "x": 0,
+        "y": 0,
+        "scale": 1
+      }
+    }
+  ]
+}
