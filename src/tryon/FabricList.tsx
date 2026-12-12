@@ -1,6 +1,6 @@
 import { FabricSwatch } from '../components/FabricSwatch/FabricSwatch'
 import { priceText, type Material } from '../data/materials'
-import { DRAG_TYPE } from './ModelStage'
+import { DRAG_TYPE } from './FormStage'
 import styles from './FabricList.module.css'
 
 export type Source = 'shortlist' | 'wishlist' | 'all'

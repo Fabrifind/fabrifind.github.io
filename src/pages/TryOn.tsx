@@ -10,14 +10,15 @@ import { CompareLooks } from '../tryon/CompareLooks'
 import { FabricList, type Source } from '../tryon/FabricList'
 import { FitNote } from '../tryon/FitNote'
 import { GarmentRail } from '../tryon/GarmentRail'
-import { drapeFor } from '../tryon/LookFigure'
-import { ModelStage } from '../tryon/ModelStage'
+import { drapeFor, outfitOf } from '../tryon/LookFigure'
+import { FormStage } from '../tryon/FormStage'
+import { FitPanel } from '../tryon/FitMode'
 import { PinnedLooks } from '../tryon/PinnedLooks'
 import { SketchPad } from '../tryon/SketchPad'
 import { movesText } from '../tryon/drape'
-import { preloadTile } from '../tryon/fabricTile'
+import { loadData, loadFabricTile } from '../tryon/assets'
 import { verdict } from '../tryon/verdict'
-import { garmentById, garmentsFor } from '../tryon/garments'
+import { garmentById, garmentsFor, outfitId, outfitParts, withGarment } from '../tryon/garments'
 import { DYES, dyeName, sameLook, usePins, type Look } from '../tryon/looks'
 import { useSaveToProjects } from '../projects/ProjectsContext'
 import type { ModelId } from '../tryon/manifest'
@@ -32,11 +33,11 @@ const MODEL_WORDS: { id: ModelId; label: string }[] = [
 /** First garment the fabric is a good match for, so a "try it on" link opens on something that suits it. */
 function suitedGarment(fabricId: string | null) {
   const m = fabricId ? byId(fabricId) : null
-  if (!m) return 'base'
-  return garmentsFor('woman').find((g) => g.id !== 'base' && verdict(g, m).kind === 'good')?.id ?? 'slip-dress'
+  if (!m) return 'slip-dress'
+  return garmentsFor('woman').find((g) => verdict(g, m).kind === 'good')?.id ?? 'slip-dress'
 }
 
-/** /try-on: pick a garment, drop a fabric on the model, see it worn. */
+/** /try-on: pick a garment, drop a fabric on the dress form, see it worn. */
 export function TryOn() {
   const reveal = useReveal()
   const { reducedMotion } = useIntro()
@@ -45,44 +46,44 @@ export function TryOn() {
   const { wishlist } = useSaved()
 
   const urlMaterial = byId(params.get('material') ?? '')?.id ?? null
-  const urlGarment = garmentById(params.get('garment'))
   const urlModel = params.get('model')
   const urlDye = DYES.find((d) => d.id && d.id === params.get('dye'))?.id ?? null
+  const fit = params.get('fit') === '1'
   const [model, setModel] = useState<ModelId>(urlModel === 'man' || urlModel === 'woman' ? urlModel : 'woman')
-  const [view, setView] = useState<'front' | 'back'>('front')
-  const [fabric, setFabric] = useState<string | null>(urlMaterial)
-  const [garment, setGarment] = useState<string>(
-    urlGarment && urlGarment.model === (urlModel === 'man' ? 'man' : 'woman') ? urlGarment.id : suitedGarment(urlMaterial),
+  // the outfit on the form: one dress, or a top and/or the skirt (skirt first); each garment has its own fabric
+  const [parts, setParts] = useState<string[]>(() => {
+    const fromUrl = outfitParts(params.get('garment'))
+    return fromUrl.length ? fromUrl : urlMaterial ? [suitedGarment(urlMaterial)] : []
+  })
+  const [fabrics, setFabrics] = useState<Record<string, string | null>>(() =>
+    Object.fromEntries(outfitParts(params.get('garment') || (urlMaterial ? suitedGarment(urlMaterial) : '')).map((p) => [p, urlMaterial])),
   )
+  // the garment picked or dressed most recently: a tapped fabric goes onto it
+  const [active, setActive] = useState<string | null>(() => parts[parts.length - 1] ?? null)
   const [dye, setDye] = useState<string | null>(urlDye)
   const openSave = useSaveToProjects()
   const [motionNote, setMotionNote] = useState<string | null>(null)
   const [comparing, setComparing] = useState(false)
-  const [debug, setDebug] = useState(false)
-  const svgRef = useRef<SVGSVGElement>(null)
+  const [sway, setSway] = useState(0)
+  const swayAnim = useRef(0)
+  const [fitPick, setFitPick] = useState<string | null>(null)
   const { pins, pin, unpin } = usePins()
   const [picked, setPicked] = useState<Look[]>([])
+
+  const fabric = active ? fabrics[active] ?? null : null
+  const garment = outfitId(parts)
 
   // keep the address shareable
   useEffect(() => {
     const next = new URLSearchParams(params)
     if (fabric) next.set('material', fabric)
     else next.delete('material')
-    if (garment !== 'base') next.set('garment', garment)
+    if (garment) next.set('garment', garment)
     else next.delete('garment')
     if (next.toString() !== params.toString()) setParams(next, { replace: true })
   }, [fabric, garment, params, setParams])
 
-  // hidden landmark overlay for tuning: press D
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement
-      if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return
-      if (e.key === 'd' || e.key === 'D') setDebug((v) => !v)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  useEffect(() => () => cancelAnimationFrame(swayAnim.current), [])
 
   // shortlist: the compare tray plus whatever the link brought in
   const shortlist = useMemo(
@@ -95,45 +96,66 @@ export function TryOn() {
     return ids.flatMap((id) => byId(id) ?? [])
   }, [source, shortlist, wishlist])
 
-  // render every listed fabric's cloth ahead of time, so a tap shows it at once
+  // fetch every listed fabric's tile ahead of time, so a tap shows it at once
   useEffect(() => {
-    items.forEach((m) => void preloadTile(m.id).catch(() => undefined))
+    loadData().then(
+      ({ fabrics: f }) => items.forEach((m) => f.materials[m.id] && void loadFabricTile(f.materials[m.id]).catch(() => undefined)),
+      () => undefined,
+    )
   }, [items])
 
-  const look: Look = { garment, fabric, dye, model }
+  const outfitFabrics = Object.fromEntries(parts.map((p) => [p, fabrics[p] ?? null]))
+  const look: Look = { garment, fabric, dye, model, ...(parts.length > 1 ? { parts: outfitFabrics } : {}) }
   const material = fabric ? byId(fabric) ?? null : null
-  const g = garmentById(garment)
+  const g = garmentById(active)
 
-  const apply = useCallback((id: string) => {
-    setFabric(id)
-    setMotionNote(null)
-  }, [])
+  /** A fabric goes onto the garment under the drop point, else the garment picked last. */
+  const apply = useCallback(
+    (id: string, onto?: string | null) => {
+      let target = onto && parts.includes(onto) ? onto : active && parts.includes(active) ? active : parts[parts.length - 1]
+      if (!target) {
+        target = suitedGarment(id)
+        setParts([target])
+      }
+      setFabrics((f) => ({ ...f, [target!]: id }))
+      setActive(target)
+      setMotionNote(null)
+    },
+    [parts, active],
+  )
 
+  /** Picking a worn garment takes it off; a new one keeps the fabric you were trying. */
   const pickGarment = (id: string) => {
-    setGarment(id)
-    setView('front')
     setMotionNote(null)
+    if (parts.includes(id)) {
+      const next = parts.filter((p) => p !== id)
+      setParts(next)
+      setActive(next[next.length - 1] ?? null)
+      return
+    }
+    setParts(withGarment(parts, id))
+    setFabrics((f) => ({ ...f, [id]: f[id] ?? fabric }))
+    setActive(id)
   }
 
   const letItMove = () => {
     const drape = drapeFor(fabric)
-    const name = material?.name ?? 'The toile'
+    const name = material?.name ?? 'The garment'
     if (reducedMotion) {
       setMotionNote(movesText(name, drape))
       return
     }
-    const els = svgRef.current?.querySelectorAll<SVGGElement>('[data-sway]') ?? []
-    const A = 3.4 * drape.swing
-    const frames: Keyframe[] = []
-    const N = 36
-    for (let i = 0; i <= N; i++) {
-      const t = i / N
+    // a damped swing of the hems, pivoting at each garment's top
+    cancelAnimationFrame(swayAnim.current)
+    const A = 16 * drape.swing
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / drape.swingMs)
       const damp = Math.exp(-2.6 * t) * (1 - t)
-      const s = Math.sin(2 * Math.PI * 1.5 * t)
-      const lag = Math.sin(2 * Math.PI * 1.5 * t - 0.7)
-      frames.push({ transform: `translateX(${(A * 2.2 * damp * lag).toFixed(2)}px) skewX(${(A * damp * s).toFixed(3)}deg)` })
+      setSway(A * damp * Math.sin(2 * Math.PI * 1.5 * t))
+      if (t < 1) swayAnim.current = requestAnimationFrame(tick)
     }
-    els.forEach((el) => el.animate(frames, { duration: drape.swingMs, easing: 'cubic-bezier(0.33, 0, 0.2, 1)' }))
+    swayAnim.current = requestAnimationFrame(tick)
   }
 
   const pinned = pins.some((p) => sameLook(p, look))
@@ -172,10 +194,7 @@ export function TryOn() {
                 type="button"
                 className={navStyles.mode}
                 aria-pressed={model === w.id}
-                onClick={() => {
-                  setModel(w.id)
-                  setView('front')
-                }}
+                onClick={() => setModel(w.id)}
               >
                 {w.label}
               </button>
@@ -190,7 +209,26 @@ export function TryOn() {
         </motion.div>
 
         <motion.div className={styles.stage} {...reveal(1, { y: 8 })}>
-          <ModelStage look={look} view={view} onView={setView} debug={debug} svgRef={svgRef} onDropFabric={apply} />
+          <FormStage
+            outfit={outfitOf(look)}
+            ready={ready}
+            onDropFabric={apply}
+            fit={fit && ready}
+            fitGarment={fitPick && parts.includes(fitPick) ? fitPick : active}
+            sway={sway}
+            label={
+              parts.length
+                ? `Dress form wearing ${garmentById(garment)?.name.toLowerCase()}${material ? ` in ${material.name}` : ''}`
+                : 'Bare dress form'
+            }
+          />
+          {fit && ready && (
+            <FitPanel
+              garments={parts}
+              active={fitPick && parts.includes(fitPick) ? fitPick : active}
+              onActive={setFitPick}
+            />
+          )}
           {ready && (
             <>
               <div className={styles.actions}>
@@ -234,14 +272,16 @@ export function TryOn() {
         </motion.div>
 
         <motion.div className={styles.rail} {...reveal(2, { y: 8 })}>
-          <GarmentRail garments={garmentsFor(model)} active={garment} onPick={pickGarment} project={null} />
+          <GarmentRail garments={garmentsFor(model)} active={parts} onPick={pickGarment} project={null} />
           {pins.length > 0 && (
             <PinnedLooks
               pins={pins}
               picked={pair}
               onOpen={(l) => {
-                setGarment(l.garment)
-                setFabric(l.fabric)
+                const o = outfitOf(l)
+                setParts(o.parts)
+                setFabrics((f) => ({ ...f, ...o.fabrics }))
+                setActive(o.parts[o.parts.length - 1] ?? null)
                 setDye(l.dye)
                 setModel(l.model)
               }}

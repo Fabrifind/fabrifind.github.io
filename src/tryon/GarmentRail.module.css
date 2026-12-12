@@ -101,3 +101,8 @@
     transition: none;
   }
 }
+
+/* womenswear: the garment's own line drawing */
+img.icon {
+  object-fit: contain;
+}

@@ -1,9 +1,11 @@
+import { tryonUrl } from './assets'
 import type { GarmentDef } from './garments'
 import styles from './GarmentRail.module.css'
 
 type Props = {
   garments: GarmentDef[]
-  active: string
+  /** the garments being worn */
+  active: string[]
   onPick: (id: string) => void
   /** the current project, if there is one: its name and garments come first */
   project?: { name: string; garments: GarmentDef[] } | null
@@ -18,9 +20,13 @@ function Tile({ g, active, onPick }: { g: GarmentDef; active: boolean; onPick: (
         aria-pressed={active}
         onClick={() => onPick(g.id)}
       >
-        <svg viewBox="0 0 48 48" className={styles.icon} aria-hidden="true">
-          <path d={g.icon} />
-        </svg>
+        {g.kind ? (
+          <img className={styles.icon} src={tryonUrl(`${g.id}-outline.png`)} alt="" aria-hidden="true" />
+        ) : (
+          <svg viewBox="0 0 48 48" className={styles.icon} aria-hidden="true">
+            <path d={g.icon} />
+          </svg>
+        )}
         <span className={styles.name}>{g.name}</span>
       </button>
     </li>
@@ -36,7 +42,7 @@ export function GarmentRail({ garments, active, onPick, project }: Props) {
           <p className={styles.project}>{project.name}</p>
           <ul className={styles.tiles}>
             {project.garments.map((g) => (
-              <Tile key={g.id} g={g} active={g.id === active} onPick={onPick} />
+              <Tile key={g.id} g={g} active={active.includes(g.id)} onPick={onPick} />
             ))}
           </ul>
         </div>
@@ -46,7 +52,7 @@ export function GarmentRail({ garments, active, onPick, project }: Props) {
         {garments.length ? (
           <ul className={styles.tiles}>
             {garments.map((g) => (
-              <Tile key={g.id} g={g} active={g.id === active} onPick={onPick} />
+              <Tile key={g.id} g={g} active={active.includes(g.id)} onPick={onPick} />
             ))}
           </ul>
         ) : (

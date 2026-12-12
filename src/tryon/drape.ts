@@ -1,8 +1,9 @@
 // How a fabric's stiffness (drapeSketch.stiffness in materials.json: 0 very
-// fluid … about 0.6 structured) and sheen change a drawn garment. Everything
-// is interpolated, so no two fabrics look quite the same on one style.
+// fluid … about 0.6 structured) and sheen behave: used for "let it move" (how far
+// and how long a garment swings) and its reduced-motion sentence.
 
-import { clamp, lerp } from './geometry'
+const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
 export type Drape = {
   /** 0 = fluid, 1 = structured */

@@ -4,13 +4,31 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ModelId } from './manifest'
 
-export type Look = { garment: string; fabric: string | null; dye: string | null; model: ModelId }
+/**
+ * `garment` is one garment id or an outfit ("top-1+midi-skirt", see garments.ts).
+ * `fabric` is the fabric last applied; `parts` (optional) is the fabric on each garment of the outfit.
+ */
+export type Look = {
+  garment: string
+  fabric: string | null
+  dye: string | null
+  model: ModelId
+  parts?: Record<string, string | null>
+}
 
 export const PIN_MAX = 4
 const PINS_KEY = 'mf-tryon-pins'
 
+const partsKey = (l: Look) =>
+  l.parts
+    ? Object.keys(l.parts)
+        .sort()
+        .map((k) => `${k}:${l.parts![k] ?? ''}`)
+        .join(',')
+    : ''
+
 export const sameLook = (a: Look, b: Look) =>
-  a.garment === b.garment && a.fabric === b.fabric && a.dye === b.dye && a.model === b.model
+  a.garment === b.garment && a.fabric === b.fabric && a.dye === b.dye && a.model === b.model && partsKey(a) === partsKey(b)
 
 const isLook = (v: unknown): v is Look =>
   !!v && typeof (v as Look).garment === 'string' && typeof (v as Look).model === 'string'

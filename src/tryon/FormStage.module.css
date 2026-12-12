@@ -1,6 +1,6 @@
 /*
- * A soft studio arch: rounded top, flat bottom, filled with the photo's own
- * backdrop so she stands in it rather than on the page.
+ * A soft studio arch: rounded top, flat bottom, a curved backdrop behind the
+ * dress form that gives the white garments contrast.
  */
 .arch {
   position: relative;
@@ -45,63 +45,30 @@
   filter: drop-shadow(0 1px 1px rgba(var(--ink-rgb), 0.25));
 }
 
-.figure,
-.back {
+.canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: bottom;
 }
 
-.backNote {
+/* the bare form, before a garment is picked: across the thin pole, clear of the torso and feet */
+.hint {
   position: absolute;
-  left: 50%;
-  top: 46%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  bottom: 27%;
   margin: 0;
-  padding: 10px 16px;
-  background: var(--paper);
-  border: 1px dashed var(--line-color);
-  border-radius: 3px;
-  box-shadow: 0 6px 16px -10px rgba(var(--ink-rgb), 0.4);
-  font-size: 13px;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 2;
-  width: 34px;
-  height: 34px;
-  margin-top: -17px;
-  display: grid;
-  place-items: center;
-  padding: 0 0 3px;
-  border: 1px dashed var(--line-color);
-  border-radius: 50%;
-  background: rgba(var(--paper-rgb), 0.82);
+  text-align: center;
   font-family: var(--font-ui);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1;
-  color: var(--ink);
-  cursor: pointer;
-  transition: background-color 0.2s;
-}
-
-.arrow:hover {
-  background: var(--paper);
-}
-
-.prev {
-  left: 14px;
-}
-
-.next {
-  right: 14px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--small-text);
+  text-shadow:
+    0 0 6px var(--stage-top),
+    0 0 2px var(--stage-top);
+  pointer-events: none;
 }
 
 .soon {
@@ -128,10 +95,4 @@
   border-radius: 3px;
   font-size: 14px;
   color: var(--ink);
-}
-
-/* the lower garment's "let it move" sway pivots from its top */
-:global(.tryon-sway) {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
 }

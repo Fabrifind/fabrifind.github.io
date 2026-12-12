@@ -1,110 +1,51 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { forwardRef, useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { byId } from '../data/materials'
 import { weaveOf } from '../fabric/texture'
-import { useIntro } from '../intro/IntroProvider'
-import { DrawnGarment } from './DrawnGarment'
-import { PhotoGarment } from './PhotoGarment'
-import { TOILE } from './fabricTile'
 import { TOILE_STIFFNESS, drapeOf, type Drape } from './drape'
-import { garmentById, type GarmentDef } from './garments'
-import { WOMAN, debugPoints } from './landmarks'
-import { dyeColor, type Look } from './looks'
-import { MODELS, PHOTO, garmentPhoto, useImagesExist } from './manifest'
+import { outfitParts } from './garments'
+import type { Look } from './looks'
+import type { Camera } from './render'
+import { useScene, useStageCanvas, type Outfit } from './useStage'
 
-/** The part of the photo the arch shows: her full height, feet included. */
+/** The whole stage, in the old model-photo coordinates that callers' crops are written in. */
 export const CROP = { x: 172, y: 40, w: 680, h: 1490 }
 
 export function drapeFor(fabric: string | null): Drape {
   const stiffness = (fabric ? byId(fabric)?.drapeSketch?.stiffness : undefined) ?? TOILE_STIFFNESS
-  return drapeOf(stiffness, weaveOf(fabric ?? TOILE).sheen)
+  return drapeOf(stiffness, weaveOf(fabric ?? 'toile').sheen)
+}
+
+/** A look as an outfit: each garment wears its own fabric (look.parts), else the look's one fabric. */
+export function outfitOf(look: Look): Outfit {
+  const parts = outfitParts(look.garment)
+  const fabrics: Record<string, string | null> = {}
+  // a garment listed in parts with null is still the white garment, not the look's fabric
+  parts.forEach((p) => (fabrics[p] = look.parts && p in look.parts ? look.parts[p] : look.fabric))
+  return { parts, fabrics, dye: look.dye }
+}
+
+/** A crop of the old photo becomes a zoom on the form: same size ratio, centred a little higher. */
+function cameraOf(crop: typeof CROP | undefined): Camera | undefined {
+  if (!crop || crop === CROP) return undefined
+  const z = Math.min(2, Math.max(1, CROP.h / crop.h))
+  const f = (crop.y + crop.h / 2 - CROP.y) / CROP.h
+  return { z, fy: f * 0.75 }
 }
 
 type Props = {
   look: Look
-  /** show the landmark dots ("D") */
-  debug?: boolean
-  /** viewBox; defaults to the arch crop */
+  /** part of the stage to show (old photo coordinates); defaults to all of it */
   crop?: typeof CROP
   className?: string
   title?: string
 }
 
-/** The model wearing a look: photo, garment, her hands over it, then sleeves. */
-export const LookFigure = forwardRef<SVGSVGElement, Props>(function LookFigure(
-  { look, debug = false, crop = CROP, className, title },
-  ref,
-) {
-  const { reducedMotion } = useIntro()
-  const model = MODELS[look.model]
-  const garment = garmentById(look.garment)
-  const key = `${look.garment}|${look.fabric}|${look.dye}`
-  return (
-    <svg
-      ref={ref}
-      className={className}
-      viewBox={`${crop.x} ${crop.y} ${crop.w} ${crop.h}`}
-      preserveAspectRatio="xMidYMax slice"
-      role="img"
-      aria-label={title}
-    >
-      <image href={model.base_front} width={PHOTO.w} height={PHOTO.h} />
-      <AnimatePresence initial={false}>
-        {garment && (look.fabric || garment.id !== 'base') && (
-          <motion.g
-            key={key}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.4, ease: 'easeInOut' }}
-          >
-            <Dressed garment={garment} look={look} />
-          </motion.g>
-        )}
-      </AnimatePresence>
-      {debug && <Landmarks />}
-    </svg>
-  )
-})
-
-function Dressed({ garment, look }: { garment: GarmentDef; look: Look }) {
-  const model = MODELS[look.model]
-  const photo = garmentPhoto(look.model, garment.id)
-  const hasPhoto = useImagesExist([photo.front, photo.mask])
-  const drape = useMemo(() => drapeFor(look.fabric), [look.fabric])
-  const dye = dyeColor(look.dye)
-  if (hasPhoto) {
-    return <PhotoGarment garment={garment} fabric={look.fabric} dye={dye} drape={drape} {...photo} />
-  }
-  const common = { garment, fabric: look.fabric, dye, drape, landmarks: WOMAN }
-  return (
-    <>
-      <DrawnGarment {...common} layer="body" />
-      {model.arms && (
-        <image
-          href={model.arms.src}
-          x={model.arms.x}
-          y={model.arms.y}
-          width={model.arms.w}
-          height={model.arms.h}
-        />
-      )}
-      <DrawnGarment {...common} layer="sleeve" />
-    </>
-  )
-}
-
-function Landmarks() {
-  return (
-    <g aria-hidden="true" style={{ pointerEvents: 'none' }}>
-      {debugPoints(WOMAN).map(({ name, p }) => (
-        <g key={name}>
-          <circle cx={p[0]} cy={p[1]} r="4.5" fill="var(--debug-dot)" stroke="var(--white)" strokeWidth="1.5" />
-          <text x={p[0] + 7} y={p[1] + 3} fontSize="10" fill="var(--debug-label)" fontFamily="var(--font-ui)">
-            {name}
-          </text>
-        </g>
-      ))}
-    </g>
-  )
+/** A small, still picture of a look on the dress form (pinned looks, compare, My Projects). */
+export function LookFigure({ look, crop, className, title }: Props) {
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const outfit = useMemo(() => outfitOf(look), [look])
+  const camera = useMemo(() => cameraOf(crop), [crop])
+  const scene = useScene(outfit, camera)
+  useStageCanvas(canvas, scene)
+  return <canvas ref={canvas} className={className} role="img" aria-label={title} />
 }

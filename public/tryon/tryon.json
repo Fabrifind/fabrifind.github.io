@@ -80,9 +80,10 @@
       },
       "nudge": {
         "x": 0,
-        "y": 0,
-        "scale": 1
-      }
+        "y": 4.95,
+        "scale": 0.93
+      },
+      "tuned": true
     },
     {
       "id": "flowy-maxi-dress",
@@ -127,9 +128,10 @@
       },
       "nudge": {
         "x": 0,
-        "y": 0,
-        "scale": 1
-      }
+        "y": 5.26,
+        "scale": 0.955
+      },
+      "tuned": true
     },
     {
       "id": "slip-dress",
@@ -174,9 +176,10 @@
       },
       "nudge": {
         "x": 0,
-        "y": 0,
-        "scale": 1
-      }
+        "y": 4.36,
+        "scale": 0.845
+      },
+      "tuned": true
     },
     {
       "id": "top-1",
@@ -221,9 +224,10 @@
       },
       "nudge": {
         "x": 0,
-        "y": 0,
-        "scale": 1
-      }
+        "y": 4.95,
+        "scale": 0.93
+      },
+      "tuned": true
     },
     {
       "id": "top-2",
@@ -268,9 +272,10 @@
       },
       "nudge": {
         "x": 0,
-        "y": 0,
-        "scale": 1
-      }
+        "y": 3.72,
+        "scale": 0.715
+      },
+      "tuned": true
     },
     {
       "id": "top-3",
@@ -315,9 +320,10 @@
       },
       "nudge": {
         "x": 0,
-        "y": 0,
-        "scale": 1
-      }
+        "y": 10.42,
+        "scale": 0.885
+      },
+      "tuned": true
     },
     {
       "id": "midi-skirt",

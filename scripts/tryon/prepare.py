@@ -340,10 +340,14 @@ SHEEN = {
     "linen": 0.0, "hemp": 0.0, "handloom-cotton": 0.03, "khadi": 0.03, "eri-silk": 0.05, "lotus": 0.03,
 }
 SHEEN_BY_DRAPE = {"fluid": 0.35, "soft": 0.08, "medium": 0.05, "crisp": 0.0, "structured": 0.0}
-# Tile size multiplier on screen: coarse weaves a bit larger, fine smooth fabrics a bit smaller.
+# Tile size multiplier on screen (the tile is 14% of the form's height times this).
+# The photos are close-ups, so at 1.0 a weave reads several times too large on a garment;
+# these bring it near a believable size while keeping it visible. Coarse weaves stay a bit
+# larger than medium ones, fine smooth fabrics a bit smaller.
+TILE_SCALE_DEFAULT = 0.5
 TILE_SCALE = {
-    "handloom-cotton": 1.25, "khadi": 1.25, "hemp": 1.3, "banana": 1.2, "lotus": 1.2,
-    "tencel": 0.8, "cupro": 0.8, "modal": 0.8, "viscose": 0.8, "mulberry-silk": 0.75,
+    "handloom-cotton": 0.6, "khadi": 0.6, "hemp": 0.6, "banana": 0.6, "lotus": 0.6,
+    "tencel": 0.42, "cupro": 0.42, "modal": 0.42, "viscose": 0.42, "mulberry-silk": 0.4,
 }
 
 
@@ -432,7 +436,17 @@ def build_fabrics() -> None:
         rgb = np.asarray(im, dtype=np.float32)
         crop_box = overrides.get(mid) or flattest_window(rgb)
         x, y, size = crop_box["x"], crop_box["y"], crop_box["size"]
-        crop = rgb[y : y + size, x : x + size]
+        if crop_box.get("rotate"):
+            # straighten a weave photographed on a slant: rotate a larger square about the
+            # crop's centre, then take the middle
+            big = int(size * 1.5)
+            cx, cy = x + size // 2, y + size // 2
+            region = im.crop((cx - big // 2, cy - big // 2, cx - big // 2 + big, cy - big // 2 + big))
+            region = region.rotate(crop_box["rotate"], resample=Image.BICUBIC)
+            o = (big - size) // 2
+            crop = np.asarray(region, dtype=np.float32)[o : o + size, o : o + size]
+        else:
+            crop = rgb[y : y + size, x : x + size]
         avg = crop.reshape(-1, 3).mean(0)
         if crop_box.get("matchPhoto", True):
             # Flat patches usually sit in shade, so the crop's own average reads greyer and
@@ -460,7 +474,7 @@ def build_fabrics() -> None:
             "crop": {"x": x, "y": y, "size": size, "manual": mid in overrides},
             "color": "#%02x%02x%02x" % tuple(int(round(c)) for c in avg),
             "sheen": sheen,
-            "tileScale": TILE_SCALE.get(mid, 1.0),
+            "tileScale": TILE_SCALE.get(mid, TILE_SCALE_DEFAULT),
         }
         sheet_rows.append((mid, im, crop_box, Image.fromarray(crop.astype(np.uint8)), tile_im))
         print("fabric", mid, crop_box, "upscale x%.1f" % (TILE / size))
