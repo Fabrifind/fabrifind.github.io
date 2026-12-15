@@ -17,6 +17,9 @@ function fromImage(img: HTMLImageElement | HTMLCanvasElement, w: number, h: numb
   return c.toDataURL('image/jpeg', QUALITY)
 }
 
+/** A canvas (the sketch pad) as a downscaled JPEG data URL. */
+export const canvasToSketch = (c: HTMLCanvasElement) => fromImage(c, c.width, c.height)
+
 /** An uploaded image file as a downscaled JPEG data URL; rejects when it isn't an image we can open. */
 export function fileToSketch(file: File): Promise<string> {
   return new Promise((resolve, reject) => {

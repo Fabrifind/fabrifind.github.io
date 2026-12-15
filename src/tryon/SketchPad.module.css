@@ -9,6 +9,13 @@
     0 10px 22px -16px rgba(var(--ink-rgb), 0.4);
 }
 
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .title {
   margin: 0;
   font-family: var(--font-ui);
@@ -16,12 +23,149 @@
   font-size: 20px;
 }
 
-/* the empty square where a sketch will go */
-.frame {
+.tabs {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--small-text);
+}
+
+.tabItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.tab {
+  position: relative;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  font-size: 12.5px;
+  color: var(--small-text);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--ink);
+}
+
+.tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--rose-deep) 0 4px, transparent 4px 7px);
+}
+
+.canvasWrap {
+  position: relative;
   margin-top: 12px;
+}
+
+.canvas {
+  display: block;
   width: 100%;
   aspect-ratio: 1;
   background: var(--white);
   border: 1px dashed var(--line-color);
   border-radius: 2px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.filling {
+  cursor: cell;
+}
+
+.drop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  padding: 20px;
+  text-align: center;
+  background: rgba(var(--paper-rgb), 0.9);
+  border: 1px dashed var(--line-color);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.drop:focus-within {
+  outline: 1.5px dashed var(--rose-deep);
+  outline-offset: 3px;
+}
+
+.dropText {
+  font-size: 14px;
+  color: var(--wine);
+  border-bottom: 1px dashed currentColor;
+  justify-self: center;
+}
+
+.dropHint {
+  font-size: 12px;
+  color: var(--small-text);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tool {
+  padding: 5px 11px;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.tool[aria-pressed='true'] {
+  background: rgba(var(--rose-rgb), 0.28);
+  border-color: var(--rose-deep);
+}
+
+.fillWith {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--small-text);
+}
+
+.footer {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.save {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--wine);
+  border-bottom: 1px dashed currentColor;
+  cursor: pointer;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--small-text);
+}
+
+.next {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--small-text);
 }

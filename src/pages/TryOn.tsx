@@ -326,7 +326,7 @@ export function TryOn() {
             motionNote={motionNote}
             dyeName={dye ? dyeName(dye) : null}
           />
-          <SketchPad />
+          <SketchPad fabric={fabric} />
         </motion.aside>
       </div>
 
