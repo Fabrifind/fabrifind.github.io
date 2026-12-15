@@ -160,6 +160,18 @@ export function garmentLayer(
  * chest show as they are, so straps and armholes still read.
  */
 const HIDE_FROM = 0.55
+/**
+ * Above this point (a share of the way from the form's shoulders to its waist, about the
+ * armpits) nothing can hang in the air beside the form: straps photographed on a hanger
+ * are cut where they meet the shoulder instead of sticking up past it.
+ */
+const AIR_TO = 0.375
+/**
+ * A top stops hiding the form where its hem turns into a point (the corset): the width
+ * drops below this share of what it was a little higher up. A gently tapered hem (the
+ * cami) keeps covering the form to its edge.
+ */
+const POINT_DROP = 0.95
 
 const formCache = new Map<string, HTMLCanvasElement>()
 
@@ -185,15 +197,36 @@ function formLayer(scene: Scene, L: Layout, dpr: number): HTMLCanvasElement | HT
   x.globalCompositeOperation = 'destination-out'
   scene.items.forEach((it, i) => {
     const p = L.garments[i].placed
-    const top = it.asset.type === 'skirt' ? 0 : Math.max(0, Math.floor((fromY - p.y) / p.s))
-    let widest = 0
-    for (let v = top; v < it.res.h; v++) {
+    const ga = it.asset.anchors
+    // a skirt from its waistband's lower corner down: above that the band is still slanting
+    // in, and hiding the form there would leave a sliver of backdrop across the waist
+    const top =
+      it.asset.type === 'skirt'
+        ? Math.ceil(Math.max(ga.waistL?.[1] ?? 0, ga.waistR?.[1] ?? 0))
+        : Math.max(0, Math.floor((fromY - p.y) / p.s))
+    const back = Math.max(2, Math.round(it.res.h * 0.02))
+    // a top's hem that turns into a point (the corset) is where the form shows again below it;
+    // stop where its sides start to slope in
+    let end = it.res.h
+    if (it.asset.type === 'top') {
+      for (let v = top + back; v < it.res.h; v++) {
+        const l = it.res.spans[v * 2]
+        const pl = it.res.spans[(v - back) * 2]
+        if (l < 0 || pl < 0) continue
+        if (it.res.spans[v * 2 + 1] - l < (it.res.spans[(v - back) * 2 + 1] - pl) * POINT_DROP) {
+          // walk back up to where the sides started turning in
+          const w = (u: number) => (it.res.spans[u * 2] < 0 ? 0 : it.res.spans[u * 2 + 1] - it.res.spans[u * 2])
+          let u = v
+          while (u > top && w(u - 1) > w(u)) u--
+          end = u
+          break
+        }
+      }
+    }
+    for (let v = top; v < end; v++) {
       const l = it.res.spans[v * 2]
       if (l < 0) continue
       const r = it.res.spans[v * 2 + 1]
-      // a top's hem that tapers (the corset's point) is where the form shows again below it
-      widest = Math.max(widest, r - l)
-      if (it.asset.type === 'top' && r - l < widest * 0.92) break
       // this garment row, in form-canvas device px
       const y0 = (p.y + v * p.s - f.y) * dpr
       const y1 = (p.y + (v + 1) * p.s - f.y) * dpr
@@ -210,6 +243,29 @@ function formLayer(scene: Scene, L: Layout, dpr: number): HTMLCanvasElement | HT
   })
   formCache.set(key, c)
   if (formCache.size > 12) formCache.delete(formCache.keys().next().value!)
+  return c
+}
+
+/** Where a garment can't be: beside the form above its armpits, in stage px (device px canvas). */
+let airCache: { key: string; c: HTMLCanvasElement } | null = null
+function airMask(scene: Scene, L: Layout, W: number, H: number, dpr: number): HTMLCanvasElement {
+  const f = L.form
+  const a = scene.form.anchors
+  const sy = a.shoulderL?.[1] ?? 0
+  const wy = a.waistL?.[1] ?? sy
+  const cutY = f.y + (sy + (wy - sy) * AIR_TO) * f.s
+  const key = [W, H, dpr, f.x.toFixed(1), f.y.toFixed(1), f.s.toFixed(4)].join('|')
+  if (airCache?.key === key) return airCache.c
+  const c = document.createElement('canvas')
+  c.width = Math.max(1, Math.round(W * dpr))
+  c.height = Math.max(1, Math.round(H * dpr))
+  const x = c.getContext('2d')!
+  x.setTransform(dpr, 0, 0, dpr, 0, 0)
+  x.fillStyle = '#000'
+  x.fillRect(0, 0, W, Math.max(0, cutY))
+  x.globalCompositeOperation = 'destination-out'
+  x.drawImage(scene.formImg, f.x, f.y, scene.form.size[0] * f.s, scene.form.size[1] * f.s)
+  airCache = { key, c }
   return c
 }
 
@@ -313,6 +369,13 @@ export function drawScene(
     }
     ctx.restore()
   })
+  if (scene.items.length) {
+    // straps that stick up past the shoulders are cut where they meet the form
+    ctx.save()
+    ctx.globalCompositeOperation = 'destination-out'
+    ctx.drawImage(airMask(scene, L, W, H, dpr), 0, 0, W, H)
+    ctx.restore()
+  }
   return L
 }
 
