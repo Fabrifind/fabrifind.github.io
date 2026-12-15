@@ -22,13 +22,7 @@ import { garmentById, garmentsFor, outfitId, outfitParts, withGarment } from '..
 import { DYES, dyeName, sameLook, usePins, type Look } from '../tryon/looks'
 import { useSaveToProjects } from '../projects/ProjectsContext'
 import type { ModelId } from '../tryon/manifest'
-import navStyles from '../components/Nav/Nav.module.css'
 import styles from './TryOn.module.css'
-
-const MODEL_WORDS: { id: ModelId; label: string }[] = [
-  { id: 'woman', label: 'Womenswear' },
-  { id: 'man', label: 'Menswear' },
-]
 
 /** First garment the fabric is a good match for, so a "try it on" link opens on something that suits it. */
 function suitedGarment(fabricId: string | null) {
@@ -73,10 +67,10 @@ export function TryOn() {
   const { wishlist } = useSaved()
 
   const urlMaterial = byId(params.get('material') ?? '')?.id ?? null
-  const urlModel = params.get('model')
   const urlDye = DYES.find((d) => d.id && d.id === params.get('dye'))?.id ?? null
   const fit = params.get('fit') === '1'
-  const [model, setModel] = useState<ModelId>(urlModel === 'man' || urlModel === 'woman' ? urlModel : 'woman')
+  // only the womenswear dress form for now
+  const model: ModelId = 'woman'
   // the outfit on the form: one dress, or a top and/or the skirt (skirt first); each garment has its own fabric
   const [parts, setParts] = useState<string[]>(() => {
     const fromUrl = outfitParts(params.get('garment'))
@@ -209,25 +203,6 @@ export function TryOn() {
           <h1 className={styles.title}>Try It On</h1>
           <p className={styles.script}>see the fabric worn</p>
         </div>
-        <div className={navStyles.modes} role="group" aria-label="Model">
-          {MODEL_WORDS.map((w, i) => (
-            <span key={w.id} className={navStyles.modeItem}>
-              {i > 0 && (
-                <span className={navStyles.modeDot} aria-hidden="true">
-                  ·
-                </span>
-              )}
-              <button
-                type="button"
-                className={navStyles.mode}
-                aria-pressed={model === w.id}
-                onClick={() => setModel(w.id)}
-              >
-                {w.label}
-              </button>
-            </span>
-          ))}
-        </div>
       </motion.header>
 
       <div className={styles.grid}>
@@ -311,7 +286,6 @@ export function TryOn() {
                 setFabrics((f) => ({ ...f, ...o.fabrics }))
                 setActive(o.parts[o.parts.length - 1] ?? null)
                 setDye(l.dye)
-                setModel(l.model)
               }}
               onRemove={unpin}
               onPick={togglePick}
