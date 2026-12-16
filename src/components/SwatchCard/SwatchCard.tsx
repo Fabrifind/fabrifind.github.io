@@ -38,14 +38,14 @@ function originShort(m: Material) {
   return w !== NOT_PUBLISHED && w.length <= 30 ? w : null
 }
 
-/** The small circular arrow beside "See reverse" and "Front". */
-function TurnIcon() {
+/** The small circular arrow: the flip button on the front, and beside "Front" on the back. */
+function TurnIcon({ size = 13 }: { size?: number }) {
   return (
     <svg
       className={styles.turnIcon}
       viewBox="0 0 16 16"
-      width="13"
-      height="13"
+      width={size}
+      height={size}
       aria-hidden="true"
       fill="none"
       stroke="currentColor"
@@ -73,7 +73,7 @@ type Props = {
 
 /**
  * The swatch-book card, hanging from a binder ring. Mouse: hover turns it over, a click anywhere opens
- * the material page. Touch: the "See reverse" button turns it. Keyboard: the name is the link, the
+ * the material page. Touch: the flip icon (bottom-right) turns it. Keyboard: the name is the link, the
  * flip button turns it with Enter or Space.
  */
 export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPrice }: Props) {
@@ -120,7 +120,8 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  // first visit: once the first card is well on screen, wait a second, then half-turn it and back
+  // first visit: once the first card is well on screen (and, on the landing, once its flying swatch
+  // has settled into it), wait a second, then half-turn it and back
   useEffect(() => {
     const el = card.current
     if (!el || hintOwner || reducedMotion()) return
@@ -133,25 +134,38 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
     hintOwner = me
     let played = false
     let wait: number | undefined
+    // the landing's SwatchFlight marks the card's slot "flying" until its swatch has landed
+    const slot = el.closest('li')
+    const flying = () => slot?.dataset.swatch === 'flying'
+    const start = () => {
+      if (flying()) {
+        slot?.addEventListener('swatchlanded', start, { once: true })
+        return
+      }
+      wait = window.setTimeout(() => {
+        // scrolled back up meanwhile: wait for it to land again
+        if (flying()) return start()
+        played = true
+        try {
+          localStorage.setItem(HINT_KEY, '1')
+        } catch {
+          /* private mode: it may play again next visit */
+        }
+        setHinting(true)
+      }, 1000)
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
         io.disconnect()
-        wait = window.setTimeout(() => {
-          played = true
-          try {
-            localStorage.setItem(HINT_KEY, '1')
-          } catch {
-            /* private mode: it may play again next visit */
-          }
-          setHinting(true)
-        }, 1000)
+        start()
       },
       { threshold: 0.6 },
     )
     io.observe(el)
     return () => {
       io.disconnect()
+      slot?.removeEventListener('swatchlanded', start)
       clearTimeout(wait)
       if (hintOwner === me && !played) hintOwner = null
     }
@@ -209,6 +223,7 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
       <button
         type="button"
         className={styles.ribbon}
+        data-on-photo=""
         aria-pressed={heart.saved}
         aria-label={heart.label}
         title={heart.saved ? 'In your wishlist' : 'Save to wishlist'}
@@ -222,7 +237,7 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
           <div className={styles.photo}>
             <FabricSwatch id={m.id} pinked={false} className={styles.cloth} />
             {/* the fibre family, top-left on the photo, level with the heart */}
-            <p className={styles.family} title={familyText}>
+            <p className={styles.family} title={familyText} data-on-photo="">
               {familyText}
             </p>
           </div>
@@ -247,7 +262,7 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
                   {price}
                 </p>
               )}
-              {/* the bottom: minimum order · weight · origin, then "See reverse" on its own line at the right */}
+              {/* the bottom: minimum order · weight · origin, then the flip icon on its own line at the right */}
               <div className={styles.foot}>
                 {/* student: the smallest cut ("from 1 m"); brand: what's available ("bulk available · minimum 100 m"); then weight and origin */}
                 {/* kept even when empty, so this card's price lines up with its neighbours' */}
@@ -272,11 +287,10 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
                   ref={flipBtn}
                   type="button"
                   className={styles.flip}
-                  aria-label={`See details of ${m.name}`}
+                  aria-label={`Flip card to see details of ${m.name}`}
                   onClick={() => turn(true)}
                 >
-                  <span aria-hidden="true">See reverse</span>
-                  <TurnIcon />
+                  <TurnIcon size={16} />
                 </button>
               </div>
             </div>
