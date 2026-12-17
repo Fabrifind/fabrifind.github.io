@@ -187,3 +187,11 @@ export const PersonIcon = ({ size = 18 }: P) => (
     <path d="M5 20c1.2-3.6 3.8-5.4 7-5.4s5.8 1.8 7 5.4" />
   </svg>
 )
+
+export const FilterIcon = ({ size = 18 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={1.5}>
+    <path d="M4 7h16" />
+    <path d="M7 12h10" />
+    <path d="M10 17h4" />
+  </svg>
+)

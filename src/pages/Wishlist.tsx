@@ -166,7 +166,7 @@ export function WishlistPage() {
             </div>
           </div>
 
-          <div id="wish-board" role="tabpanel" aria-label={family === ALL ? 'All saved materials' : family}>
+          <div id="wish-board" role="region" aria-label={family === ALL ? 'All saved materials' : family}>
             {shown.length === 0 ? (
               <div className={styles.noneHere}>
                 <p>No saved materials in this family</p>

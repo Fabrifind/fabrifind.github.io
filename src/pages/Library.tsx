@@ -58,7 +58,7 @@ export function Library() {
         </div>
         <div
           id="library-board"
-          role="tabpanel"
+          role="region"
           aria-label={active === ALL ? 'All materials' : active}
           className={styles.board}
         >
