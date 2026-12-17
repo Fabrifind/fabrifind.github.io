@@ -4,6 +4,7 @@ import { byId, type Material, type Seller } from '../data/materials'
 import { MODES } from '../config/modes'
 import { useMode } from '../mode/ModeContext'
 import { useSaved } from '../saved/SavedContext'
+import { useAddSample } from '../saved/useAddSample'
 import { FabricSwatch } from '../components/FabricSwatch/FabricSwatch'
 import {
   cutMetres,
@@ -140,7 +141,8 @@ export function SellersPage() {
 
 function SellerCard({ material: m, seller: s, onAdd }: { material: Material; seller: Seller; onAdd: (msg: string) => void }) {
   const { mode } = useMode()
-  const { bag, inBag, addToBag } = useSaved()
+  const { bag, inBag } = useSaved()
+  const addSample = useAddSample()
   const pieces = sellsPieces(s)
   const name = sellerName(s.seller)
   // two listings from one seller: say which one ("… from Herbal Fab (GOTS organic cotton 100 GSM)")
@@ -169,13 +171,12 @@ function SellerCard({ material: m, seller: s, onAdd }: { material: Material; sel
       aria-label={
         added ? `${m.name} sample from ${who} is in your bag` : `Add ${m.name} sample from ${who} to bag`
       }
-      onClick={() => {
-        if (added) return
-        addToBag({ materialId: m.id, seller: s.seller, product: s.product })
+      onClick={(e) => {
+        if (!addSample(m.id, s, e.currentTarget)) return
         onAdd(`${m.name} sample from ${name} added. ${bag.length + 1} in your sample bag.`)
       }}
     >
-      {added ? '✓ in your bag' : 'add sample to bag'}
+      {added ? 'In your bag' : 'Add sample'}
     </button>
   )
   const quote = (

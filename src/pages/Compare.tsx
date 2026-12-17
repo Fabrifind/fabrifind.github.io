@@ -17,6 +17,7 @@ import { COMPARE_MAX, useCompare } from '../compare/CompareContext'
 import { MODES } from '../config/modes'
 import { useMode } from '../mode/ModeContext'
 import { useSaved } from '../saved/SavedContext'
+import { useAddSample } from '../saved/useAddSample'
 import { useProjects } from '../projects/ProjectsContext'
 import { usePriorities } from '../discover/PrioritiesContext'
 import { pickFor, readMaking, type Pick } from '../compare/pick'
@@ -359,7 +360,8 @@ function AddCell({ head = false, last = false }: { head?: boolean; last?: boolea
 
 function Sheet({ materials, pick, leaving, reduced, onRemove, onSave, savedIds, garments, forGarment, onGarment }: SheetProps) {
   const { mode } = useMode()
-  const { inBag, addToBag } = useSaved()
+  const { inBag } = useSaved()
+  const addSample = useAddSample()
   const action = MODES[mode].primaryAction
 
   // highlights are worked out over the columns that are staying
@@ -521,11 +523,9 @@ function Sheet({ materials, pick, leaving, reduced, onRemove, onSave, savedIds, 
                                 ? `${m.name} sample from ${seller.seller} is in your sample bag`
                                 : `Add a ${m.name} sample from ${seller.seller}`
                             }
-                            onClick={() =>
-                              addToBag({ materialId: m.id, seller: seller.seller, product: seller.product })
-                            }
+                            onClick={(e) => addSample(m.id, seller, e.currentTarget)}
                           >
-                            {added ? '✓ in sample bag' : 'add sample'}
+                            {added ? 'In your bag' : 'add sample'}
                           </button>
                         )
                       : (

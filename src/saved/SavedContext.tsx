@@ -91,7 +91,9 @@ type Value = {
   /** without `product`, true if any listing from that seller is in the bag */
   inBag: (materialId: string, seller: string, product?: string) => boolean
   addToBag: (item: BagItem) => void
-  removeFromBag: (materialId: string, seller: string, product?: string) => void
+  /** removes it and hands back the item and its place, for "Undo" */
+  removeFromBag: (materialId: string, seller: string, product?: string) => { item: BagItem; at: number } | null
+  restoreToBag: (item: BagItem, at: number) => void
   updateQty: (materialId: string, seller: string, qty: number, product?: string) => void
   /** the item's metres, or the seller's default when it has none */
   qtyOf: (item: BagItem) => number
@@ -250,9 +252,26 @@ export function SavedProvider({ children }: { children: ReactNode }) {
       ),
     [setBag],
   )
+  const bagRef = useRef(bag)
+  bagRef.current = bag
   const removeFromBag = useCallback(
-    (materialId: string, seller: string, product?: string) =>
-      setBag((cur) => cur.filter((x) => !same(x, materialId, seller, product))),
+    (materialId: string, seller: string, product?: string) => {
+      const at = bagRef.current.findIndex((x) => same(x, materialId, seller, product))
+      if (at < 0) return null
+      const item = bagRef.current[at]
+      setBag((cur) => cur.filter((x) => !same(x, materialId, seller, product)))
+      return { item, at }
+    },
+    [setBag],
+  )
+  const restoreToBag = useCallback(
+    (item: BagItem, at: number) =>
+      setBag((cur) => {
+        if (cur.some((x) => same(x, item.materialId, item.seller, item.product))) return cur
+        const next = [...cur]
+        next.splice(Math.min(at, next.length), 0, item)
+        return next
+      }),
     [setBag],
   )
   const updateQty = useCallback(
@@ -293,12 +312,13 @@ export function SavedProvider({ children }: { children: ReactNode }) {
         bag.some((x) => same(x, materialId, seller, product)),
       addToBag,
       removeFromBag,
+      restoreToBag,
       updateQty,
       qtyOf,
       sent,
       sendBag,
     }),
-    [wishlist, wishes, toggleWishlist, addWish, removeWish, restoreWish, updateWish, clearWishlist, bag, addToBag, removeFromBag, updateQty, sent, sendBag],
+    [wishlist, wishes, toggleWishlist, addWish, removeWish, restoreWish, updateWish, clearWishlist, bag, addToBag, removeFromBag, restoreToBag, updateQty, sent, sendBag],
   )
   return <SavedContext.Provider value={value}>{children}</SavedContext.Provider>
 }

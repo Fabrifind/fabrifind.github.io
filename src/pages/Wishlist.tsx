@@ -12,6 +12,7 @@ import { availability, availabilityTags } from '../material/availability'
 import { currentPrice } from '../data/demoWishlist'
 import { FamilyTabs } from '../components/FamilyTabs/FamilyTabs'
 import { SwatchCard } from '../components/SwatchCard/SwatchCard'
+import { AddSample } from '../components/AddSample/AddSample'
 import styles from './Wishlist.module.css'
 
 const ALL = 'All'
@@ -38,10 +39,6 @@ const alertText = (a: WishAlert) => (a.kind === 'price' ? `Price dropped · ${in
 const alertLine = (a: WishAlert) => (a.kind === 'price' ? `price dropped by ${inr(a.less)} a metre` : 'back in stock')
 
 /** The seller a sample is ordered from: the cheapest listing with a price, else the first. */
-function sampleSeller(m: Material) {
-  return [...m.sourcing].sort((a, b) => (a.priceINRPerMetre ?? Infinity) - (b.priceINRPerMetre ?? Infinity))[0]
-}
-
 /** One line on what you can buy: student, price and small cuts; brand, bulk and minimum order. */
 function availabilityLine(m: Material, bulk: boolean) {
   if (bulk) {
@@ -253,14 +250,10 @@ type CardProps = {
 
 /** A saved material: the swatch card, then when it was saved, a note, what you can buy and the actions. */
 function WishCard({ entry, material: m, picked, pickFull, onPick }: CardProps) {
-  const { updateWish, bag, addToBag } = useSaved()
-  const { toast } = useProjects()
-  const navigate = useNavigate()
+  const { updateWish } = useSaved()
   const { mode } = useMode()
   const bulk = MODES[mode].availability === 'bulk'
   const alert = alertOf(entry)
-  const inBag = bag.some((b) => b.materialId === m.id)
-  const seller = sampleSeller(m)
 
   const tag = alert && (
     <span className={styles.tag}>
@@ -276,12 +269,6 @@ function WishCard({ entry, material: m, picked, pickFull, onPick }: CardProps) {
       </button>
     </span>
   )
-
-  const orderSample = () => {
-    if (!seller) return
-    addToBag({ materialId: m.id, seller: seller.seller, product: seller.product })
-    toast({ text: 'Added to sample bag ·', action: { label: 'View', onClick: () => navigate('/sample-bag') }, ms: 4200 })
-  }
 
   return (
     <div className={styles.wish}>
@@ -300,20 +287,7 @@ function WishCard({ entry, material: m, picked, pickFull, onPick }: CardProps) {
           {availabilityLine(m, bulk)}
         </p>
         <div className={styles.actions}>
-          {inBag ? (
-            <button type="button" className={styles.action} disabled>
-              In sample bag ✓
-            </button>
-          ) : (
-            <button
-              type="button"
-              className={`${styles.action} ${styles.actionMain}`}
-              disabled={!seller}
-              onClick={orderSample}
-            >
-              Order a sample
-            </button>
-          )}
+          <AddSample material={m} className={`${styles.action} ${styles.actionMain}`} />
           <MovePicker material={m} />
         </div>
         <label className={styles.pick}>

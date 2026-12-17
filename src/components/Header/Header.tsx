@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Lockup } from '../Brand/Logo'
 import { useSaved } from '../../saved/SavedContext'
+import { useFlying } from '../../saved/sample'
 import { signIn, signOut, useSignedIn } from '../../community/me'
 import { useProjects } from '../../projects/ProjectsContext'
 import { ProfileMenu } from './ProfileMenu'
@@ -116,12 +117,14 @@ function useIcons() {
   // signed out: no personal counts on the icons
   const signedIn = useSignedIn()
   const wishlist = signedIn ? saved.wishlist : []
-  const bag = signedIn ? saved.bag : []
+  // while a swatch is flying into the bag, the count waits for it to land
+  const flying = useFlying()
+  const bagN = signedIn ? Math.max(0, saved.bag.length - flying) : 0
   const count = (n: number) => (n > 0 ? `, ${n} ${n === 1 ? 'item' : 'items'}` : '')
   return [
     { to: '/wishlist', label: 'Wishlist', icon: <HeartIcon size={20} />, n: wishlist.length, aria: `Wishlist${count(wishlist.length)}` },
     { to: '/projects', label: 'My projects', icon: <TilesIcon size={20} />, n: 0, aria: 'My projects' },
-    { to: '/sample-bag', label: 'Sample bag', icon: <BagIcon size={20} />, n: bag.length, aria: `Sample bag${count(bag.length)}` },
+    { to: '/sample-bag', label: 'Sample bag', icon: <BagIcon size={20} />, n: bagN, aria: `Sample bag${count(bagN)}` },
   ]
 }
 
@@ -204,7 +207,14 @@ export function Header() {
           <motion.ul className={styles.icons} {...fade}>
             {icons.map((l) => (
               <li key={l.to}>
-                <NavLink to={l.to} className={styles.icon} aria-label={l.aria}>
+                <NavLink
+                  to={l.to}
+                  className={styles.icon}
+                  aria-label={l.aria}
+                  data-bag-target={l.to === '/sample-bag' ? '' : undefined}
+                  // a mouse click doesn't keep focus here, so a later key press can't bring up a ring
+                  onClick={(e) => e.detail > 0 && e.currentTarget.blur()}
+                >
                   {l.icon}
                   {l.n > 0 && (
                     <span className={styles.count} aria-hidden="true">
@@ -231,6 +241,7 @@ export function Header() {
           aria-expanded={menu}
           aria-controls="site-menu"
           aria-label="Menu"
+          data-menu-target=""
           onClick={() => setMenu(true)}
           {...fade}
         >

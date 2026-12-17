@@ -115,6 +115,11 @@
   border-radius: 999px;
 }
 
+/* a mouse click leaves no ring: only keyboard focus shows one */
+.icon:focus:not(:focus-visible) {
+  outline: none;
+}
+
 /* ───────── preview cards ───────── */
 
 .card {
@@ -352,10 +357,11 @@
   text-align: center;
 }
 
-/* each icon's name, on hover or keyboard focus */
+/* each icon's name, on hover or keyboard focus. It sits low enough to clear the
+   "Set your view" caption under the profile badge, so the two never overlap. */
 .tip {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 26px);
   left: 50%;
   translate: -50% 0;
   padding: 5px 9px;

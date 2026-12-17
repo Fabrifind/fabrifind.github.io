@@ -3,6 +3,7 @@ import type { Material, Seller } from '../../data/materials'
 import { MODES } from '../../config/modes'
 import { useMode } from '../../mode/ModeContext'
 import { useSaved } from '../../saved/SavedContext'
+import { useAddSample } from '../../saved/useAddSample'
 import { dateText, sellerDetails, sellerPrice, sellersChecked } from '../../material/profile'
 import styles from './WhereToBuy.module.css'
 
@@ -39,7 +40,8 @@ export function WhereToBuy({ material: m }: { material: Material }) {
 function SellerCard({ seller: s, material: m }: { seller: Seller; material: Material }) {
   const details = sellerDetails(s)
   const { mode } = useMode()
-  const { inBag, addToBag } = useSaved()
+  const { inBag } = useSaved()
+  const addSample = useAddSample()
   const added = inBag(m.id, s.seller, s.product)
 
   const sample = (
@@ -48,9 +50,9 @@ function SellerCard({ seller: s, material: m }: { seller: Seller; material: Mate
       type="button"
       className={styles.action}
       aria-pressed={added}
-      onClick={() => addToBag({ materialId: m.id, seller: s.seller, product: s.product })}
+      onClick={(e) => addSample(m.id, s, e.currentTarget)}
     >
-      {added ? '✓ in sample bag' : 'Add sample'}
+      {added ? 'In your bag' : 'Add sample'}
       {!added && <span className={styles.hint}> 0.5–2 m</span>}
     </button>
   )
