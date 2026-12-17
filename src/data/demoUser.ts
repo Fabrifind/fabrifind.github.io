@@ -74,12 +74,18 @@ export function demoChapters(): Chapter[] {
   }))
 }
 
+/** Example sample requests are always shown as sent this many days before today. */
+export const DEMO_REQUEST_DAYS = 3
+/** True for the example requests ("demo-req-1" …), whose date follows today. */
+export const isDemoRequest = (id: string) => id.startsWith('demo-req-')
+export const demoRequestDate = () => daysAgo(DEMO_REQUEST_DAYS)
+
 /** Sample requests: one delivered, one shipped, one just requested. */
 export function demoSamples(): SentRequest[] {
   const list: { materialId: string; status: SentRequest['status']; days: number }[] = [
-    { materialId: 'tencel', status: 'requested', days: 1 },
-    { materialId: 'linen', status: 'posted', days: 6 },
-    { materialId: 'eri-silk', status: 'arrived', days: 14 },
+    { materialId: 'tencel', status: 'requested', days: DEMO_REQUEST_DAYS },
+    { materialId: 'linen', status: 'posted', days: DEMO_REQUEST_DAYS },
+    { materialId: 'eri-silk', status: 'arrived', days: DEMO_REQUEST_DAYS },
   ]
   return list.flatMap((r, i) => {
     const seller = byId(r.materialId)?.sourcing[0]

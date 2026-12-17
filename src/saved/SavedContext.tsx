@@ -3,6 +3,7 @@ import { byId, type Seller } from '../data/materials'
 import { defaultQty } from '../material/profile'
 import { DEMO_WISHLIST, currentPrice } from '../data/demoWishlist'
 import { demoHeldBack } from '../profile/store'
+import { demoRequestDate, isDemoRequest } from '../data/demoUser'
 
 const WISHLIST_KEY = 'mf-wishlist'
 /** 'seeded' once the example wishlist was added, 'cleared' after "Clear example data" */
@@ -199,7 +200,12 @@ export function SavedProvider({ children }: { children: ReactNode }) {
   }, [wishes])
   const wishlist = useMemo(() => wishes.map((e) => e.materialId), [wishes])
   const [bag, setBag] = useStored(BAG_KEY, isBag)
-  const [sent, setSent] = useStored(SENT_KEY, isSent)
+  const [storedSent, setSent] = useStored(SENT_KEY, isSent)
+  // the example requests keep a current date (3 days ago) instead of the day they were first saved
+  const sent = useMemo(
+    () => storedSent.map((r) => (isDemoRequest(r.id) ? { ...r, sentAt: demoRequestDate() } : r)),
+    [storedSent],
+  )
 
   const wishRef = useRef(wishes)
   wishRef.current = wishes

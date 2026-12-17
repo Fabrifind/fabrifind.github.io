@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { byId, materials, type Material, type Seller } from '../data/materials'
 import { sellerOf, useSaved, type BagItem, type SentRequest } from '../saved/SavedContext'
 import { samplePrice, sampleSize, sellerCity } from '../saved/sample'
@@ -17,8 +18,6 @@ const STATUS: Record<SentRequest['status'], string> = {
   posted: 'Posted',
   arrived: 'Arrived',
 }
-/** the swatch card always has at least this many slots */
-const MIN_SLOTS = 6
 /** fabrics suggested in an empty bag */
 const SUGGESTED = 3
 /** requested cards shown before "Show all" */
@@ -72,7 +71,7 @@ function toGroups(lines: Line[]): Group[] {
 
 const sellerCityText = (name: string, city: string | null) => (city ? `${name}, ${city}` : name)
 
-/** Two slots per row on phones, three elsewhere. */
+/** Two slots per row on phones, four elsewhere. */
 function useColumns() {
   const query = '(max-width: 640px)'
   const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches)
@@ -82,7 +81,7 @@ function useColumns() {
     mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)
   }, [])
-  return narrow ? 2 : 3
+  return narrow ? 2 : 4
 }
 
 /** A square swatch cut with a fine pinked edge. */
@@ -114,8 +113,10 @@ export function SampleBagPage() {
   }, [])
 
   const lines = useMemo(() => toLines(bag), [bag])
-  const groups = useMemo(() => toGroups(lines), [lines])
   const requests = useMemo(() => [...sent].sort((a, b) => b.sentAt.localeCompare(a.sentAt)), [sent])
+
+  // both counts are individual samples, from the same data as the cards
+  const requestedCount = useMemo(() => sent.reduce((n, r) => n + r.items.length, 0), [sent])
 
   const request = () => {
     const req = sendBag({ deliverTo: '', note: '' })
@@ -131,24 +132,31 @@ export function SampleBagPage() {
           Your sample bag
         </h1>
         <p className={styles.sub}>
-          {lines.length
-            ? countLine(lines.length, groups.length)
-            : 'Feel it before you buy it. Add fabrics and request small samples.'}
+          {lines.length} in your bag
+          {requestedCount > 0 && (
+            <>
+              <span aria-hidden="true"> · </span>
+              {requestedCount} requested
+            </>
+          )}
         </p>
+        {!lines.length && <p className={styles.sub}>Feel it before you buy it. Add fabrics and request small samples.</p>}
       </header>
 
       {justSent && !lines.length && <Confirmation request={justSent} />}
 
-      <SwatchCard lines={lines} groups={groups} onRequest={request} />
+      <SwatchCard lines={lines} requestedCount={requestedCount} onRequest={request} />
 
-      {requests.length > 0 && <Requested requests={requests} />}
+      {requests.length > 0 && <Requested requests={requests} count={requestedCount} />}
     </article>
   )
 }
 
 /* ─────────────────────────── the swatch card ─────────────────────────── */
 
-function SwatchCard({ lines, groups, onRequest }: { lines: Line[]; groups: Group[]; onRequest: () => void }) {
+type CardProps = { lines: Line[]; requestedCount: number; onRequest: () => void }
+
+function SwatchCard({ lines, requestedCount, onRequest }: CardProps) {
   const { removeFromBag, restoreToBag, addWish, wishes } = useSaved()
   const { toast } = useProjects()
   const navigate = useNavigate()
@@ -169,10 +177,11 @@ function SwatchCard({ lines, groups, onRequest }: { lines: Line[]; groups: Group
     return { label: 'Popular', list: materials.filter((m) => sampleListings(m).length).slice(0, SUGGESTED) }
   }, [lines.length, wishes])
 
+  // one "Add a fabric" box after the last swatch: it fills what's left of that row,
+  // or, when the row is full, sits under it as a slim full-width bar
   const used = lines.length + suggestions.list.length
-  // at least six slots, and always one free "Add a fabric" slot once the bag fills a row
-  const slots = Math.max(MIN_SLOTS, Math.ceil((lines.length + 1) / cols) * cols)
-  const free = Math.max(0, slots - used)
+  const left = (cols - (used % cols)) % cols
+  const bar = left === 0
 
   const remove = (l: Line) => {
     const gone = removeFromBag(l.item.materialId, l.item.seller, l.item.product)
@@ -197,7 +206,8 @@ function SwatchCard({ lines, groups, onRequest }: { lines: Line[]; groups: Group
       <section className={styles.panel} aria-label="Samples in your bag">
         <ul className={styles.slots}>
           {lines.map((l) => {
-            const price = l.price != null ? inrText(l.price) : l.perMetre != null ? `${inrText(l.perMetre)} / m` : null
+            const price =
+              l.price != null ? inrText(l.price) : l.perMetre != null ? `Fabric price ${inrText(l.perMetre)} / m` : null
             return (
               <li key={l.key} className={styles.slot}>
                 <div className={styles.swatchBox}>
@@ -255,16 +265,26 @@ function SwatchCard({ lines, groups, onRequest }: { lines: Line[]; groups: Group
             </li>
           ))}
 
-          {Array.from({ length: free }, (_, i) => (
-            <li key={`free-${i}`} className={styles.slot}>
-              <Link to="/library" className={styles.addSlot}>
+          <motion.li
+            key="add"
+            layout
+            transition={{ layout: { duration: 0.25, ease: [0.4, 0, 0.2, 1] } }}
+            className={`${styles.addItem} ${bar ? styles.addBar : ''}`}
+            // the radius is set here so the resize animation keeps the corners round
+            style={{ gridColumn: bar ? '1 / -1' : `span ${left}`, borderRadius: 14 }}
+          >
+            <Link to="/library" className={styles.addSlot}>
+              <motion.span layout="position" className={styles.addInner}>
                 <span className={styles.plus} aria-hidden="true">
                   +
                 </span>
-                Add a fabric
-              </Link>
-            </li>
-          ))}
+                <span className={styles.addText}>
+                  <span className={styles.addTitle}>Add a fabric</span>
+                  <span className={styles.addHint}>From the library or your wishlist</span>
+                </span>
+              </motion.span>
+            </Link>
+          </motion.li>
         </ul>
       </section>
 
@@ -274,12 +294,20 @@ function SwatchCard({ lines, groups, onRequest }: { lines: Line[]; groups: Group
         </h2>
         <dl className={styles.rows}>
           <div>
-            <dt>Samples</dt>
+            <dt>In your bag</dt>
             <dd>{lines.length}</dd>
           </div>
           <div>
-            <dt>Sellers</dt>
-            <dd>{groups.length}</dd>
+            <dt>
+              {requestedCount > 0 ? (
+                <a href="#requested" className={styles.rowLink}>
+                  Requested
+                </a>
+              ) : (
+                'Requested'
+              )}
+            </dt>
+            <dd>{requestedCount}</dd>
           </div>
         </dl>
         <p className={styles.small}>Sellers confirm price and delivery.</p>
@@ -292,7 +320,7 @@ function SwatchCard({ lines, groups, onRequest }: { lines: Line[]; groups: Group
             Browse the library
           </Link>
         )}
-        <p className={styles.small}>Prototype: no payment.</p>
+        <p className={styles.small}>No payment needed now.</p>
       </aside>
 
       <p className="visually-hidden" aria-live="polite">
@@ -333,7 +361,7 @@ function Confirmation({ request }: { request: SentRequest }) {
 
 type ReqCard = { key: string; day: string; status: SentRequest['status']; group: Group }
 
-function Requested({ requests }: { requests: SentRequest[] }) {
+function Requested({ requests, count }: { requests: SentRequest[]; count: number }) {
   const [all, setAll] = useState(false)
   // one card per seller in each request, newest first
   const cards: ReqCard[] = requests.flatMap((r) =>
@@ -351,11 +379,11 @@ function Requested({ requests }: { requests: SentRequest[] }) {
   return (
     <section id="requested" className={styles.requested} aria-labelledby="requested-title">
       <h2 id="requested-title" className={styles.sectionTitle}>
-        Requested
+        Requested ({count})
       </h2>
       {days.map((d) => (
         <div key={d.day} className={styles.day}>
-          <h3 className={styles.dayTitle}>Requested {d.day}</h3>
+          <h3 className={styles.dayTitle}>{d.day}</h3>
           <ul className={styles.reqGrid}>
             {d.cards.map((c) => (
               <li key={c.key} className={styles.reqCard}>
