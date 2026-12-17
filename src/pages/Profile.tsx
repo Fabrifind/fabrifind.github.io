@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useMe, signOut, type Me } from '../community/me'
 import { useCommunity } from '../community/CommunityContext'
-import { useSaved, type SentRequest } from '../saved/SavedContext'
+import { useSaved, type Tracked } from '../saved/SavedContext'
+import { LAST, dayWord, trackAt, useNow } from '../saved/tracking'
 import { useProjects } from '../projects/ProjectsContext'
 import type { Chapter } from '../projects/store'
 import { byId } from '../data/materials'
@@ -332,7 +333,7 @@ function Activity() {
                         {item.seller} · requested {day(req.sentAt)}
                       </span>
                     </span>
-                    <Status status={req.status} />
+                    <Status req={req} />
                   </Link>
                 </li>
               )
@@ -366,17 +367,14 @@ function Activity() {
   )
 }
 
-const STATUS: Record<SentRequest['status'], string> = {
-  requested: 'Requested',
-  replied: 'Requested',
-  posted: 'Shipped',
-  arrived: 'Delivered',
-}
-
-function Status({ status }: { status: SentRequest['status'] }) {
+/** The same step as the sample bag and tracking cards, with the expected day while it's on its way. */
+function Status({ req }: { req: Tracked }) {
+  const now = useNow(5000)
+  const t = trackAt(req.track, now)
+  const kind = t.index === LAST ? 'delivered' : t.index >= 3 ? 'shipped' : 'requested'
   return (
-    <span className={styles.status} data-status={STATUS[status].toLowerCase()}>
-      {STATUS[status]}
+    <span className={styles.status} data-status={kind} title={t.delivered ? undefined : `Expected ${dayWord(t.expected, now)} (estimated)`}>
+      {t.step.label}
     </span>
   )
 }

@@ -6,7 +6,8 @@ import { PearlPin } from '../components/PearlPin/PearlPin'
 import { LookFigure } from '../tryon/LookFigure'
 import { garmentById } from '../tryon/garments'
 import { dyeName } from '../tryon/looks'
-import type { SentRequest } from '../saved/SavedContext'
+import type { Tracked } from '../saved/SavedContext'
+import { STEPS, dayWord, trackAt, useNow } from '../saved/tracking'
 import { isLargeMaterial } from './layout'
 import type { Chapter, Item, LookItem, MaterialItem, NoteItem, SketchItem } from './store'
 import styles from './Collage.module.css'
@@ -55,10 +56,10 @@ export function ariaLabel(item: Item, brand: boolean, n: number) {
 
 /* ─────────────────────────── samples ─────────────────────────── */
 
-export type SampleRow = { key: string; materialId: string; name: string; qty: number; seller: string; sentAt: string }
+export type SampleRow = { key: string; materialId: string; name: string; qty: number; seller: string; sentAt: string; track: string[] }
 
 /** The sent requests whose material is in this chapter: one row per material sent. */
-export function sampleRows(ch: Chapter, sent: SentRequest[]): SampleRow[] {
+export function sampleRows(ch: Chapter, sent: Tracked[]): SampleRow[] {
   const ids = new Set(ch.items.flatMap((i) => (i.type === 'material' ? [i.materialId] : [])))
   return sent.flatMap((r) =>
     r.items
@@ -70,15 +71,21 @@ export function sampleRows(ch: Chapter, sent: SentRequest[]): SampleRow[] {
         qty: x.qty,
         seller: x.seller,
         sentAt: r.sentAt,
+        track: r.track,
       })),
   )
 }
 
+/** "Out for delivery from Suvetah · expected today (estimated)" */
+function stateLine(r: SampleRow, now: number) {
+  const t = trackAt(r.track, now)
+  return `${t.step.label} from ${r.seller}${t.delivered ? '' : ` · expected ${dayWord(t.expected, now)} (estimated)`}`
+}
+
 const dayMonth = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 
-const STEPS = ['requested', 'sent', 'arrived', 'tested'] as const
-
 export function SamplesCard({ rows }: { rows: SampleRow[] }) {
+  const now = useNow(5000)
   return (
     <div className={`${styles.card} ${styles.samples}`}>
       <p className={styles.samplesTitle}>Samples</p>
@@ -92,18 +99,18 @@ export function SamplesCard({ rows }: { rows: SampleRow[] }) {
               <span className={styles.sampleName}>
                 {r.name} · {r.qty} m
               </span>
-              <span className={styles.sampleState}>requested from {r.seller}</span>
+              <span className={styles.sampleState}>{stateLine(r, now)}</span>
             </span>
-            {/* only "requested" is tracked so far; the other marks wait */}
-            <span className={styles.marks} role="img" aria-label="requested; not yet sent, arrived or tested">
+            {/* the same six steps as the sample bag */}
+            <span className={styles.marks} role="img" aria-label={`${trackAt(r.track, now).step.label}, step ${trackAt(r.track, now).index + 1} of ${STEPS.length}`}>
               {STEPS.map((s, i) => (
-                <span key={s} data-done={i === 0 || undefined} />
+                <span key={s.id} data-done={i <= trackAt(r.track, now).index || undefined} />
               ))}
             </span>
           </li>
         ))}
       </ul>
-      <p className={styles.legend}>{STEPS.join(' · ')}</p>
+      <p className={styles.legend}>requested · confirmed · packed · on the way · out · delivered</p>
     </div>
   )
 }

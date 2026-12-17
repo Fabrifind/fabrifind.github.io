@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useAsk } from '../ask/AskContext'
 import { AnswerActions, AnswerBody } from '../ask/AnswerBody'
-import { EXAMPLE_FREE_TEXT_REPLY } from '../ask/example'
+import { LocalCards, LocalTop } from '../ask/LocalExtras'
+import { TrackingList } from '../saved/TrackingCard'
 import type { Stage } from '../ask/api'
 import { Wordmark } from '../components/Wordmark/Wordmark'
 import { ChatComposer } from '../components/ChatComposer/ChatComposer'
@@ -32,23 +33,42 @@ export function AskFabrifind() {
   const { messages, pending, busy, error, draft, setDraft, send, retry, dismissError, activeId, quickReplies } = useAsk()
   const input = useRef<HTMLTextAreaElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
+  const spacer = useRef<HTMLDivElement>(null)
   const started = messages.length > 0 || pending !== null || error !== null
 
   useEffect(() => {
     if (window.matchMedia('(pointer: fine)').matches) input.current?.focus({ preventScroll: true })
   }, [activeId])
 
-  // a different conversation opens at its latest message
-  useLayoutEffect(() => {
+  /**
+   * The latest question sits at the top of the conversation, so its answer reads from
+   * its first line. A spacer under the thread gives a short answer room to get there.
+   */
+  const toLatest = (smooth: boolean) => {
     const el = scroller.current
-    if (el) el.scrollTop = el.scrollHeight
-  }, [activeId])
+    const sp = spacer.current
+    if (!el || !sp) return
+    const qs = el.querySelectorAll<HTMLElement>('[data-q]')
+    const q = qs[qs.length - 1]
+    if (!q) {
+      sp.style.height = '0px'
+      el.scrollTop = el.scrollHeight
+      return
+    }
+    sp.style.height = '0px'
+    const top = q.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 12
+    const below = el.scrollHeight - top
+    sp.style.height = `${Math.max(0, el.clientHeight - below)}px`
+    el.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' })
+  }
 
-  // new messages glide into view
+  // a different conversation opens at its latest question
+  useLayoutEffect(() => toLatest(false), [activeId]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // a new question, and then its answer, move up to the top
   useLayoutEffect(() => {
-    const el = scroller.current
-    if (el && started) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
-  }, [messages.length, pending?.text, pending?.stage, error, started])
+    if (started) toLatest(true)
+  }, [messages.length, pending?.text, error, started]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const submit = () => {
     if (!draft.trim() || busy) return
@@ -81,24 +101,31 @@ export function AskFabrifind() {
 
           {messages.map((m, i) =>
             m.role === 'user' ? (
-              <div key={m.id} className={`${styles.row} ${styles.user}`}>
+              <div key={m.id} className={`${styles.row} ${styles.user}`} data-q="">
                 <p className={styles.bubble}>{m.text}</p>
               </div>
             ) : (
               <div key={m.id} className={`${styles.row} ${styles.bot}`}>
                 <Avatar />
-                <div className={styles.botCol}>
+                <div className={`${styles.botCol} ${m.local?.fabrics?.length || m.local?.track ? styles.botWide : ''}`}>
                   <div className={styles.bubble}>
+                    {m.local && <LocalTop extra={m.local} />}
                     <AnswerBody msg={m} />
                   </div>
-                  {m.text !== EXAMPLE_FREE_TEXT_REPLY && <AnswerActions msg={m} question={questionFor(i)} />}
+                  {m.local && <LocalCards extra={m.local} onAsk={(q) => !busy && send(q)} />}
+                  {m.local?.track && (
+                    <div className={styles.tracking}>
+                      <TrackingList />
+                    </div>
+                  )}
+                  <AnswerActions msg={m} question={questionFor(i)} />
                 </div>
               </div>
             ),
           )}
 
           {(pending || error) && (
-            <div className={`${styles.row} ${styles.user}`}>
+            <div className={`${styles.row} ${styles.user}`} data-q="">
               <p className={styles.bubble}>{pending?.text ?? error?.text}</p>
             </div>
           )}
@@ -156,6 +183,7 @@ export function AskFabrifind() {
             </ul>
           )}
         </div>
+        <div ref={spacer} aria-hidden="true" />
       </div>
 
       <ChatComposer

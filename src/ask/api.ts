@@ -1,4 +1,5 @@
 // Ask Fabrifind's client side of server/ask/http.ts. No keys or model calls live here.
+import type { LocalExtra } from './local/engine'
 
 export type SourceKind = 'library' | 'curated' | 'web'
 export type CitedSource = {
@@ -19,6 +20,8 @@ export type AskMessage = {
   usedWeb?: boolean
   /** part of the prepared example conversation, not a live answer */
   example?: boolean
+  /** worked out in the browser from the library (no AI key): fabric cards, tracking, next questions */
+  local?: LocalExtra
 }
 export type Stage = 'library' | 'curated' | 'thinking' | 'web'
 export type AskError = { code: string; message: string; retryAfter?: number }

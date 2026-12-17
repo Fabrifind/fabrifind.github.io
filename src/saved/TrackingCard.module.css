@@ -1,0 +1,298 @@
+/* Sample tracking: a soft tinted card, a progress line of six dots, and a timeline that opens. Maroon only on what you can click. */
+
+.stack {
+  width: min(760px, 100%);
+  margin: 0 auto 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  padding: 14px 16px 12px;
+  border-radius: 16px;
+  background: #f8f2f4;
+  font-family: var(--font-ui);
+  color: var(--text-color);
+}
+
+.top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.swatch {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.swatch > div {
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.from {
+  font-weight: 400;
+  color: rgba(var(--text-color-rgb), 0.68);
+}
+
+.stepText {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: rgba(var(--text-color-rgb), 0.78);
+}
+.stepText strong {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* the progress line: six dots on a soft track */
+.line {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 12px;
+  margin: 2px 0;
+}
+.line::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: rgba(var(--line-color-rgb), 0.35);
+}
+.lineFill {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  max-width: calc(100% - 8px);
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: var(--line-color);
+  transition: width 0.5s var(--ease-out, ease-out);
+}
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px rgba(var(--line-color-rgb), 0.6);
+}
+.dot[data-done] {
+  background: var(--line-color);
+  box-shadow: none;
+}
+.dot[data-now] {
+  width: 12px;
+  height: 12px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 3px var(--line-color);
+}
+
+.row,
+.after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+.after {
+  padding-top: 8px;
+  border-top: 1px solid rgba(var(--line-color-rgb), 0.3);
+}
+
+.toggle,
+.action,
+.demo,
+.quiet {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+.toggle:hover,
+.action:hover,
+.quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.action:disabled {
+  opacity: 0.5;
+  cursor: default;
+  text-decoration: none;
+}
+.quiet {
+  font-weight: 500;
+  color: rgba(var(--text-color-rgb), 0.65);
+}
+.demo {
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--white);
+  font-weight: 500;
+}
+.toggle:focus-visible,
+.action:focus-visible,
+.demo:focus-visible,
+.quiet:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.caret {
+  display: inline-block;
+  font-size: 10px;
+  transform: rotate(-90deg);
+  transition: transform 0.2s;
+}
+.toggle[aria-expanded='true'] .caret {
+  transform: none;
+}
+
+/* the full timeline */
+.timeline {
+  position: relative;
+  margin: 8px 0 0;
+  padding: 0 0 0 4px;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(var(--text-color-rgb), 0.6);
+}
+.timeline li[data-done] {
+  color: var(--text-color);
+}
+.tlDot {
+  width: 8px;
+  height: 8px;
+  align-self: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(var(--line-color-rgb), 0.6);
+}
+li[data-done] .tlDot {
+  background: var(--line-color);
+  box-shadow: none;
+}
+.tlLabel {
+  font-weight: 500;
+}
+li[data-now] .tlLabel {
+  font-weight: 700;
+}
+.tlWhen {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.tlWhen em {
+  font-style: normal;
+  color: rgba(var(--text-color-rgb), 0.55);
+}
+
+.proto {
+  margin: 8px 0 0;
+  font-size: 11.5px;
+  color: rgba(var(--text-color-rgb), 0.55);
+}
+
+/* the swatch note */
+.note {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.noteBox {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--white);
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--text-color);
+  resize: vertical;
+}
+.noteBox:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.noteBtns {
+  display: flex;
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: 12px 12px 10px;
+  }
+  .swatch {
+    width: 48px;
+    height: 48px;
+  }
+  .toggle,
+  .action,
+  .demo,
+  .quiet {
+    min-height: 44px;
+  }
+  .timeline li {
+    grid-template-columns: 14px minmax(0, 1fr);
+  }
+  .tlWhen {
+    grid-column: 2;
+    text-align: left;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineFill,
+  .caret {
+    transition: none;
+  }
+}

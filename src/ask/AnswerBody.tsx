@@ -13,6 +13,7 @@ const LABEL_CLASS: Record<string, string> = {
   'External Research': styles.lblResearch,
   Reported: styles.lblReported,
   'To Verify': styles.lblVerify,
+  'Textile Basics': styles.lblBasics,
 }
 
 const GROUPS: { kind: CitedSource['kind']; label: string }[] = [
@@ -30,7 +31,7 @@ export function plainAnswer(text: string) {
     .replace(MATERIAL_LINK, '')
     .replace(/\*\*(.+?)\*\*/g, '$1')
     .replace(/\s?\[(\d{1,2})\]/g, '')
-    .replace(/\[(Material Data|Research-Based|External Research|Reported|To Verify)\]/g, '($1)')
+    .replace(/\[(Material Data|Research-Based|External Research|Reported|To Verify|Textile Basics)\]/g, '($1)')
     .replace(/[ \t]+\n/g, '\n')
     .trim()
 }
@@ -78,14 +79,19 @@ export function AnswerBody({ msg }: { msg: AskMessage }) {
   /** **bold**, [Label] tags, [n] citations, inline; (/material/x) links become chips below. */
   const inline = (text: string, key: string): ReactNode[] => {
     const out: ReactNode[] = []
-    const re = /\*\*(.+?)\*\*|\[(Material Data|Research-Based|External Research|Reported|To Verify)\]|\[(\d{1,2})\]|\s?\((\/material\/[a-z0-9-]+)\)/g
+    const re = /\*\*(.+?)\*\*|\[(Material Data|Research-Based|External Research|Reported|To Verify|Textile Basics)\]|\[(\d{1,2})\]|\s?\((\/material\/[a-z0-9-]+)\)/g
     let last = 0
     let m: RegExpExecArray | null
     let i = 0
     while ((m = re.exec(text))) {
       if (m.index > last) out.push(<Fragment key={`${key}t${i++}`}>{text.slice(last, m.index)}</Fragment>)
       if (m[1]) out.push(<strong key={`${key}b${i}`}>{inline(m[1], `${key}b${i++}`)}</strong>)
-      else if (m[2]) out.push(<span key={`${key}l${i++}`} className={`${styles.label} ${LABEL_CLASS[m[2]]}`}>{m[2]}</span>)
+      else if (m[2])
+        out.push(
+          <span key={`${key}l${i++}`} className={`${styles.label} ${LABEL_CLASS[m[2]]}`}>
+            {m[2] === 'Textile Basics' ? 'Textile basics' : m[2]}
+          </span>,
+        )
       else if (m[3]) {
         const s = sources.find((x) => x.n === Number(m![3]))
         if (s)
@@ -131,7 +137,8 @@ export function AnswerBody({ msg }: { msg: AskMessage }) {
   })
   flush(-1)
 
-  const chips = linkedMaterials(msg)
+  // answers with fabric cards don't repeat them as chips
+  const chips = msg.local?.fabrics?.length ? [] : linkedMaterials(msg)
 
   return (
     <>

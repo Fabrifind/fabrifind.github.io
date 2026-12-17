@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import { contextLabels, isOn, rank, readSearch, type Priorities } from '../ranking'
 import { MODES, isMode } from '../config/modes'
@@ -179,6 +179,11 @@ export function Discover() {
             </form>
           )}
           {!empty && <ReadingTags tags={shownTags} onRemove={removeTag} />}
+          {!photo && sentence && (
+            <Link to={`/chat?ask=${encodeURIComponent(sentence)}`} className={styles.talk}>
+              Talk it through in Ask Fabrifind <span aria-hidden="true">→</span>
+            </Link>
+          )}
           {reading.bulkQty && MODES[mode].availability === 'small' && (
             <p className={styles.modeNote}>
               looks like a bulk order.{' '}

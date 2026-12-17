@@ -41,6 +41,10 @@ export function AddSample({ material: m, className = '', onAdded }: Props) {
     const r = menu.current?.getBoundingClientRect()
     if (r && r.right > window.innerWidth - 12) setFlip(true)
   }, [open])
+  // inside a scrolling area (the chat), bring the whole list into view
+  useEffect(() => {
+    if (open) menu.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [open, flip])
 
   useEffect(() => {
     if (!open) return

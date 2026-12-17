@@ -9,7 +9,11 @@ import {
   type Stage,
   type Status,
 } from './api'
-import { EXAMPLES, EXAMPLE_FREE_TEXT_REPLY } from './example'
+import { EXAMPLES } from './example'
+import { LOCAL_STARTERS, answerLocally, type LocalState } from './local/engine'
+import { useMode } from '../mode/ModeContext'
+import { usePriorities } from '../discover/PrioritiesContext'
+import { useSaved } from '../saved/SavedContext'
 
 /** One Ask Fabrifind conversation, kept in this browser. */
 export type Conversation = {
@@ -24,6 +28,8 @@ export type Conversation = {
   step?: number
   /** the server's conversation, once a live question has been sent */
   serverId?: string
+  /** answered in the browser (no AI key): the brief and the fabric being talked about */
+  local?: LocalState
 }
 
 type Ask = {
@@ -44,10 +50,14 @@ type Ask = {
   draft: string
   setDraft: (v: string) => void
   send: (text: string) => void
+  /** a new conversation that starts with this question (search results, a material page) */
+  startWith: (text: string) => void
   retry: () => void
   dismissError: () => void
   newConversation: () => void
   selectConversation: (id: string) => void
+  /** opens a conversation; a prepared example not played yet plays its first question there, and only there */
+  openConversation: (id: string) => void
   /** no AI service yet: prepared example conversations instead */
   exampleMode: boolean
   /** suggested next questions for the open conversation */
@@ -96,10 +106,18 @@ const write = (k: string, v: string | null) => {
     /* private window or storage full: it still works for this visit */
   }
 }
+/** The old "prepared questions only" reply is gone: drop it, and the question it answered, from saved chats. */
+const OLD_REPLY = /^I can only answer the prepared questions/
+const withoutOldReply = (c: Conversation): Conversation => {
+  const at = c.messages.findIndex((m) => m.role === 'assistant' && OLD_REPLY.test(m.text))
+  if (at < 0) return c
+  const messages = c.messages.filter((m, i) => !(OLD_REPLY.test(m.text) || (i < c.messages.length - 1 && OLD_REPLY.test(c.messages[i + 1].text))))
+  return { ...c, messages }
+}
 const readList = (): Conversation[] => {
   try {
     const v = JSON.parse(read(LIST) ?? '[]')
-    return Array.isArray(v) ? v.filter((c) => c && typeof c.id === 'string' && Array.isArray(c.messages)) : []
+    return Array.isArray(v) ? v.filter((c) => c && typeof c.id === 'string' && Array.isArray(c.messages)).map(withoutOldReply) : []
   } catch {
     return []
   }
@@ -119,6 +137,10 @@ export function AskProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<(AskError & { text: string; convId: string | null }) | null>(null)
   const [draft, setDraftState] = useState(() => read(DRAFT) ?? '')
   const inflight = useRef<AbortController | null>(null)
+  const { mode } = useMode()
+  const { priorities } = usePriorities()
+  const { sent } = useSaved()
+  const sampleCount = sent.reduce((n, r) => n + r.items.length, 0)
   const timers = useRef<number[]>([])
   const exampleMode = statusError !== null || (status !== null && !status.configured)
 
@@ -184,8 +206,8 @@ export function AskProvider({ children }: { children: ReactNode }) {
 
   /** The open conversation, or a new one made from this first question. */
   const ensureConv = useCallback(
-    (firstQuestion: string): string => {
-      const open = activeId && list.find((c) => c.id === activeId && (!c.exampleId || exampleMode))
+    (firstQuestion: string, fresh = false): string => {
+      const open = !fresh && activeId && list.find((c) => c.id === activeId && (!c.exampleId || exampleMode))
       if (open) return open.id
       const conv: Conversation = { id: uid('c'), title: shortTitle(firstQuestion), messages: [], updatedAt: Date.now() }
       setList((l) => [conv, ...l])
@@ -223,9 +245,8 @@ export function AskProvider({ children }: { children: ReactNode }) {
             timers.current.forEach(clearTimeout)
             timers.current = []
             const user: AskMessage = { id: mid(), role: 'user', text: t, example: true }
-            const reply: AskMessage = matches
-              ? { id: mid(), role: 'assistant', text: turn!.answer, sources: turn.sources, example: true }
-              : { id: mid(), role: 'assistant', text: EXAMPLE_FREE_TEXT_REPLY, example: true }
+            if (!matches) return setPending(null)
+            const reply: AskMessage = { id: mid(), role: 'assistant', text: turn!.answer, sources: turn.sources, example: true }
             patch(convId, (c) => ({
               ...c,
               messages: [...c.messages, user, reply],
@@ -241,37 +262,50 @@ export function AskProvider({ children }: { children: ReactNode }) {
     [patch, setDraft],
   )
 
+  /**
+   * No AI key: the answer is worked out in the browser from the library, the search and
+   * your sample requests, then shown after a short "checking" pause like a live one.
+   */
+  const playLocal = useCallback(
+    (convId: string, t: string, state: LocalState) => {
+      const ans = answerLocally(t, state, { mode, priorities, sampleCount })
+      const mid = () => uid('lc')
+      setDraft('')
+      setError(null)
+      setPending({ convId, text: t, stage: 'library' })
+      timers.current.forEach(clearTimeout)
+      timers.current = [
+        window.setTimeout(() => setPending({ convId, text: t, stage: 'thinking' }), 550),
+        window.setTimeout(() => {
+          timers.current.forEach(clearTimeout)
+          timers.current = []
+          const user: AskMessage = { id: mid(), role: 'user', text: t, at: new Date().toISOString() }
+          const reply: AskMessage = { id: mid(), role: 'assistant', text: ans.text, sources: ans.sources, local: ans.extra, at: new Date().toISOString() }
+          patch(convId, (c) => ({ ...c, messages: [...c.messages, user, reply], local: ans.state, updatedAt: c.exampleId ? c.updatedAt : Date.now() }))
+          setPending(null)
+        }, 1000),
+      ]
+    },
+    [mode, priorities, sampleCount, patch, setDraft],
+  )
+
   const send = useCallback(
-    async (text: string) => {
+    async (text: string, fresh = false) => {
       const t = text.trim()
       if (!t || pending) return
       if (exampleMode) {
-        const open = list.find((c) => c.id === activeId) ?? null
-        // 1. the next prepared question of the open example
+        const open = fresh ? null : (list.find((c) => c.id === activeId) ?? null)
+        // 1. the next prepared question of the open example plays there
         const openEx = open?.exampleId ? EXAMPLES.find((e) => e.id === open.exampleId) : null
         if (open && openEx && openEx.turns[open.step ?? 0] && same(openEx.turns[open.step ?? 0].question, t)) {
           return playExample(open.id, t, openEx.id, open.step ?? 0)
         }
-        // 2. the next question of another example, or its opening line: carry on (or start again) there
-        for (const ex of EXAMPLES) {
-          const conv = list.find((c) => c.exampleId === ex.id)
-          if (!conv) continue
-          const step = conv.step ?? 0
-          if (ex.turns[step] && same(ex.turns[step].question, t)) {
-            setActiveId(conv.id)
-            return playExample(conv.id, t, ex.id, step)
-          }
-          if (same(ex.turns[0].question, t)) {
-            patch(conv.id, (c) => ({ ...c, messages: [], step: 0 }))
-            setActiveId(conv.id)
-            return playExample(conv.id, t, ex.id, 0)
-          }
-        }
-        // 3. anything else gets the friendly "prepared questions only" reply
-        return playExample(ensureConv(t), t, null, 0)
+        // 2. anything else is answered from the library, in the open conversation (never another one)
+        const convId = ensureConv(t, fresh)
+        return playLocal(convId, t, list.find((c) => c.id === convId)?.local ?? {})
       }
 
-      const convId = ensureConv(t)
+      const convId = ensureConv(t, fresh)
       setError(null)
       setDraft('')
       setPending({ convId, text: t, stage: 'library' })
@@ -299,7 +333,7 @@ export function AskProvider({ children }: { children: ReactNode }) {
         }
       }
     },
-    [pending, exampleMode, list, activeId, playExample, patch, ensureConv, setDraft, checkStatus],
+    [pending, exampleMode, list, activeId, playExample, playLocal, patch, ensureConv, setDraft, checkStatus],
   )
 
   const retry = useCallback(() => {
@@ -316,6 +350,18 @@ export function AskProvider({ children }: { children: ReactNode }) {
     setError(null)
   }, [])
 
+  const openConversation = useCallback(
+    (id: string) => {
+      setActiveId(id)
+      setError(null)
+      const c = list.find((x) => x.id === id)
+      const ex = c?.exampleId ? EXAMPLES.find((e) => e.id === c.exampleId) : null
+      // an example not played yet starts with its first question, in its own conversation
+      if (c && ex && c.messages.length === 0 && !pending) playExample(c.id, ex.turns[0].question, ex.id, 0)
+    },
+    [list, pending, playExample],
+  )
+
   const value = useMemo((): Ask => {
     const visible = list
       .filter((c) => (c.exampleId ? exampleMode : c.messages.length > 0 || c.id === pending?.convId))
@@ -329,19 +375,15 @@ export function AskProvider({ children }: { children: ReactNode }) {
     const here = (x: { convId: string | null } | null) => !!x && x.convId === (active?.id ?? null)
 
     let quickReplies: string[] = []
+    const lastLocal = [...(active?.messages ?? [])].reverse().find((m) => m.role === 'assistant')?.local
     if (exampleMode) {
       const ex = active?.exampleId ? EXAMPLES.find((e) => e.id === active.exampleId) : null
-      if (ex) {
-        const next = ex.turns[active!.step ?? 0]?.question
-        if (next) quickReplies.push(next)
-      }
-      for (const other of EXAMPLES) {
-        if (other.id === ex?.id) continue
-        const conv = list.find((c) => c.exampleId === other.id)
-        // carry on where that example was left, or start it
-        quickReplies.push(other.turns[conv?.step ?? 0]?.question ?? other.turns[0].question)
-      }
-      if (ex && !quickReplies.length) quickReplies = [ex.turns[0].question]
+      const next = ex?.turns[active!.step ?? 0]?.question
+      // an example offers its next prepared question; your own chats, the answer's next questions
+      if (next && !lastLocal) quickReplies.push(next)
+      else if (lastLocal?.suggestions) quickReplies = lastLocal.suggestions
+      else if (!active || active.messages.length === 0) quickReplies = LOCAL_STARTERS
+      else if (ex) quickReplies = LOCAL_STARTERS
     } else if (!active || active.messages.length === 0) quickReplies = STARTERS
 
     return {
@@ -357,14 +399,16 @@ export function AskProvider({ children }: { children: ReactNode }) {
       draft,
       setDraft,
       send: (t: string) => void send(t),
+      startWith: (t: string) => void send(t, true),
       retry,
       dismissError: () => setError(null),
       newConversation,
       selectConversation,
+      openConversation,
       exampleMode,
       quickReplies: quickReplies.slice(0, 3),
     }
-  }, [status, statusError, list, activeId, exampleMode, pending, error, draft, setDraft, send, retry, newConversation, selectConversation])
+  }, [status, statusError, list, activeId, exampleMode, pending, error, draft, setDraft, send, retry, newConversation, selectConversation, openConversation])
 
   return <AskCtx.Provider value={value}>{children}</AskCtx.Provider>
 }

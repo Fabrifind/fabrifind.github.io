@@ -81,6 +81,28 @@
   color: var(--wine);
 }
 
+/* "Talk it through in Ask Fabrifind": the same search, as a new chat */
+.talk {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.talk:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.talk:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .mattersBtn {
   display: none;
   justify-self: start;

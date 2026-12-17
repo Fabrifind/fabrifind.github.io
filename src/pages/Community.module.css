@@ -115,6 +115,10 @@
 .centre {
   min-width: 0;
 }
+/* the Mentors tab: no circles column */
+.grid.noCircles {
+  grid-template-columns: minmax(0, 1fr) clamp(256px, 20vw, 320px);
+}
 
 .kicker {
   margin: 0 0 10px;
@@ -375,6 +379,9 @@
   }
   .right {
     display: none;
+  }
+  .grid.noCircles {
+    grid-template-columns: minmax(0, 1fr);
   }
   /* the last post can always scroll up clear of the About tag */
   .page {

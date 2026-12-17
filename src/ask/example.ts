@@ -207,5 +207,3 @@ export const EXAMPLES: Example[] = [
   { id: 'shirt', title: 'A summer shirt in hemp', turns: SHIRT },
   { id: 'eri', title: 'A festive kurta in eri silk', turns: ERI },
 ]
-
-export const EXAMPLE_FREE_TEXT_REPLY = 'I can only answer the prepared questions in this demo for now. Try one of these:'

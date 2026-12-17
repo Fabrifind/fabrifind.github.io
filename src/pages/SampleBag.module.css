@@ -400,6 +400,18 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+button.textLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.textLink:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* ---- requested ---- */
 
@@ -430,6 +442,8 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+  /* an opened card grows on its own; the others keep their height */
+  align-items: start;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -442,6 +456,23 @@
   padding: 14px;
   border-radius: 20px;
   background: var(--tint-soft);
+}
+.reqCard > .stack {
+  align-self: start;
+}
+/* tracking opened: the timeline under the card's text, inside the card (the grid keeps its order) */
+.reqOpen {
+  align-self: start;
+}
+.reqTrack {
+  grid-column: 1 / -1;
+}
+.reqLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  margin: 4px 0 0;
 }
 .stack {
   position: relative;

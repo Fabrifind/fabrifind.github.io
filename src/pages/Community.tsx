@@ -140,7 +140,9 @@ export function Community() {
           </div>
         </motion.header>
 
-        <div className={styles.grid}>
+        {/* circles only filter stories and connections: the mentor cards get their space */}
+        <div className={`${styles.grid} ${tab === 'mentors' ? styles.noCircles : ''}`}>
+          {tab !== 'mentors' && (
           <motion.nav className={styles.circles} aria-label="Circles" {...reveal(0.05, { y: 8 })}>
             <p className={styles.kicker} aria-hidden="true">
               Circles
@@ -161,6 +163,7 @@ export function Community() {
               ))}
             </ul>
           </motion.nav>
+          )}
 
           <motion.div
             id="community-panel"

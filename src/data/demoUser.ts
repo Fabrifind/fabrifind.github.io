@@ -80,7 +80,11 @@ export const DEMO_REQUEST_DAYS = 3
 export const isDemoRequest = (id: string) => id.startsWith('demo-req-')
 export const demoRequestDate = () => daysAgo(DEMO_REQUEST_DAYS)
 
-/** Sample requests: one delivered, one shipped, one just requested. */
+/** The step each example request shows: Tencel out for delivery, linen packed, eri silk delivered. */
+const DEMO_STEPS: Record<string, number> = { 'demo-req-1': 4, 'demo-req-2': 2, 'demo-req-3': 5 }
+export const demoStepOf = (id: string) => DEMO_STEPS[id] ?? 1
+
+/** Sample requests: one out for delivery, one cut and packed, one delivered (see DEMO_STEPS). */
 export function demoSamples(): SentRequest[] {
   const list: { materialId: string; status: SentRequest['status']; days: number }[] = [
     { materialId: 'tencel', status: 'requested', days: DEMO_REQUEST_DAYS },

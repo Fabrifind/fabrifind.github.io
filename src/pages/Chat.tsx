@@ -102,6 +102,18 @@ export function Chat() {
 
   const { threads, sendTo, markRead } = useThreads({ person, seller }, quotesVersion)
 
+  // ?ask=…: a new conversation that starts with this question (search results, a material page)
+  const askParam = params.get('ask')
+  const asked = useRef<string | null>(null)
+  useEffect(() => {
+    // wait until we know whether the AI service is there (it decides who answers)
+    const known = ask.status !== null || ask.statusError !== null
+    if (!askParam || !known || ask.busy || asked.current === askParam) return
+    asked.current = askParam
+    ask.startWith(askParam)
+    setParams({}, { replace: true })
+  }, [askParam, ask, setParams])
+
   // ?tab=messages: the most recent thread
   useEffect(() => {
     if (params.get('tab') === 'messages' && threads[0]) {
@@ -137,9 +149,8 @@ export function Chat() {
   )
 
   const openConv = (c: Conversation) => {
-    ask.selectConversation(c.id)
-    // an example not played yet starts with its first question
-    if (c.exampleId && c.messages.length === 0 && !ask.busy) ask.send(EXAMPLES.find((e) => e.id === c.exampleId)!.turns[0].question)
+    // an example not played yet plays its first question in its own conversation
+    ask.openConversation(c.id)
     if (thread || params.toString()) setParams({})
     setDrawer(false)
   }

@@ -366,6 +366,9 @@ function Hero({ material: m }: { material: Material }) {
         >
           {saved ? '✓ In my projects' : 'Save to project'}
         </button>
+        <Link className={styles.link} to={`/chat?ask=${encodeURIComponent(`Tell me about ${m.name.replace(/\s*\(.*?\)/g, '')}`)}`}>
+          Ask about it
+        </Link>
       </div>
 
       {total > 0 && (

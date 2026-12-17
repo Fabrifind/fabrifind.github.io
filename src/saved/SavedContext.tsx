@@ -3,7 +3,8 @@ import { byId, type Seller } from '../data/materials'
 import { defaultQty } from '../material/profile'
 import { DEMO_WISHLIST, currentPrice } from '../data/demoWishlist'
 import { demoHeldBack } from '../profile/store'
-import { demoRequestDate, isDemoRequest } from '../data/demoUser'
+import { demoRequestDate, demoStepOf, isDemoRequest } from '../data/demoUser'
+import { advanceTimes, exampleTimes, planTimes } from './tracking'
 
 const WISHLIST_KEY = 'mf-wishlist'
 /** 'seeded' once the example wishlist was added, 'cleared' after "Clear example data" */
@@ -25,7 +26,8 @@ export type BagItem = { materialId: string; seller: string; product: string; qty
  *
  *   id         unique per send, e.g. "req-1731900000000"
  *   sentAt     ISO date-time of the send
- *   status     'requested' for now; later 'replied' | 'posted' | 'arrived'
+ *   status     kept from older versions; the step now comes from `track`
+ *   track      the six step times (Requested … Delivered), worked out when it was sent
  *   items      the bag items as sent, each with its qty filled in
  *   deliverTo  free text, "name · city"
  *   note       the note to sellers
@@ -39,7 +41,11 @@ export type SentRequest = {
   deliverTo: string
   note: string
   bulk?: { qtyLater: number | null; targetPrice: number | null }
+  track?: string[]
 }
+
+/** A sent request as the pages see it: its timeline always filled in. */
+export type Tracked = SentRequest & { track: string[] }
 
 /**
  * One wishlist save (a material liked but not chosen yet; My projects holds the chosen ones).
@@ -98,9 +104,11 @@ type Value = {
   updateQty: (materialId: string, seller: string, qty: number, product?: string) => void
   /** the item's metres, or the seller's default when it has none */
   qtyOf: (item: BagItem) => number
-  sent: SentRequest[]
+  sent: Tracked[]
   /** moves the whole bag into `sent` and empties the bag; returns the new request */
   sendBag: (details: SendDetails) => SentRequest | null
+  /** "Next step (demo)": moves a request's tracking on by one step */
+  advanceSample: (id: string) => void
 }
 
 const SavedContext = createContext<Value | null>(null)
@@ -201,10 +209,33 @@ export function SavedProvider({ children }: { children: ReactNode }) {
   const wishlist = useMemo(() => wishes.map((e) => e.materialId), [wishes])
   const [bag, setBag] = useStored(BAG_KEY, isBag)
   const [storedSent, setSent] = useStored(SENT_KEY, isSent)
-  // the example requests keep a current date (3 days ago) instead of the day they were first saved
+  // the example requests keep a current date (3 days ago) instead of the day they were first saved,
+  // and sit on their own step (out for delivery, packed, delivered) until "Next step (demo)" moves them
+  const loadedAt = useRef(Date.now())
   const sent = useMemo(
-    () => storedSent.map((r) => (isDemoRequest(r.id) ? { ...r, sentAt: demoRequestDate() } : r)),
+    () =>
+      storedSent.map((r): Tracked => {
+        if (!isDemoRequest(r.id)) return { ...r, track: r.track ?? planTimes(r.sentAt) }
+        const sentAt = demoRequestDate()
+        return { ...r, sentAt, track: r.track ?? exampleTimes(demoStepOf(r.id), sentAt, loadedAt.current) }
+      }),
     [storedSent],
+  )
+  // requests saved before tracking get their timeline worked out once and kept
+  useEffect(() => {
+    if (storedSent.some((r) => !r.track && !isDemoRequest(r.id)))
+      setSent((cur) => cur.map((r) => (r.track || isDemoRequest(r.id) ? r : { ...r, track: planTimes(r.sentAt) })))
+  }, [storedSent, setSent])
+  const sentRef = useRef(sent)
+  sentRef.current = sent
+  const advanceSample = useCallback(
+    (id: string) => {
+      const shown = sentRef.current.find((r) => r.id === id)
+      if (!shown) return
+      const track = advanceTimes(shown.track)
+      setSent((cur) => cur.map((r) => (r.id === id ? { ...r, track } : r)))
+    },
+    [setSent],
   )
 
   const wishRef = useRef(wishes)
@@ -288,12 +319,14 @@ export function SavedProvider({ children }: { children: ReactNode }) {
   const sendBag = useCallback(
     (details: SendDetails) => {
       if (!bag.length) return null
+      const sentAt = new Date().toISOString()
       const req: SentRequest = {
         id: `req-${Date.now()}`,
-        sentAt: new Date().toISOString(),
+        sentAt,
         status: 'requested',
         items: bag.map((x) => ({ ...x, qty: qtyOf(x) })),
         ...details,
+        track: planTimes(sentAt),
       }
       setSent((cur) => [...cur, req])
       setBag([])
@@ -323,8 +356,9 @@ export function SavedProvider({ children }: { children: ReactNode }) {
       qtyOf,
       sent,
       sendBag,
+      advanceSample,
     }),
-    [wishlist, wishes, toggleWishlist, addWish, removeWish, restoreWish, updateWish, clearWishlist, bag, addToBag, removeFromBag, restoreToBag, updateQty, sent, sendBag],
+    [wishlist, wishes, toggleWishlist, addWish, removeWish, restoreWish, updateWish, clearWishlist, bag, addToBag, removeFromBag, restoreToBag, updateQty, sent, sendBag, advanceSample],
   )
   return <SavedContext.Provider value={value}>{children}</SavedContext.Provider>
 }

@@ -38,7 +38,7 @@ function originShort(m: Material) {
   return w !== NOT_PUBLISHED && w.length <= 30 ? w : null
 }
 
-/** The small circular arrow: the flip button on the front, and beside "Front" on the back. */
+/** The small circular arrow: the flip button on the front and on the back. */
 function TurnIcon({ size = 13 }: { size?: number }) {
   return (
     <svg
@@ -310,7 +310,6 @@ export function SwatchCard({ material: m, label, as: H = 'h3', cornerTag, oldPri
               onClick={() => turn(false)}
             >
               <TurnIcon />
-              <span aria-hidden="true">Front</span>
             </button>
           </div>
           <dl className={styles.ratings}>

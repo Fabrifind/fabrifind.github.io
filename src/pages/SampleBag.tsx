@@ -2,7 +2,9 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { byId, materials, type Material, type Seller } from '../data/materials'
-import { sellerOf, useSaved, type BagItem, type SentRequest } from '../saved/SavedContext'
+import { sellerOf, useSaved, type BagItem, type SentRequest, type Tracked } from '../saved/SavedContext'
+import { trackAt, useNow } from '../saved/tracking'
+import { AfterDelivery, DemoNext, PrototypeNote, StepLine, StepText, Timeline } from '../saved/TrackingCard'
 import { samplePrice, sampleSize, sellerCity } from '../saved/sample'
 import { useProjects } from '../projects/ProjectsContext'
 import { FabricSwatch } from '../components/FabricSwatch/FabricSwatch'
@@ -12,12 +14,6 @@ import { inrText, sellerName } from '../material/profile'
 import styles from './SampleBag.module.css'
 
 const UNDO_MS = 6000
-const STATUS: Record<SentRequest['status'], string> = {
-  requested: 'Waiting for seller',
-  replied: 'Seller replied',
-  posted: 'Posted',
-  arrived: 'Arrived',
-}
 /** fabrics suggested in an empty bag */
 const SUGGESTED = 3
 /** requested cards shown before "Show all" */
@@ -347,9 +343,9 @@ function Confirmation({ request }: { request: SentRequest }) {
           Samples requested
         </h2>
         <p className={styles.muted}>
-          {countLine(request.items.length, sellers)}. Sellers will reply in Messages.{' '}
+          {countLine(request.items.length, sellers)}. You can track each one below.{' '}
           <a href="#requested" className={styles.textLink}>
-            See your requests
+            Track samples
           </a>
         </p>
       </div>
@@ -359,54 +355,69 @@ function Confirmation({ request }: { request: SentRequest }) {
 
 /* ─────────────────────────── requested ─────────────────────────── */
 
-type ReqCard = { key: string; day: string; status: SentRequest['status']; group: Group }
+type ReqCard = { key: string; day: string; req: Tracked; group: Group }
 
-function Requested({ requests, count }: { requests: SentRequest[]; count: number }) {
+function Requested({ requests, count }: { requests: Tracked[]; count: number }) {
   const [all, setAll] = useState(false)
-  // one card per seller in each request, newest first
+  const now = useNow(1000)
+  // one card per seller in each request, newest first, all in one grid
   const cards: ReqCard[] = requests.flatMap((r) =>
-    toGroups(toLines(r.items)).map((g) => ({ key: `${r.id}|${g.seller}`, day: dayText(r.sentAt), status: r.status, group: g })),
+    toGroups(toLines(r.items)).map((g) => ({ key: `${r.id}|${g.seller}`, day: dayText(r.sentAt), req: r, group: g })),
   )
   const shown = all ? cards : cards.slice(0, REQUESTED_SHOWN)
-  // the date once per day
-  const days: { day: string; cards: ReqCard[] }[] = []
-  for (const c of shown) {
-    const last = days[days.length - 1]
-    if (last?.day === c.day) last.cards.push(c)
-    else days.push({ day: c.day, cards: [c] })
-  }
 
   return (
     <section id="requested" className={styles.requested} aria-labelledby="requested-title">
       <h2 id="requested-title" className={styles.sectionTitle}>
         Requested ({count})
       </h2>
-      {days.map((d) => (
-        <div key={d.day} className={styles.day}>
-          <h3 className={styles.dayTitle}>{d.day}</h3>
-          <ul className={styles.reqGrid}>
-            {d.cards.map((c) => (
-              <li key={c.key} className={styles.reqCard}>
-                <SwatchStack lines={c.group.lines} />
-                <div className={styles.reqText}>
-                  <p className={styles.reqName}>{c.group.lines.map((l) => l.name).join(', ')}</p>
-                  <p className={styles.muted}>{sellerCityText(c.group.name, c.group.city)}</p>
-                  <p className={styles.status}>{STATUS[c.status] ?? 'Waiting for seller'}</p>
-                  <Link to={`/chat?seller=${encodeURIComponent(c.group.seller)}`} className={styles.textLink}>
-                    Message seller <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <ul className={styles.reqGrid}>
+        {shown.map((c) => (
+          <ReqCardItem key={c.key} c={c} now={now} />
+        ))}
+      </ul>
       {cards.length > REQUESTED_SHOWN && (
         <button type="button" className={styles.showAll} onClick={() => setAll((v) => !v)} aria-expanded={all}>
           {all ? 'Show fewer' : `Show all (${cards.length})`}
         </button>
       )}
     </section>
+  )
+}
+
+/** One requested card: where the sample is, with its full timeline a click away. */
+function ReqCardItem({ c, now }: { c: ReqCard; now: number }) {
+  const [open, setOpen] = useState(false)
+  const t = trackAt(c.req.track, now)
+  const id = `track-${c.key.replace(/[^a-z0-9]/gi, '')}`
+  return (
+    <li className={`${styles.reqCard} ${open ? styles.reqOpen : ''}`}>
+      <SwatchStack lines={c.group.lines} />
+      <div className={styles.reqText}>
+        <p className={styles.reqName}>{c.group.lines.map((l) => l.name).join(', ')}</p>
+        <p className={styles.muted}>
+          {sellerCityText(c.group.name, c.group.city)} · requested {c.day}
+        </p>
+        <StepText t={t} now={now} />
+        <StepLine t={t} />
+        <p className={styles.reqLinks}>
+          <button type="button" className={styles.textLink} aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>
+            {open ? 'Hide tracking' : 'Track sample'}
+          </button>
+          <Link to={`/chat?seller=${encodeURIComponent(c.group.seller)}`} className={styles.textLink}>
+            Message seller <span aria-hidden="true">→</span>
+          </Link>
+          <DemoNext reqId={c.req.id} t={t} />
+        </p>
+      </div>
+      {open && (
+        <div id={id} className={styles.reqTrack}>
+          <Timeline times={c.req.track} t={t} />
+          {t.delivered && <AfterDelivery materialId={c.group.lines[0].item.materialId} seller={c.group.seller} />}
+          <PrototypeNote />
+        </div>
+      )}
+    </li>
   )
 }
 
