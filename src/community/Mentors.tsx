@@ -7,6 +7,7 @@ import { Avatar } from './components/Bits'
 import { Modal } from './components/Modal'
 import ui from './components/ui.module.css'
 import form from './components/Form.module.css'
+import connect from './Connect.module.css'
 import styles from './Mentors.module.css'
 
 const formatLong = (f: Format) => FORMATS.find((x) => x.id === f)?.long ?? f
@@ -175,17 +176,34 @@ function FilterRow<T extends string>({ label, all, options, value, onChange }: {
       <span className={styles.rowLabel} id={id}>
         {label}
       </span>
-      <div className={form.chips} role="group" aria-labelledby={id}>
-        <button type="button" className={ui.chip} aria-pressed={value === 'all'} onClick={() => onChange('all')}>
+      <div className={connect.chips} role="group" aria-labelledby={id}>
+        <button type="button" className={connect.filter} aria-pressed={value === 'all'} onClick={() => onChange('all')}>
           {all}
         </button>
         {options.map((o) => (
-          <button key={o.id} type="button" className={ui.chip} aria-pressed={value === o.id} onClick={() => onChange(o.id)}>
+          <button key={o.id} type="button" className={connect.filter} aria-pressed={value === o.id} onClick={() => onChange(o.id)}>
             {o.label}
           </button>
         ))}
       </div>
     </div>
+  )
+}
+
+/** A small dropdown that shows its choice: "Format: any". */
+function FilterSelect<T extends string>({ label, all, options, value, onChange }: { label: string; all: string; options: { id: T; label: string }[]; value: Filter<T>; onChange: (v: Filter<T>) => void }) {
+  return (
+    <label className={styles.select}>
+      <span>{label}:</span>
+      <select value={value} onChange={(e) => onChange(e.target.value as Filter<T>)}>
+        <option value="all">{all}</option>
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
 
@@ -233,8 +251,10 @@ export function Mentors() {
 
       <div className={styles.filters}>
         <FilterRow label="Topic" all="all" options={TOPICS} value={topic} onChange={setTopic} />
-        <FilterRow label="Format" all="any" options={FORMATS.map((f) => ({ id: f.id, label: f.label }))} value={format} onChange={setFormat} />
-        <FilterRow label="Language" all="any" options={LANGUAGES.map((l) => ({ id: l, label: l }))} value={lang} onChange={setLang} />
+        <div className={styles.selects}>
+          <FilterSelect label="Format" all="any" options={FORMATS.map((f) => ({ id: f.id, label: f.label }))} value={format} onChange={setFormat} />
+          <FilterSelect label="Language" all="any" options={LANGUAGES.map((l) => ({ id: l, label: l }))} value={lang} onChange={setLang} />
+        </div>
       </div>
 
       <p className="visually-hidden" aria-live="polite">
@@ -249,41 +269,42 @@ export function Mentors() {
             const p = personById(m.personId)!
             const asked = c.requests.some((r) => r.mentorId === p.id)
             return (
-              <li key={m.personId} className={`${ui.card} ${styles.card}`}>
-                <span className={styles.strip} aria-hidden="true" />
-                <div className={styles.top}>
-                  <Avatar name={p.name} tint="sage" size="lg" />
-                  <div>
-                    <h2 className={styles.name}>
-                      <button type="button" onClick={() => cui.openProfile(p.id)}>
-                        {p.name}
-                      </button>
-                    </h2>
-                    <p className={styles.role}>
-                      {p.title} · {p.city}
-                    </p>
+              <li key={m.personId} className={styles.card}>
+                <div className={styles.left}>
+                  <div className={styles.top}>
+                    <Avatar name={p.name} tint="sage" size="md" />
+                    <div>
+                      <h2 className={styles.name}>
+                        <button type="button" onClick={() => cui.openProfile(p.id)}>
+                          {p.name}
+                        </button>
+                      </h2>
+                      <p className={styles.role}>
+                        {p.title} · {p.city}
+                      </p>
+                    </div>
                   </div>
+                  <ul className={styles.tags} aria-label="Topics">
+                    {m.tags.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                  <p className={styles.langs}>
+                    <span className="visually-hidden">Formats: </span>
+                    {m.formats.map(formatLong).join(' · ')}
+                    <span aria-hidden="true"> · </span>
+                    <span className="visually-hidden">. Languages: </span>
+                    {m.languages.join(' · ')}
+                  </p>
                 </div>
-                <ul className={styles.tags} aria-label="Topics">
-                  {m.tags.map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-                </ul>
-                <ul className={styles.formats} aria-label="Formats">
-                  {m.formats.map((f) => (
-                    <li key={f}>{formatLong(f)}</li>
-                  ))}
-                </ul>
-                <p className={styles.langs}>
-                  <span className="visually-hidden">Languages: </span>
-                  {m.languages.join(' · ')}
-                </p>
-                <p className={styles.next}>
-                  <span className="visually-hidden">Next available </span>
-                  <span aria-hidden="true">next: </span>
-                  {m.next}
-                </p>
-                <div className={styles.cta}>
+                <div className={styles.right}>
+                  <p className={styles.next}>
+                    <span className="visually-hidden">Next available </span>
+                    <span aria-hidden="true" className={styles.nextLabel}>
+                      next:{' '}
+                    </span>
+                    {m.next}
+                  </p>
                   <button type="button" className={ui.ink} onClick={() => cui.requireMe(() => setRequesting(m))}>
                     request a session
                   </button>

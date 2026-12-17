@@ -48,7 +48,7 @@ export function Stories({ circle }: { circle: CircleId }) {
 
   return (
     <div className={styles.stories}>
-      <div className={`${ui.card} ${styles.composer}`}>
+      <div className={styles.composer}>
         <Avatar name={me?.name ?? 'You'} tint="rose" size="md" />
         <button type="button" className={styles.prompt} onClick={() => setComposing(true)}>
           Share a story, ask a question, post a tip…

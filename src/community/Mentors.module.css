@@ -1,7 +1,10 @@
+/* Mentors: the same quiet style as Stories and Connect. Cards reuse the Stories post
+   box (soft tint, rounded, no outline); the topic row reuses the Connect filters. */
+
 .mentors {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .intro {
@@ -20,23 +23,87 @@
 .row {
   display: flex;
   align-items: center;
-  gap: 8px 14px;
+  gap: 6px 8px;
+}
+/* the Connect filter, a touch narrower so all topics fit on one line on a laptop */
+.row [aria-pressed] {
+  padding-inline: 11px;
 }
 .rowLabel {
   flex: none;
-  width: 74px;
   font-family: var(--font-ui);
   font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--small-text);
+  color: var(--muted, var(--small-text));
+}
+
+/* Format and Language: two small dropdowns on one line, each showing its choice */
+.selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 0 30px 0 14px;
+  border-radius: 999px;
+  background: rgba(var(--rose-rgb), 0.45);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: var(--muted, var(--small-text));
+  cursor: pointer;
+}
+/* the little chevron */
+.select::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -5px;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+.select:hover {
+  background: var(--rose);
+}
+.select:focus-within {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
 }
 
 .yours {
-  padding: 12px 14px;
-  border: 1px dashed rgba(var(--rose-deep-rgb), 0.55);
-  background: rgba(var(--note-pink-rgb), 0.35);
+  composes: composer from './Stories.module.css';
+}
+/* (one class deeper, so these win over the shared box whatever order the CSS loads in) */
+.mentors .yours {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 14px 16px;
+}
+.mentors .yours h2 {
+  margin: 0;
+  color: var(--muted, var(--small-text));
 }
 .yours ul {
   display: flex;
@@ -59,48 +126,54 @@
 }
 
 .status {
-  padding: 2px 9px;
-  border: 1px dashed var(--sage-deep);
-  border-radius: 999px;
   font-family: var(--font-ui);
-  font-weight: 500;
-  font-size: 12px;
-  color: var(--sage-text);
+  font-size: 12.5px;
+  color: var(--muted, var(--small-text));
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* an appointment card: a short dashed rose strip at the top right */
+/* a wide, short card: who and what on the left, when and the button on the right */
 .card {
-  position: relative;
-  padding: 20px 20px 18px;
+  composes: composer from './Stories.module.css';
 }
-.strip {
-  position: absolute;
-  top: -1px;
-  right: 22px;
-  width: 52px;
-  height: 9px;
-  background: repeating-linear-gradient(90deg, var(--rose) 0 5px, transparent 5px 8px);
+.list .card {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  padding: 16px 20px;
+}
+.left {
+  flex: 1;
+  min-width: 0;
+}
+.right {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
 }
 
 .top {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 .name {
   margin: 0;
   font-family: var(--font-ui);
   font-weight: 500;
-  font-size: 22px;
+  font-size: 18px;
+  line-height: 1.25;
 }
 .name button {
   padding: 0;
@@ -112,6 +185,8 @@
 }
 .name button:hover {
   color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .name button:focus-visible {
   box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
@@ -120,61 +195,44 @@
 .role {
   margin: 2px 0 0;
   font-size: 13px;
-  color: var(--small-text);
+  color: var(--muted, var(--small-text));
 }
 
-.tags,
-.formats {
+.tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  margin: 14px 0 0;
+  gap: 6px;
+  margin: 10px 0 0;
   padding: 0;
   list-style: none;
 }
 .tags li {
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(var(--rose-rgb), 0.32);
+  background: var(--rose);
   font-size: 12.5px;
-}
-.formats {
-  gap: 4px 16px;
-  margin-top: 12px;
-}
-.formats li {
-  font-size: 13px;
-}
-.formats li::before {
-  content: '◦ ';
-  color: var(--small-text);
-}
-
-.langs {
-  margin: 10px 0 0;
-  font-size: 12.5px;
-  color: var(--small-text);
-}
-
-.next {
-  display: inline-block;
-  margin: 12px 0 0;
-  padding: 6px 10px;
-  background: rgba(var(--sage-rgb), 0.55);
-  font-family: var(--font-ui);
-  font-weight: 500;
-  font-size: 12px;
   color: var(--ink);
 }
 
-.cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 14px;
-  margin-top: 14px;
+.langs {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted, var(--small-text));
 }
 
+.next {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+.nextLabel {
+  font-weight: 400;
+  color: var(--muted, var(--small-text));
+}
+
+/* the request card (modal) */
 .with {
   margin: 2px 0 0;
   font-size: 14px;
@@ -198,16 +256,24 @@
 }
 
 .empty {
-  padding: 28px 20px;
-  border: 1px dashed var(--line-color);
-  font-size: 14.5px;
-  text-align: center;
-  color: var(--small-text);
+  composes: empty from './Stories.module.css';
 }
 
 @media (max-width: 560px) {
   .row {
     flex-direction: column;
     align-items: flex-start;
+  }
+  /* the right part goes under the left */
+  .list .card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
   }
 }

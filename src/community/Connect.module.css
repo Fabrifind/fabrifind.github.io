@@ -1,56 +1,113 @@
+/* Connect: the same quiet style as Stories. The search box, the cards and the empty
+   note reuse the Stories post box (soft tint, rounded, no outline). Supporting text
+   uses --muted, set on the Community page. */
+
 .connect {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
+/* search first, full width */
+.search {
+  composes: composer from './Stories.module.css';
 }
-.filters > span {
-  margin: 0;
+/* (one class deeper, so these win over the shared box whatever order the CSS loads in) */
+.connect .search {
+  gap: 10px;
+  padding: 0 16px;
+  min-height: 52px;
+  color: var(--muted, var(--small-text));
+  cursor: text;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.search input::placeholder {
+  color: var(--muted, var(--small-text));
+}
+.search:focus-within {
+  box-shadow: 0 0 0 2px var(--rose-deep);
+}
+
+/* the people filters: plain text, the chosen one on a soft pink fill */
+.filters {
+  margin-top: -4px;
 }
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px;
 }
-.search {
-  flex: 1 1 200px;
-  max-width: 280px;
+.filter {
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.filter:hover {
+  background: rgba(var(--rose-rgb), 0.5);
+}
+.filter[aria-pressed='true'] {
+  background: var(--rose);
+  font-weight: 500;
+}
+.filter:focus-visible {
+  border-radius: 999px; /* global :focus-visible would square it off */
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
 }
 
 .scope {
-  margin: -4px 0 0;
+  margin: -6px 0 0;
   font-size: 13px;
-  color: var(--small-text);
+  color: var(--muted, var(--small-text));
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* a soft tinted card: no border, no shadow, content on the left */
 .card {
-  display: flex;
+  composes: composer from './Stories.module.css';
+}
+.grid .card {
   flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 18px 18px 16px;
+}
+
+.who {
+  display: flex;
   align-items: center;
-  padding: 20px 16px 18px;
-  text-align: center;
+  gap: 12px;
 }
 
 .name {
-  margin: 12px 0 0;
+  margin: 0;
   font-family: var(--font-ui);
   font-weight: 500;
-  font-size: 21px;
+  font-size: 18px;
+  line-height: 1.25;
 }
 .name button {
   padding: 0;
@@ -62,37 +119,88 @@
 }
 .name button:hover {
   color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .name button:focus-visible {
   box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
   border-radius: 2px;
 }
+.tick {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted, var(--small-text));
+}
 
 .role {
-  margin: 6px 0 12px;
+  margin: 2px 0 0;
   font-size: 13px;
-  color: var(--small-text);
-}
-.tick {
-  color: var(--sage-text);
+  color: var(--muted, var(--small-text));
 }
 
 .tags,
 .open {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 6px;
-  margin: 0 0 8px;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 .tags li {
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(var(--rose-rgb), 0.32);
-  font-size: 12px;
+  background: var(--rose);
+  font-size: 12.5px;
   color: var(--ink);
+}
+
+.openLine {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--muted, var(--small-text));
+}
+
+/* connect filled, follow quiet beside it; always on the card's bottom line */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+.follow {
+  min-height: 34px;
+  color: var(--wine);
+}
+.follow:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.follow[aria-pressed='true'] {
+  font-weight: 500;
+}
+.sent {
+  min-height: 34px;
+  color: var(--muted, var(--small-text));
+  cursor: default;
+}
+.sent:hover {
+  color: var(--muted, var(--small-text));
+}
+
+/* the profile drawer keeps its own outlined buttons and "open to" chips */
+.actionsLeft {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.open {
+  justify-content: center;
+  margin: 0 0 8px;
 }
 .open li {
   padding: 3px 10px;
@@ -102,22 +210,18 @@
   color: var(--sage-text);
 }
 
-.actions,
-.actionsLeft {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 10px;
-}
-.actionsLeft {
-  justify-content: flex-start;
+.empty {
+  composes: empty from './Stories.module.css';
 }
 
-.empty {
-  padding: 28px 20px;
-  border: 1px dashed var(--line-color);
-  font-size: 14.5px;
-  text-align: center;
-  color: var(--small-text);
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter {
+    transition: none;
+  }
 }

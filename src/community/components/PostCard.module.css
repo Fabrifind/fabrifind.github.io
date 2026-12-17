@@ -1,46 +1,31 @@
+/* A post: no frame. Posts are kept apart by space and a hairline (Stories.module.css).
+   Supporting text uses --muted, a readable neutral set on the Community page. */
 .card {
-  --edge: var(--edge-blush);
   position: relative;
-  display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  background: var(--paper-card);
-  border: 1px solid var(--line-color);
-  border-top: 4px solid var(--edge);
-  box-shadow:
-    0 1px 2px rgba(var(--ink-rgb), 0.05),
-    0 10px 24px -18px rgba(var(--ink-rgb), 0.35);
-  transition: box-shadow 0.25s, transform 0.25s var(--ease-out);
+  padding: 26px 0 24px;
 }
 
 .clickable {
   cursor: pointer;
 }
-.clickable:hover {
-  box-shadow:
-    0 1px 2px rgba(var(--ink-rgb), 0.06),
-    0 16px 30px -18px rgba(var(--ink-rgb), 0.45);
+.clickable:hover .title {
+  color: var(--wine);
 }
 .clickable:focus-visible {
-  outline: 1.5px dashed var(--rose-deep);
-  outline-offset: 4px;
+  outline: 2px solid var(--rose-deep);
+  outline-offset: 6px;
+  border-radius: 6px;
 }
 
-.rail {
-  display: flex;
-  justify-content: center;
-  padding-top: 16px;
-  border-right: 1px solid var(--line-color);
-}
-
+/* ↑ and its count, at the start of the bottom row */
 .useful {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: fit-content;
+  gap: 7px;
   padding: 0;
   border: 0;
   background: none;
+  font-family: var(--font-ui);
   color: var(--ink);
   cursor: pointer;
 }
@@ -49,19 +34,17 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--line-color);
   border-radius: 50%;
+  background: rgba(var(--rose-rgb), 0.7);
   font-size: 14px;
   line-height: 1;
-  background: var(--paper);
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  color: var(--wine);
+  transition: background-color 0.2s, color 0.2s;
 }
 .useful:hover .arrow {
-  border-color: var(--rose-deep);
-  color: var(--wine);
+  background: var(--rose);
 }
 .useful.voted .arrow {
-  border-color: var(--rose-deep);
   background: var(--rose-deep);
   color: var(--paper);
 }
@@ -69,7 +52,7 @@
   color: var(--wine);
 }
 .count {
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 .useful:focus-visible .arrow {
@@ -97,26 +80,14 @@
   border-radius: 2px;
 }
 
-.body {
-  padding: 16px 20px 14px 18px;
-  min-width: 0;
-}
-
 .meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
+  gap: 4px 8px;
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--ink);
-}
-
-.circle {
-  margin-left: 2px;
-}
-.dot {
-  margin: 0 -4px;
 }
 
 .author {
@@ -124,6 +95,7 @@
   border: 0;
   background: none;
   font: inherit;
+  font-weight: 500;
   color: inherit;
 }
 button.author {
@@ -131,30 +103,40 @@ button.author {
 }
 button.author:hover {
   color: var(--wine);
-  text-decoration: underline dashed;
+  text-decoration: underline;
   text-underline-offset: 3px;
 }
 button.author:focus-visible {
-  box-shadow: 0 0 0 1.5px var(--rose-deep);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
   border-radius: 2px;
 }
 
-.where {
-  white-space: nowrap;
+/* a small verified tick next to the name */
+.tick {
+  margin-left: -4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, var(--small-text));
 }
 
+.quiet {
+  color: var(--muted, var(--small-text));
+}
+
+/* the strongest thing in a post */
 .title {
   margin: 12px 0 8px;
   font-family: var(--font-ui);
   font-weight: 500;
-  font-size: 22px;
-  line-height: 1.18;
+  font-size: 23px;
+  line-height: 1.2;
   letter-spacing: -0.005em;
   color: var(--ink);
+  transition: color 0.2s;
 }
 
 .full .title {
-  font-size: clamp(24px, 2.4vw, 28px);
+  font-size: clamp(26px, 2.5vw, 30px);
 }
 
 .text {
@@ -180,9 +162,9 @@ button.author:focus-visible {
   display: block;
   width: 100%;
   max-height: 260px;
-  margin-top: 12px;
+  margin-top: 14px;
   object-fit: cover;
-  border: 1px solid var(--line-color);
+  border-radius: 8px;
 }
 .imageFull {
   max-height: 460px;
@@ -192,68 +174,95 @@ button.author:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .source {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 8px;
+  align-items: baseline;
+  gap: 4px 6px;
   margin: 10px 0 0;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .source a {
   color: var(--wine);
-  text-decoration-style: dashed;
   text-underline-offset: 3px;
   overflow-wrap: anywhere;
 }
+.source a:focus-visible {
+  outline: 2px solid var(--rose-deep);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 
+/* one row: ↑ count, replies, save, share … type · circle on the right */
 .footer {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 18px;
-  margin-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-top: 16px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
 }
 
 .foot {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-height: 28px;
   padding: 2px 0;
   border: 0;
   background: none;
   font-family: var(--font-ui);
-  font-size: 13px;
-  color: var(--small-text);
+  font-size: 13.5px;
+  color: var(--wine);
+}
+span.foot {
+  color: var(--muted, var(--small-text));
 }
 button.foot {
   cursor: pointer;
 }
-button.foot:hover,
+button.foot:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .foot[aria-pressed='true'] {
-  color: var(--wine);
+  font-weight: 500;
 }
 button.foot:focus-visible {
   box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
   border-radius: 2px;
 }
 
+.kind {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted, var(--small-text));
+}
+
 @media (max-width: 560px) {
   .card {
-    grid-template-columns: 44px minmax(0, 1fr);
-  }
-  .body {
-    padding: 14px 14px 12px;
+    padding: 22px 0 20px;
   }
   .title {
     font-size: 20px;
   }
+  .actions {
+    gap: 4px 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card,
+  .title,
   .useful .arrow {
     transition: none;
   }

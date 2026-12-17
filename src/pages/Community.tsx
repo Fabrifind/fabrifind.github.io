@@ -15,6 +15,8 @@ import { Mentors } from '../community/Mentors'
 import { ProfileDrawer } from '../community/ProfileDrawer'
 import { MeCard } from '../community/components/MeFields'
 import { Avatar } from '../community/components/Bits'
+import { Modal } from '../community/components/Modal'
+import uiStyles from '../community/components/ui.module.css'
 import styles from './Community.module.css'
 
 type Tab = 'stories' | 'connect' | 'mentors'
@@ -41,6 +43,7 @@ export function Community() {
 
   const [profile, setProfile] = useState<string | null>(null)
   const [asking, setAsking] = useState<null | (() => void)>(null)
+  const [rules, setRules] = useState(false)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   // opening or leaving a thread starts at the top
@@ -148,7 +151,6 @@ export function Community() {
                   <button
                     type="button"
                     className={styles.circle}
-                    style={{ ['--edge' as string]: x.colour }}
                     aria-pressed={circle === x.id}
                     onClick={() => goCircle(x.id)}
                   >
@@ -179,8 +181,10 @@ export function Community() {
           </motion.div>
 
           <motion.aside className={styles.right} aria-label="Around the community" {...reveal(0.15, { y: 10 })}>
-            <section className={styles.box} aria-labelledby="week-title">
-              <h2 id="week-title" className={styles.boxTitle}>
+            {/* the Mentors tab already lists mentors in the main column */}
+            {(thread || tab !== 'mentors') && (
+            <section className={styles.panel} aria-labelledby="week-title">
+              <h2 id="week-title" className={styles.panelTitle}>
                 Mentors this week
               </h2>
               <ul className={styles.mentorList}>
@@ -203,9 +207,10 @@ export function Community() {
                 see all mentors <span aria-hidden="true">→</span>
               </button>
             </section>
+            )}
 
-            <section className={styles.box} aria-labelledby="talked-title">
-              <h2 id="talked-title" className={styles.boxTitle}>
+            <section className={styles.panel} aria-labelledby="talked-title">
+              <h2 id="talked-title" className={styles.panelTitle}>
                 Talked about
               </h2>
               <ul className={styles.talked}>
@@ -216,7 +221,10 @@ export function Community() {
                     <li key={id}>
                       <Link to={`/material/${id}`} className={styles.talk}>
                         <span className={styles.swatch} style={{ backgroundImage: `url(${heroPhotoUrl(id)})` }} aria-hidden="true" />
-                        {m.name.split(' / ')[0].replace(/\s*\(.*\)/, '')} · {n} {n === 1 ? 'post' : 'posts'}
+                        <span className={styles.talkName}>{m.name.split(' / ')[0].replace(/\s*\(.*\)/, '')}</span>
+                        <span className={styles.talkCount}>
+                          {n} {n === 1 ? 'post' : 'posts'}
+                        </span>
                       </Link>
                     </li>
                   )
@@ -224,14 +232,9 @@ export function Community() {
               </ul>
             </section>
 
-            <section className={styles.box} aria-labelledby="rules-title">
-              <h2 id="rules-title" className={styles.boxTitle}>
-                House rules
-              </h2>
-              <p className={styles.rules}>
-                Share what you know and say where it came from. News needs a verified role or a source link. Be kind to students.
-              </p>
-            </section>
+            <button type="button" className={styles.more} aria-haspopup="dialog" onClick={() => setRules(true)}>
+              House rules <span aria-hidden="true">→</span>
+            </button>
           </motion.aside>
         </div>
 
@@ -246,6 +249,21 @@ export function Community() {
           </div>
         )}
 
+        {rules && (
+          <Modal labelledBy="rules-title" onClose={() => setRules(false)}>
+            <h2 id="rules-title" className={styles.rulesTitle}>
+              House rules
+            </h2>
+            <p className={styles.rules}>
+              Share what you know and say where it came from. News needs a verified role or a source link. Be kind to students.
+            </p>
+            <div className={styles.rulesEnd}>
+              <button type="button" className={uiStyles.ink} onClick={() => setRules(false)}>
+                close
+              </button>
+            </div>
+          </Modal>
+        )}
         {profile && <ProfileDrawer id={profile} onClose={() => setProfile(null)} />}
         {asking && (
           <MeCard

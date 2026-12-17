@@ -2,10 +2,10 @@ import { useNavigate } from 'react-router-dom'
 import type { KeyboardEvent, MouseEvent } from 'react'
 import { useCommunity } from '../CommunityContext'
 import { ME_ID } from '../me'
-import { circleById, type Post } from '../seed'
+import { ROLE_BADGE, circleById, typeLabel, type Post } from '../seed'
 import { useCommunityUI } from '../ui'
 import { postLink, preview, timeAgo } from '../util'
-import { AnsweredBadge, MaterialChip, RoleBadge, SourcedBadge, TypeChip, VerifiedBadge } from './Bits'
+import { Avatar, MaterialChip } from './Bits'
 import styles from './PostCard.module.css'
 
 export const ReplyIcon = () => (
@@ -83,78 +83,78 @@ export function PostCard({ post, full = false }: Props) {
   return (
     <article
       className={`${styles.card} ${full ? styles.full : styles.clickable}`}
-      style={{ ['--edge' as string]: circle?.colour }}
       aria-labelledby={titleId}
       tabIndex={full ? undefined : 0}
       onClick={onClick}
       onKeyDown={onKey}
     >
-      <div className={styles.rail}>
-        <UsefulButton id={post.id} count={c.usefulCount(post)} voted={c.voted(post.id)} onToggle={() => c.toggleVote(post.id)} />
+      {/* one quiet line: who, their role, when (the city only on the full post) */}
+      <p className={styles.meta}>
+        <Avatar name={author.name} tint={author.tint} />
+        {author.id === ME_ID ? (
+          <span className={styles.author}>{author.name} (you)</span>
+        ) : (
+          <button type="button" className={styles.author} onClick={() => ui.openProfile(author.id)}>
+            {author.name}
+          </button>
+        )}
+        {author.verified && (
+          <span className={styles.tick} title="Verified">
+            <span aria-hidden="true">✓</span>
+            <span className="visually-hidden">verified</span>
+          </span>
+        )}
+        <span className={styles.quiet}>
+          {ROLE_BADGE[author.role]}
+          <span aria-hidden="true"> · </span>
+          {full && author.city && `${author.city} · `}
+          <time dateTime={new Date(post.at).toISOString()}>{timeAgo(post.at)}</time>
+        </span>
+      </p>
+
+      <h2 id={titleId} className={styles.title}>
+        {post.title}
+      </h2>
+
+      <div className={`${styles.text} ${full ? '' : styles.clamp}`}>
+        {paragraphs.map((t, i) => (
+          <p key={i}>{t}</p>
+        ))}
       </div>
 
-      <div className={styles.body}>
-        <p className={styles.meta}>
-          <TypeChip type={post.type} />
-          {answered && <AnsweredBadge />}
-          <span className={styles.circle}>{circle?.name}</span>
-          <span className={styles.dot} aria-hidden="true">
-            ·
-          </span>
-          {author.id === ME_ID ? (
-            <span className={styles.author}>{author.name} (you)</span>
-          ) : (
-            <button type="button" className={styles.author} onClick={() => ui.openProfile(author.id)}>
-              {author.name}
-            </button>
-          )}
-          <RoleBadge role={author.role} />
-          {author.verified && <VerifiedBadge />}
-          <span className={styles.where}>
-            {author.city && `${author.city} · `}
-            <time dateTime={new Date(post.at).toISOString()}>{timeAgo(post.at)}</time>
-          </span>
-        </p>
+      {post.image && (
+        <img
+          className={`${styles.image} ${full ? styles.imageFull : ''}`}
+          src={post.image}
+          alt={post.imageAlt ?? ''}
+          loading="lazy"
+        />
+      )}
 
-        <h2 id={titleId} className={styles.title}>
-          {post.title}
-        </h2>
-
-        <div className={`${styles.text} ${full ? '' : styles.clamp}`}>
-          {paragraphs.map((t, i) => (
-            <p key={i}>{t}</p>
+      {post.materials.length > 0 && (
+        <div className={styles.tags}>
+          {post.materials.map((id) => (
+            <MaterialChip key={id} id={id} />
           ))}
         </div>
+      )}
 
-        {post.image && (
-          <img
-            className={`${styles.image} ${full ? styles.imageFull : ''}`}
-            src={post.image}
-            alt={post.imageAlt ?? ''}
-            loading="lazy"
-          />
-        )}
+      {post.source && (
+        <p className={styles.source}>
+          <span className={styles.quiet}>
+            <span aria-hidden="true">✓ </span>sourced:
+          </span>
+          <a href={post.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
+            {post.source.label}
+            <span aria-hidden="true"> ↗</span>
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </p>
+      )}
 
-        {(post.materials.length > 0 || post.source) && (
-          <div className={styles.tags}>
-            {post.materials.map((id) => (
-              <MaterialChip key={id} id={id} />
-            ))}
-          </div>
-        )}
-
-        {post.source && (
-          <p className={styles.source}>
-            <SourcedBadge />
-            <a href={post.source.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
-              {post.source.label}
-              <span aria-hidden="true"> ↗</span>
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-          </p>
-        )}
-
-        <div className={styles.footer}>
+      <div className={styles.footer}>
+        <div className={styles.actions}>
+          <UsefulButton id={post.id} count={c.usefulCount(post)} voted={c.voted(post.id)} onToggle={() => c.toggleVote(post.id)} />
           {full ? (
             <span className={styles.foot}>
               <ReplyIcon /> {replies} {replies === 1 ? 'reply' : 'replies'}
@@ -171,6 +171,12 @@ export function PostCard({ post, full = false }: Props) {
             share
           </button>
         </div>
+        <p className={styles.kind}>
+          {typeLabel(post.type)}
+          {answered && ', answered'}
+          <span aria-hidden="true"> · </span>
+          {circle?.name}
+        </p>
       </div>
     </article>
   )

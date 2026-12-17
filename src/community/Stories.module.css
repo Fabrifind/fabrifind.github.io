@@ -1,27 +1,31 @@
 .stories {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
 }
 
+/* one soft tinted box, no outline */
 .composer {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 12px 12px 12px 16px;
+  border-radius: 16px;
+  background: rgba(var(--rose-rgb), 0.45);
 }
 
 .prompt {
   flex: 1;
   min-width: 0;
+  min-height: 36px;
   padding: 8px 2px;
   border: 0;
-  border-bottom: 1px dashed var(--line-color);
+  border-radius: 6px;
   background: none;
   font-family: var(--font-ui);
   font-size: 14.5px;
   text-align: left;
-  color: var(--small-text);
+  color: var(--muted, var(--small-text));
   cursor: text;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -31,14 +35,14 @@
   color: var(--ink);
 }
 .prompt:focus-visible {
-  border-bottom: 1px solid var(--rose-deep);
+  box-shadow: 0 0 0 2px var(--rose-deep);
   color: var(--ink);
 }
 
 .sorts {
   display: flex;
-  gap: 18px;
-  margin-top: 2px;
+  gap: 22px;
+  margin-top: 4px;
 }
 
 .sort {
@@ -47,10 +51,8 @@
   border: 0;
   background: none;
   font-family: var(--font-ui);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--small-text);
+  font-size: 14px;
+  color: var(--muted, var(--small-text));
   cursor: pointer;
 }
 .sort:hover {
@@ -74,20 +76,24 @@
   border-radius: 2px;
 }
 
+/* posts: space between, and one very light hairline */
 .feed {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  margin: 0;
+  margin: -8px 0 0;
   padding: 0;
   list-style: none;
+}
+.feed > li + li {
+  border-top: 1px solid rgba(var(--line-color-rgb), 0.32);
 }
 
 .empty {
   margin: 8px 0;
   padding: 28px 20px;
-  border: 1px dashed var(--line-color);
+  border-radius: 16px;
+  background: rgba(var(--rose-rgb), 0.3);
   font-size: 14.5px;
   text-align: center;
-  color: var(--small-text);
+  color: var(--muted, var(--small-text));
 }

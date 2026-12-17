@@ -7,6 +7,11 @@
   width: 100%;
   margin: 0 auto;
   padding: clamp(20px, 4vh, 36px) var(--gutter) 40px;
+  /* a readable neutral for supporting text (counts, roles, notes): the page ink, softened.
+     About 7:1 on white and 5.6:1 on the soft pink fill, so it stays WCAG AA. */
+  --muted: color-mix(in srgb, var(--ink) 70%, var(--white));
+  /* room kept clear at the bottom right for the floating About tag */
+  --tag-clear: 88px;
 }
 
 .page::before {
@@ -53,24 +58,14 @@
   color: var(--wine);
 }
 
-/* the pill switch: STORIES · CONNECT · MENTORS */
+/* the pill switch: STORIES · CONNECT · MENTORS. One soft tinted pill, the chosen one filled. */
 .tabs {
   position: relative;
   display: inline-flex;
-  gap: 4px;
+  gap: 2px;
   padding: 4px;
-  border: 1px solid var(--line-color);
   border-radius: 999px;
-  background: var(--paper);
-  box-shadow: 0 8px 20px -16px rgba(var(--ink-rgb), 0.4);
-}
-.tabs::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border: 1px dashed var(--line-color);
-  border-radius: 999px;
-  pointer-events: none;
+  background: rgba(var(--rose-rgb), 0.55);
 }
 
 .tab {
@@ -79,31 +74,40 @@
   padding: 6px 22px;
   border: 0;
   border-radius: 999px;
+  outline: none;
   background: transparent;
+  box-shadow: none;
   font-family: var(--font-ui);
   font-size: 12.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.25s, color 0.25s;
 }
 .tab:hover {
-  background: rgba(var(--sage-rgb), 0.4);
+  background: rgba(var(--white-rgb), 0.7);
 }
+/* the chosen one: a fully rounded filled pill inside the track, no outline */
 .tab[aria-selected='true'] {
   background: var(--ink);
   color: var(--paper);
 }
+/* a ring only for keyboard users; box-shadow follows the pill's rounded shape */
+.tab:focus:not(:focus-visible) {
+  box-shadow: none;
+}
 .tab:focus-visible {
-  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+  border-radius: 999px; /* global :focus-visible would square it off */
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--rose-deep);
 }
 
 /* ─────────── columns ─────────── */
 
 .grid {
   display: grid;
-  grid-template-columns: clamp(210px, 15vw, 260px) minmax(0, 1fr) clamp(280px, 21vw, 340px);
+  grid-template-columns: clamp(246px, 17.5vw, 272px) minmax(0, 1fr) clamp(256px, 20vw, 320px);
   gap: clamp(28px, 3vw, 48px);
   align-items: start;
 }
@@ -114,15 +118,16 @@
 
 .kicker {
   margin: 0 0 10px;
+  padding-left: 12px;
   font-family: var(--font-ui);
   font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--small-text);
+  color: var(--muted);
 }
 
-/* circles: card-file tabs; the active one slides out to the right */
+/* circles: one plain list, name on the left and the count on the right */
 .circles {
   position: sticky;
   top: calc(var(--blind-space) + var(--top-space) + 16px);
@@ -131,75 +136,80 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .circle {
-  --edge: var(--edge-blush);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  width: calc(100% - 10px);
-  padding: 11px 14px 11px 18px;
-  border: 1px solid var(--line-color);
-  border-left: 4px solid var(--edge);
-  border-radius: 0 4px 4px 0;
-  background: var(--paper-card);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 10px 9px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
   text-align: left;
   color: var(--ink);
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(var(--ink-rgb), 0.04);
-  transition:
-    transform 0.3s var(--ease-out),
-    box-shadow 0.3s var(--ease-out),
-    background-color 0.2s;
+  transition: background-color 0.2s;
 }
 .circle:hover {
-  transform: translateX(4px);
+  background: rgba(var(--rose-rgb), 0.5);
 }
 .circle[aria-pressed='true'] {
-  transform: translateX(10px);
-  box-shadow:
-    0 2px 4px rgba(var(--ink-rgb), 0.06),
-    0 12px 22px -12px rgba(var(--ink-rgb), 0.45);
+  background: var(--rose);
 }
 .circle:focus-visible {
+  border-radius: 10px; /* global :focus-visible would square it off */
   box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
 }
 .circleName {
   font-size: 14.5px;
 }
+.circle[aria-pressed='true'] .circleName {
+  font-weight: 500;
+}
 .circleNote {
+  flex: none;
   font-size: 11.5px;
-  color: var(--small-text);
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-/* right column */
+/* right column: small headings, the content and white space. It stays in view and
+   stops short of the bottom-right corner, so the About tag never sits on it. */
 .right {
+  position: sticky;
+  top: calc(var(--blind-space) + var(--top-space) + 16px);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: flex-start;
+  gap: 34px;
+  max-height: calc(100vh - var(--blind-space) - var(--top-space) - 16px - var(--tag-clear));
+  overflow-y: auto;
+  /* room for focus rings inside the scroll box */
+  padding: 4px;
+  margin: -4px;
+  scrollbar-width: thin;
 }
 
-.box {
-  padding: 18px 16px 18px;
-  background: var(--paper-card);
-  border: 1px solid var(--line-color);
-  box-shadow:
-    0 1px 2px rgba(var(--ink-rgb), 0.05),
-    0 10px 24px -18px rgba(var(--ink-rgb), 0.35);
+.panel {
+  align-self: stretch;
 }
 
-.boxTitle {
+.panelTitle {
   margin: 0 0 14px;
   font-family: var(--font-ui);
   font-weight: 500;
-  font-size: 20px;
-  color: var(--ink);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .mentorList,
@@ -211,7 +221,7 @@
 .mentorList {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .mentor {
@@ -238,58 +248,91 @@
 }
 .mentorNote {
   display: block;
-  font-size: 12px;
-  color: var(--small-text);
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
+/* "see all mentors", "House rules": plain links */
 .more {
-  margin-top: 14px;
+  margin-top: 16px;
   padding: 2px 0;
   border: 0;
-  border-bottom: 1px dashed currentColor;
   background: none;
   font-family: var(--font-ui);
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--wine);
   cursor: pointer;
 }
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .more:focus-visible {
   box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--rose-deep);
+  border-radius: 2px;
+}
+.right > .more {
+  margin-top: 0;
 }
 
+/* "Talked about": a plain list with the fabric thumbnails */
 .talked {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
 }
 .talk {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 3px 10px 3px 4px;
-  border: 1px solid var(--line-color);
-  border-radius: 999px;
-  font-size: 13px;
+  gap: 10px;
+  padding: 4px 0;
+  font-size: 14px;
   color: var(--ink);
   text-decoration: none;
 }
-.talk:hover {
-  border-color: var(--rose-deep);
+.talk:hover .talkName {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .talk:focus-visible {
-  outline: 1.5px dashed var(--rose-deep);
+  outline: 2px solid var(--rose-deep);
   outline-offset: 2px;
+  border-radius: 4px;
+}
+.talkName {
+  flex: 1;
+  min-width: 0;
+}
+.talkCount {
+  flex: none;
+  font-size: 12.5px;
+  color: var(--muted);
 }
 .swatch {
-  width: 18px;
-  height: 18px;
+  flex: none;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--photo-empty) center / cover no-repeat;
 }
 
+.rulesTitle {
+  margin: 0 0 12px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--ink);
+}
+.rulesEnd {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
 .rules {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -298,7 +341,7 @@
   margin: 36px 0 0;
   font-size: 12px;
   text-align: center;
-  color: var(--small-text);
+  color: var(--muted);
 }
 
 .toast {
@@ -310,8 +353,7 @@
   max-width: calc(100% - 32px);
   padding: 8px 16px;
   background: var(--cream);
-  border: 1px dashed var(--line-color);
-  border-radius: 2px;
+  border-radius: 8px;
   box-shadow: 0 10px 24px -12px rgba(var(--ink-rgb), 0.45);
   font-size: 13px;
   color: var(--ink);
@@ -328,11 +370,15 @@
 /* ─────────── tablet: no right column ─────────── */
 @media (max-width: 1100px) {
   .grid {
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: 246px minmax(0, 1fr);
     gap: 28px;
   }
   .right {
     display: none;
+  }
+  /* the last post can always scroll up clear of the About tag */
+  .page {
+    padding-bottom: var(--tag-clear);
   }
 }
 
@@ -362,11 +408,12 @@
   }
   .circles ul {
     flex-direction: row;
-    gap: 8px;
+    gap: 4px;
     margin: 0 calc(var(--gutter) * -1);
-    padding: 4px var(--gutter) 14px;
+    padding: 4px var(--gutter) 6px;
     overflow-x: auto;
     scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
   .circles ul::-webkit-scrollbar {
@@ -376,25 +423,21 @@
     flex: none;
     scroll-snap-align: start;
   }
+  .circle,
+  .circle:focus-visible {
+    border-radius: 999px;
+  }
   .circle {
     width: auto;
-    padding: 7px 12px 7px 11px;
-    border-left-width: 3px;
-  }
-  .circle:hover {
-    transform: none;
-  }
-  /* the active tab lifts with a shadow instead of sliding out */
-  .circle[aria-pressed='true'] {
-    transform: translateY(-3px);
+    min-height: 36px;
+    padding: 7px 12px;
   }
   .circleName {
-    font-size: 13px;
+    font-size: 13.5px;
     white-space: nowrap;
   }
   .circleNote {
-    font-size: 10.5px;
-    white-space: nowrap;
+    font-size: 11px;
   }
 }
 
