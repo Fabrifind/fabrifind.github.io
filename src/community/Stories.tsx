@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useCommunity } from './CommunityContext'
 import { useMe } from './me'
@@ -16,7 +16,15 @@ export function Stories({ circle }: { circle: CircleId }) {
   const me = useMe()
   const [params, setParams] = useSearchParams()
   const sort: Sort = isSort(params.get('sort')) ? (params.get('sort') as Sort) : 'popular'
-  const [composing, setComposing] = useState(false)
+  // ?ask=…: "Ask the community" from Ask Fabrifind, with the description filled in
+  const [asked] = useState(() => params.get('ask')?.trim().slice(0, 2000) || null)
+  const [composing, setComposing] = useState(!!asked)
+  useEffect(() => {
+    if (!params.has('ask')) return
+    const next = new URLSearchParams(params)
+    next.delete('ask')
+    setParams(next, { replace: true })
+  }, [params, setParams])
 
   const setSort = (s: Sort) => {
     const next = new URLSearchParams(params)
@@ -80,7 +88,14 @@ export function Stories({ circle }: { circle: CircleId }) {
         </ol>
       )}
 
-      {composing && <PostForm circle={circle} onClose={() => setComposing(false)} onPosted={onPosted} />}
+      {composing && (
+        <PostForm
+          circle={circle}
+          onClose={() => setComposing(false)}
+          onPosted={onPosted}
+          initial={asked ? { type: 'question', title: 'What fabric is this?', text: asked } : undefined}
+        />
+      )}
     </div>
   )
 }

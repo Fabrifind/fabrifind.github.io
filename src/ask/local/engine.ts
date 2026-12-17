@@ -12,13 +12,15 @@ import { alternativesFor } from '../../material/alternatives'
 import { inrText, sellerName, sellsPieces, smallestShort } from '../../material/profile'
 import type { CitedSource } from '../api'
 import { findTerm, termById, type Term } from './glossary'
+import { MEMORY, cleanDescription, isDescription } from './describe'
+import { describeAnswer, describeFollowUp, type DescribeExtra, type DescribeState } from './describeAnswer'
 
 /* ─────────────────────────── types ─────────────────────────── */
 
 /** The design brief a conversation is working on; follow-ups change it. */
 export type Brief = { parts: string[]; budget: number | null; removed: string[] }
 /** What a conversation remembers between questions. */
-export type LocalState = { brief?: Brief; focus?: string; shown?: string[] }
+export type LocalState = { brief?: Brief; focus?: string; shown?: string[]; describe?: DescribeState }
 
 export type FabricPick = { id: string; why: string; compromise?: string }
 
@@ -36,6 +38,8 @@ export type LocalExtra = {
   /** links to mentors and the community */
   help?: boolean
   suggestions?: string[]
+  /** a fabric described from memory: the clues heard and what it could be */
+  describe?: DescribeExtra
 }
 
 export type LocalAnswer = { text: string; sources: CitedSource[]; extra: LocalExtra; state: LocalState }
@@ -823,6 +827,10 @@ export function answerLocally(question: string, state: LocalState, ctx: LocalCon
   const q = question.trim()
   const low = norm(q)
 
+  // more about a fabric being described from memory, or an answer to its question ("Cool")
+  const more = describeFollowUp(q, state)
+  if (more) return more
+
   if (GREETING.test(q))
     return {
       text: 'Hello! Tell me what you’re designing and I’ll find fabrics for it, or ask about any fabric in the library.',
@@ -835,6 +843,10 @@ export function answerLocally(question: string, state: LocalState, ctx: LocalCon
 
   if (TRACK.test(low)) return trackAnswer(state, ctx, q)
   if (CHECK_SAMPLE.test(low)) return checkSampleAnswer(state)
+
+  if (isDescription(q) && (!state.brief || MEMORY.test(cleanDescription(q)))) return describeAnswer(q, state)
+  // anything else moves on from the description
+  if (state.describe) state = { ...state, describe: undefined }
 
   const reading = readSearch(plainWords(q))
   const named = reading.named

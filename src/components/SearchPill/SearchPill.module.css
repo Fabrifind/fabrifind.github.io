@@ -171,7 +171,8 @@
   }
 }
 
-@media (max-width: 380px) {
+/* the mic takes a little room on phones: the magnifier goes first */
+@media (max-width: 420px) {
   .searchIcon {
     display: none;
   }

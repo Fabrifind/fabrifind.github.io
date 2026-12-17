@@ -195,3 +195,11 @@ export const FilterIcon = ({ size = 18 }: P) => (
     <path d="M10 17h4" />
   </svg>
 )
+
+export const MicIcon = ({ size = 22 }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={1.5}>
+    <rect className="mic-body" x="9" y="3.5" width="6" height="11" rx="3" />
+    <path d="M6 11.5a6 6 0 0 0 12 0" />
+    <path d="M12 17.5v3" />
+  </svg>
+)

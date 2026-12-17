@@ -22,16 +22,27 @@ const label = (url: string) => {
 }
 
 /** The paper card for a new post. New posts go to the top of the feed (saved in this browser). */
-export function PostForm({ circle, onClose, onPosted }: { circle: CircleId; onClose: () => void; onPosted: (id: string, circle: CircleId) => void }) {
+export function PostForm({
+  circle,
+  onClose,
+  onPosted,
+  initial,
+}: {
+  circle: CircleId
+  onClose: () => void
+  onPosted: (id: string, circle: CircleId) => void
+  /** filled in already, e.g. a fabric described in Ask Fabrifind */
+  initial?: { type?: PostType; title?: string; text?: string }
+}) {
   const id = useId()
   const c = useCommunity()
   const me = useMe()
   const [meDraft, setMeDraft] = useMeDraft()
   const [form, setForm] = useState({
     circle: circle === 'all' ? 'materials' : circle,
-    type: 'story' as PostType,
-    title: '',
-    text: '',
+    type: (initial?.type ?? 'story') as PostType,
+    title: initial?.title ?? '',
+    text: initial?.text ?? '',
     image: '' as string,
     materials: [] as string[],
     source: '',

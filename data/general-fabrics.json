@@ -1,0 +1,61 @@
+{
+  "_howToEdit": "Common fabrics that aren't in materials.json yet. Ask Fabrifind uses them only to say 'That sounds like …' when someone describes a fabric. 'clues' must use the clue names listed in src/ask/local/describe.ts (soft, cool, warm, flowing, structured, crisp, bumpy, smooth, handmade, thin, see-through, floaty, heavy, rough, shiny, matte, silky, papery, plush, ridged, stretchy, dupatta). 'closest' is the id of the nearest fabric in materials.json. Once a fabric with the same id or name is added to materials.json, its entry here stops being used.",
+  "fabrics": [
+    {
+      "id": "chiffon",
+      "name": "Chiffon",
+      "description": "A very thin, sheer, floaty fabric, often used for dupattas and sarees.",
+      "clues": ["thin", "see-through", "floaty", "flowing", "dupatta"],
+      "closest": "cupro"
+    },
+    {
+      "id": "georgette",
+      "name": "Georgette",
+      "description": "Thin and flowing like chiffon, but with a matte, slightly grainy surface.",
+      "clues": ["thin", "floaty", "flowing", "matte", "bumpy", "dupatta"],
+      "closest": "modal"
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "description": "A thick, soft pile that looks rich and catches the light.",
+      "clues": ["plush", "soft", "heavy", "shiny", "warm", "smooth"],
+      "closest": "eri-silk"
+    },
+    {
+      "id": "denim",
+      "name": "Denim",
+      "description": "A sturdy, heavy twill cotton that holds its shape, as in jeans.",
+      "clues": ["heavy", "structured", "rough", "matte", "crisp"],
+      "closest": "hemp"
+    },
+    {
+      "id": "organza",
+      "name": "Organza",
+      "description": "A thin, see-through fabric that is crisp and stands away from the body, with a slight shine.",
+      "clues": ["thin", "see-through", "crisp", "structured", "shiny", "papery"],
+      "closest": "banana"
+    },
+    {
+      "id": "wool",
+      "name": "Wool",
+      "description": "Warm and springy, sometimes a little scratchy, often fuzzy.",
+      "clues": ["warm", "heavy", "rough", "plush", "matte", "stretchy"],
+      "closest": "eri-silk"
+    },
+    {
+      "id": "polyester-satin",
+      "name": "Polyester satin",
+      "description": "Glossy and slippery, with a smooth face that falls fluidly.",
+      "clues": ["shiny", "silky", "smooth", "flowing", "cool"],
+      "closest": "cupro"
+    },
+    {
+      "id": "corduroy",
+      "name": "Corduroy",
+      "description": "A thick cotton with soft raised ridges running down it.",
+      "clues": ["ridged", "plush", "heavy", "warm", "structured", "soft"],
+      "closest": "handloom-cotton"
+    }
+  ]
+}

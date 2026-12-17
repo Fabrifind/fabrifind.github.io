@@ -11,6 +11,7 @@ import {
 } from './api'
 import { EXAMPLES } from './example'
 import { LOCAL_STARTERS, answerLocally, type LocalState } from './local/engine'
+import { clueKey } from './local/describe'
 import { useMode } from '../mode/ModeContext'
 import { usePriorities } from '../discover/PrioritiesContext'
 import { useSaved } from '../saved/SavedContext'
@@ -62,6 +63,8 @@ type Ask = {
   exampleMode: boolean
   /** suggested next questions for the open conversation */
   quickReplies: string[]
+  /** a described fabric: the clues taken out of one answer ("I heard: … ×") */
+  removeClues: (messageId: string, removed: string[]) => void
 }
 
 const LIST = 'fabrifind.ask.conversations'
@@ -306,6 +309,10 @@ export function AskProvider({ children }: { children: ReactNode }) {
       }
 
       const convId = ensureConv(t, fresh)
+      // a fabric described from memory: worked out here too, for the cards under the live answer
+      const convLocal = fresh ? {} : (list.find((c) => c.id === convId)?.local ?? {})
+      const described = answerLocally(t, convLocal, { mode, priorities, sampleCount })
+      const describe = described.extra.describe ? described : null
       setError(null)
       setDraft('')
       setPending({ convId, text: t, stage: 'library' })
@@ -320,9 +327,23 @@ export function AskProvider({ children }: { children: ReactNode }) {
         }
         const { user, reply } = await sendMessage(server, t, (stage) => setPending({ convId, text: t, stage }), ctrl.signal)
         if (inflight.current !== ctrl) return
-        patch(convId, (c) => ({ ...c, messages: [...c.messages, user, reply], updatedAt: Date.now() }))
+        const withCards: AskMessage = describe ? { ...reply, local: { describe: { ...describe.extra.describe!, live: true } } } : reply
+        patch(convId, (c) => ({
+          ...c,
+          messages: [...c.messages, user, withCards],
+          local: describe ? describe.state : c.local,
+          updatedAt: Date.now(),
+        }))
       } catch (e) {
         if (inflight.current !== ctrl || (e as Error).name === 'AbortError') return
+        if (describe) {
+          // the live answer failed: the matching from the library still answers
+          const at = new Date().toISOString()
+          const user: AskMessage = { id: uid('lc'), role: 'user', text: t, at }
+          const reply: AskMessage = { id: uid('lc'), role: 'assistant', text: describe.text, sources: describe.sources, local: describe.extra, at }
+          patch(convId, (c) => ({ ...c, messages: [...c.messages, user, reply], local: describe.state, updatedAt: Date.now() }))
+          return
+        }
         const err = e as AskError
         setError({ code: err.code ?? 'failed', message: err.message ?? 'Something went wrong.', retryAfter: err.retryAfter, text: t, convId })
         if (err.code === 'not_configured' || err.code === 'unreachable') checkStatus()
@@ -333,7 +354,29 @@ export function AskProvider({ children }: { children: ReactNode }) {
         }
       }
     },
-    [pending, exampleMode, list, activeId, playExample, playLocal, patch, ensureConv, setDraft, checkStatus],
+    [pending, exampleMode, list, activeId, playExample, playLocal, patch, ensureConv, setDraft, checkStatus, mode, priorities, sampleCount],
+  )
+
+  const removeClues = useCallback(
+    (messageId: string, removed: string[]) => {
+      const conv = list.find((c) => c.messages.some((m) => m.id === messageId))
+      if (!conv) return
+      const last = [...conv.messages].reverse().find((m) => m.local?.describe)
+      patch(conv.id, (c) => {
+        const messages = c.messages.map((m) =>
+          m.id === messageId && m.local?.describe ? { ...m, local: { ...m.local, describe: { ...m.local.describe, removed } } } : m,
+        )
+        // the newest description: follow-ups work from the clues that are left
+        const msg = messages.find((m) => m.id === messageId)
+        const d = c.local?.describe
+        const local =
+          last?.id === messageId && d && msg?.local?.describe
+            ? { ...c.local, describe: { ...d, clues: msg.local.describe.clues.filter((x) => !removed.includes(clueKey(x))) } }
+            : c.local
+        return { ...c, messages, local }
+      })
+    },
+    [list, patch],
   )
 
   const retry = useCallback(() => {
@@ -407,8 +450,9 @@ export function AskProvider({ children }: { children: ReactNode }) {
       openConversation,
       exampleMode,
       quickReplies: quickReplies.slice(0, 3),
+      removeClues,
     }
-  }, [status, statusError, list, activeId, exampleMode, pending, error, draft, setDraft, send, retry, newConversation, selectConversation, openConversation])
+  }, [status, statusError, list, activeId, exampleMode, pending, error, draft, setDraft, send, retry, newConversation, selectConversation, openConversation, removeClues])
 
   return <AskCtx.Provider value={value}>{children}</AskCtx.Provider>
 }

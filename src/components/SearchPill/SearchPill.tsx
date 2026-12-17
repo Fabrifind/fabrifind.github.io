@@ -6,6 +6,8 @@ import { VisualSearchPopover } from '../VisualSearchPopover/VisualSearchPopover'
 import { usePriorities } from '../../discover/PrioritiesContext'
 import { useMode } from '../../mode/ModeContext'
 import { discoverHref, keepPhoto } from '../../discover/url'
+import { VoiceButton } from '../VoiceInput/VoiceButton'
+import { isDescription } from '../../ask/local/describe'
 import styles from './SearchPill.module.css'
 
 type Props = {
@@ -31,6 +33,12 @@ export const SearchPill = forwardRef<HTMLInputElement, Props>(function SearchPil
     // never a pale button: with nothing to search, it takes you to the field
     if (!q && !image) {
       field.current?.focus()
+      return
+    }
+    // a memory of a fabric ("I saw…", "I don't know the name") goes to Ask Fabrifind
+    if (!image && isDescription(q)) {
+      dismissNote()
+      navigate(`/chat?ask=${encodeURIComponent(q)}`)
       return
     }
     if (image) await keepPhoto(image)
@@ -66,6 +74,7 @@ export const SearchPill = forwardRef<HTMLInputElement, Props>(function SearchPil
             </button>
           </span>
         )}
+        <VoiceButton value={value} onChange={onChange} field={field} buttonClass={styles.camera} />
         <span className={styles.cameraWrap}>
           <button
             ref={cameraRef}

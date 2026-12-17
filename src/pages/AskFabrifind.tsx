@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useAsk } from '../ask/AskContext'
 import { AnswerActions, AnswerBody } from '../ask/AnswerBody'
 import { LocalCards, LocalTop } from '../ask/LocalExtras'
+import { DescribeView } from '../ask/DescribeView'
 import { TrackingList } from '../saved/TrackingCard'
 import type { Stage } from '../ask/api'
 import { Wordmark } from '../components/Wordmark/Wordmark'
@@ -30,7 +31,7 @@ const Avatar = () => <span className={styles.avatar} style={mask} aria-hidden="t
  * Conversations live in AskProvider, so leaving and coming back keeps them.
  */
 export function AskFabrifind() {
-  const { messages, pending, busy, error, draft, setDraft, send, retry, dismissError, activeId, quickReplies } = useAsk()
+  const { messages, pending, busy, error, draft, setDraft, send, retry, dismissError, activeId, quickReplies, removeClues } = useAsk()
   const input = useRef<HTMLTextAreaElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const spacer = useRef<HTMLDivElement>(null)
@@ -107,12 +108,28 @@ export function AskFabrifind() {
             ) : (
               <div key={m.id} className={`${styles.row} ${styles.bot}`}>
                 <Avatar />
-                <div className={`${styles.botCol} ${m.local?.fabrics?.length || m.local?.track ? styles.botWide : ''}`}>
-                  <div className={styles.bubble}>
-                    {m.local && <LocalTop extra={m.local} />}
-                    <AnswerBody msg={m} />
-                  </div>
-                  {m.local && <LocalCards extra={m.local} onAsk={(q) => !busy && send(q)} />}
+                <div className={`${styles.botCol} ${m.local?.fabrics?.length || m.local?.track || m.local?.describe ? styles.botWide : ''}`}>
+                  {m.local?.describe ? (
+                    <DescribeView
+                      extra={m.local.describe}
+                      latest={i === messages.length - 1 && !pending}
+                      busy={busy}
+                      onAsk={(q) => !busy && send(q)}
+                      onRemove={(r) => removeClues(m.id, r)}
+                    >
+                      {m.local.describe.live && (
+                        <div className={styles.bubble}>
+                          <AnswerBody msg={m} />
+                        </div>
+                      )}
+                    </DescribeView>
+                  ) : (
+                    <div className={styles.bubble}>
+                      {m.local && <LocalTop extra={m.local} />}
+                      <AnswerBody msg={m} />
+                    </div>
+                  )}
+                  {m.local && !m.local.describe && <LocalCards extra={m.local} onAsk={(q) => !busy && send(q)} />}
                   {m.local?.track && (
                     <div className={styles.tracking}>
                       <TrackingList />
@@ -197,6 +214,7 @@ export function AskFabrifind() {
         busy={busy}
         note="Every answer shows its sources · check samples with sellers before ordering"
         photo
+        voice
       />
     </section>
   )

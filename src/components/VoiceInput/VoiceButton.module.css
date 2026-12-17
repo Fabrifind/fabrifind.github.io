@@ -1,0 +1,179 @@
+/* The mic beside the landing search and the chat input. */
+
+.wrap {
+  position: relative;
+  flex: none;
+  display: grid;
+}
+
+.mic {
+  position: relative;
+  isolation: isolate;
+}
+
+/* listening: the mic turns maroon with a soft pulse around it */
+.wrap[data-state='listening'] .mic {
+  background: var(--accent);
+  color: var(--white);
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: rgba(var(--accent-rgb), 0.35);
+  animation: pulse 1.4s var(--ease-out, ease-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.label {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line-color), 0 6px 14px -8px rgba(var(--accent-rgb), 0.5);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--text-color);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s, visibility 0s linear 0.15s;
+  z-index: 5;
+}
+
+.mic:hover + .tip,
+.mic:focus-visible + .tip {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.15s 0.1s, visibility 0s linear 0.1s;
+}
+
+/* the first-time note and short messages: a small card under the mic */
+.note {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: -8px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 32px));
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line-color), 0 14px 30px -16px rgba(var(--accent-rgb), 0.45);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--text-color);
+}
+
+.noteActions {
+  display: flex;
+  gap: 8px;
+}
+
+.noteGo,
+.noteNo {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.noteGo {
+  border: 0;
+  background: var(--accent);
+  color: var(--white);
+}
+
+.noteNo {
+  border: 1px solid var(--line-color);
+  background: var(--white);
+  color: var(--text-color);
+}
+
+.mic:focus-visible,
+.noteGo:focus-visible,
+.noteNo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .noteGo,
+  .noteNo {
+    min-height: 44px;
+  }
+}
+
+/* reduced motion: no pulse, a static filled mic */
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    display: none;
+  }
+  .wrap[data-state='listening'] .mic :global(.mic-body) {
+    fill: currentColor;
+  }
+  .tip {
+    transition: none;
+  }
+}
+
+/* in the chat input, at the bottom of the screen: open upwards */
+.wrap[data-placement='above'] .note {
+  top: auto;
+  bottom: calc(100% + 12px);
+}
+.wrap[data-placement='above'] .label {
+  top: auto;
+  bottom: calc(100% + 10px);
+}

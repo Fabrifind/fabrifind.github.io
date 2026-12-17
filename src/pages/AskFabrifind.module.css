@@ -740,3 +740,212 @@
     animation-duration: 2.4s;
   }
 }
+
+/* ───────── a fabric described from memory ───────── */
+
+.describe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.describe > .bubble {
+  max-width: min(100%, 700px);
+}
+.describe > .bubble + .bubble {
+  margin-top: 8px;
+}
+.heard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 14px;
+}
+.heardList {
+  display: contents;
+  list-style: none;
+}
+.heardClue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 10px 3px 12px;
+  border: 1px solid var(--line-color);
+  border-radius: 999px;
+  background: var(--white);
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.heardClue:hover {
+  border-color: var(--accent);
+}
+.heardClue[aria-pressed='false'] {
+  background: transparent;
+  color: rgba(var(--text-color-rgb), 0.55);
+  text-decoration: line-through;
+}
+.heardClue:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.describeLine {
+  margin-top: 8px !important;
+}
+.couldBe {
+  margin: 16px 0 0 4px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+.describe .fabrics {
+  width: 100%;
+  margin-top: 8px;
+}
+.strength {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--white);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: rgba(var(--text-color-rgb), 0.75);
+}
+.strength[data-strength='strong'] {
+  background: var(--accent);
+  color: var(--white);
+}
+.strength[data-strength='possible'] {
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--line-color);
+}
+.strength[data-strength='general'] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(var(--text-color-rgb), 0.3);
+}
+.clueFit,
+.clueMiss {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.clueFit {
+  color: var(--text-color);
+}
+.clueMiss {
+  color: rgba(var(--text-color-rgb), 0.68);
+}
+.clueMark {
+  flex: none;
+  width: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.clueMiss .clueMark {
+  color: rgba(var(--text-color-rgb), 0.5);
+}
+.general {
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line-color);
+}
+.generalTop {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px 14px 0 0;
+  background: repeating-linear-gradient(135deg, #f8f2f4 0 8px, var(--white) 8px 16px);
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(var(--text-color-rgb), 0.6);
+}
+.inlineLink {
+  color: var(--accent);
+  font-weight: 600;
+}
+.askBack {
+  margin-top: 14px;
+}
+.askBackText {
+  margin: 0 0 8px 4px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+.askBackOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.askBackOptions .reply:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.none {
+  margin: 10px 0 0 4px;
+}
+.noneBox {
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8f2f4;
+  font-size: 14px;
+}
+.noneBox p {
+  margin: 0 0 10px;
+}
+.noneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.noneActions .reply {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nonePhoto {
+  position: relative;
+}
+.nonePhoto [role='dialog'] {
+  left: 0;
+  right: auto;
+}
+.sampleNote {
+  margin: 6px 0 0 4px;
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+@media (max-width: 720px) {
+  .generalTop {
+    flex: none;
+    width: 92px;
+    aspect-ratio: auto;
+    border-radius: 14px 0 0 14px;
+    font-size: 14px;
+  }
+  .heardClue,
+  .askBackOptions .reply {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heardClue {
+    transition: none;
+  }
+}

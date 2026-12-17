@@ -5,6 +5,7 @@ import { VisualSearchPopover } from '../VisualSearchPopover/VisualSearchPopover'
 import { usePriorities } from '../../discover/PrioritiesContext'
 import { useMode } from '../../mode/ModeContext'
 import { discoverHref, keepPhoto } from '../../discover/url'
+import { VoiceButton } from '../VoiceInput/VoiceButton'
 import styles from './ChatComposer.module.css'
 
 type Props = {
@@ -20,6 +21,8 @@ type Props = {
   note: string
   /** the round "+" for searching with a photo */
   photo?: boolean
+  /** a mic beside the send button, for speaking instead of typing */
+  voice?: boolean
 }
 
 /**
@@ -27,7 +30,7 @@ type Props = {
  * grows to about five lines, and a round send button. Enter sends; Shift+Enter is a new line.
  */
 export const ChatComposer = forwardRef<HTMLTextAreaElement, Props>(function ChatComposer(
-  { id, label, value, onChange, onSubmit, placeholder, busy, note, photo },
+  { id, label, value, onChange, onSubmit, placeholder, busy, note, photo, voice },
   ref,
 ) {
   const input = useRef<HTMLTextAreaElement>(null)
@@ -107,6 +110,7 @@ export const ChatComposer = forwardRef<HTMLTextAreaElement, Props>(function Chat
           className={styles.input}
           maxLength={2000}
         />
+        {voice && <VoiceButton value={value} onChange={onChange} field={input} buttonClass={styles.plus} placement="above" />}
         <button type="submit" className={styles.send} disabled={!value.trim() || busy} aria-label="Send">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M12 19V5M6 11l6-6 6 6" />
